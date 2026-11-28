@@ -5,7 +5,7 @@ const meta = {
   fakultet: ["UNIVERZITET „MB“", "POSLOVNI I PRAVNI FAKULTET", "NIŠ"],
   predmet: "Predmet: Uvod u pravo",
   naslov: "RIMSKO PRAVO U DOBA REPUBLIKE",
-  mentor: "Miljan Žižić",
+  mentor: "doc. dr Miljan Žižić",
   student: "Anastasija Ristić, P149/2026",
   mestoGodina: "Niš, 2026.",
 };
