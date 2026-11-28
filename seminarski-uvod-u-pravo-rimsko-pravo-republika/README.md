@@ -1,13 +1,13 @@
 # Seminarski rad: Rimsko pravo u doba republike
 
-Predmet: Uvod u pravo. Student: Anastasija Ristić, broj indeksa P149/2026 (u zahtevu napisano ćiriličnim „п149/2026“). Mentor: Miljan Žižić. Fakultet: Poslovni i pravni fakultet (pretpostavljeno: Univerzitet „MB“, Beograd). Godina: 2026.
+Predmet: Uvod u pravo. Student: Anastasija Ristić, broj indeksa P149/2026 (u zahtevu napisano ćiriličnim „п149/2026“). Mentor: Miljan Žižić. Fakultet: Poslovni i pravni fakultet (pretpostavljeno: Univerzitet „MB“), Niš. Godina: 2026.
 
 - `Anastasija Ristic - Rimsko pravo u doba republike.docx`: rad za predaju (MS Word).
 - `Anastasija Ristic - Rimsko pravo u doba republike.pdf`: pregled preloma (LibreOffice).
 
 ## Pre predaje proveriti
 
-- Naziv univerziteta i grad na naslovnoj strani. U zahtevu je naveden samo „poslovni i pravni fakultet“; sajt fakulteta nije bio dostupan, pa je upisan Univerzitet „MB“ i Beograd.
+- Naziv univerziteta i grad na naslovnoj strani. U zahtevu je naveden samo „poslovni i pravni fakultet“; sajt fakulteta nije bio dostupan, pa je upisan Univerzitet „MB“; grad je Niš.
 - Ime i zvanje profesora. Napisano je „Miljan Žižić“ (u zahtevu „Zizic“, bez dijakritika i zvanja).
 - U Word-u kliknuti na sadržaj i pritisnuti F9 ako se brojevi strana razlikuju.
 

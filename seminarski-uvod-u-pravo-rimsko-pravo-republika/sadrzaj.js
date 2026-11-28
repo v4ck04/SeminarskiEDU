@@ -2,12 +2,12 @@
 // Oznake: *kurziv*, [[fn:izvor|strana]] = fusnota (uvek na kraju rečenice).
 
 const meta = {
-  fakultet: ["UNIVERZITET „MB“", "POSLOVNI I PRAVNI FAKULTET", "BEOGRAD"],
+  fakultet: ["UNIVERZITET „MB“", "POSLOVNI I PRAVNI FAKULTET", "NIŠ"],
   predmet: "Predmet: Uvod u pravo",
   naslov: "RIMSKO PRAVO U DOBA REPUBLIKE",
   mentor: "Miljan Žižić",
   student: "Anastasija Ristić, P149/2026",
-  mestoGodina: "Beograd, 2026.",
+  mestoGodina: "Niš, 2026.",
 };
 
 // Izvori: puni oblik za prvo navođenje, kratki za kasnija.
