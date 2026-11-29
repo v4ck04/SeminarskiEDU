@@ -10,7 +10,7 @@ import {SandStreet, FrontSign, shopSignMat, Umbrella, UmbrellaHeap, Tumbleweed, 
 import {T} from '../../engine/core/clock';
 import {SHOT_REAL} from './timeline';
 import type {Stage} from './stage';
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: '05_umbrellas/voice.wav', bed: null};
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: '05_umbrellas/soundtrack.wav', bed: null};
 export const POPUPS: {t: number}[] = [{t: SHOT_REAL.noon + 0.3}];
 const S0 = SHOT_REAL.storm, TH = T('storm', 'thunder'), E0 = SHOT_REAL.eleven;
 /** the storm: night tint + rain streaks (2D), gone after "eleven minutes" */

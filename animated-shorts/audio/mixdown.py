@@ -10,9 +10,10 @@ def load(p, ch=2):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', A(p), '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, ch).copy()
 db = lambda x: 10 ** (x / 20)
-dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', A(D['video'])]))
+SRC = D.get('video') or D['voice']   # the picture (voice in its audio) or the voice file alone (+ tail)
+dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', A(SRC)])) + (0 if D.get('video') else D.get('tail', 0.1))
 N = int(dur * SR); mix = np.zeros((N, 2), np.float32)
-voice = load(D['video'])[:N]; voice = np.pad(voice, ((0, N - len(voice)), (0, 0)))
+voice = load(SRC)[:N]; voice = np.pad(voice, ((0, N - len(voice)), (0, 0)))
 vpk = np.abs(voice).max(); vrms = np.sqrt(np.mean(voice[np.abs(voice).max(1) > vpk * 0.05] ** 2))
 # voice activity envelope (for ducking)
 env = np.abs(voice).max(1); w = int(0.05 * SR); env = np.convolve(env, np.ones(w) / w, 'same'); act = (env > vpk * 0.04).astype(np.float32)
@@ -64,6 +65,9 @@ j = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-14:
 s = json.loads(j[j.rindex('{'):j.rindex('}') + 1])
 af = f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={s['input_i']}:measured_TP={s['input_tp']}:measured_LRA={s['input_lra']}:measured_thresh={s['input_thresh']}:offset={s['target_offset']}:linear=true"
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', pre, '-af', af, '-ar', str(SR), A(D['out_wav'])], check=True); os.remove(pre)
+if not D.get('video'):
+    m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A(D['out_wav']), '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    s2 = json.loads(m2[m2.rindex('{'):m2.rindex('}') + 1]); print('FINAL  I', s2['input_i'], 'LUFS  TP', s2['input_tp'], 'dBTP'); sys.exit(0)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', A(D['video']), '-i', A(D['out_wav']), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', A(D['out_mp4'])], check=True)
 m2 = subprocess.run(['ffmpeg', '-hide_banner', '-i', A(D['out_mp4']), '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 s2 = json.loads(m2[m2.rindex('{'):m2.rindex('}') + 1]); print('FINAL  I', s2['input_i'], 'LUFS  TP', s2['input_tp'], 'dBTP  LRA', s2['input_lra'])

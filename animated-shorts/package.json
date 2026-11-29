@@ -4,8 +4,9 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "still": "remotion still src/index.ts Preview out/still.png --frame=60",
-    "preview": "remotion render src/index.ts Preview out/preview.mp4",
-    "gates": "tsx --tsconfig src/videos/02_piggly_wiggly/tsconfig.json src/engine/check/gates.ts"
+    "preview": "remotion render src/index.ts Preview out/preview.mp4 --concurrency=2 --gl=angle",
+    "gates": "tsx --tsconfig src/videos/02_piggly_wiggly/tsconfig.json src/engine/check/gates.ts",
+    "full": "remotion render src/index.ts Video out/full.mp4 --concurrency=2 --gl=angle"
   },
   "dependencies": {
     "@react-three/fiber": "^8.18.0",
@@ -16,5 +17,11 @@
     "remotion": "^4.0.545",
     "three": "^0.170.0"
   },
-  "devDependencies": {"@types/three": "^0.170.0", "@types/react": "^18.3.0", "@types/node": "^22.0.0", "typescript": "^5.6.0", "tsx": "^4.19.0"}
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "@types/react": "^18.3.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "tsx": "^4.19.0"
+  }
 }
