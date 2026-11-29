@@ -1,6 +1,6 @@
 {
   "video": "out/preview_v1.mp4", "out_wav": "out/soundtrack.wav", "out_mp4": "out/flat_earth_bet_sound.mp4",
-  "music": {"file": "assets/music__fs-520931.mp3", "db": -15, "duck": -4, "xfade": 1.2, "fade_in": 0.4,
+  "music": {"file": "assets/music__fs-520931.mp3", "db": -21, "duck": -5, "xfade": 1.2, "fade_in": 0.4,
             "dips": [[42.7, 43.4, -8], [54.6, 56.2, -10]], "fade_out": [58.6, 60.5]},
   "beds": [
     {"file": "assets/birds__fs-514550.mp3", "t0": 23.74, "t1": 43.6, "db": -24, "fi": 0.5, "fo": 0.4},
