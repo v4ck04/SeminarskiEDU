@@ -28,7 +28,8 @@ const LIMB_INK = 0.0105;                // limb/hand/foot outline (was 9 mm)
 export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngwoman' | 'shopper' | 'shopper2' | 'kid' | 'magee' | 'preacher' | 'rancher' | 'cop'
   | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker'
   | 'clerk' | 'grocer1' | 'grocer2' | 'banker2' | 'banker3'
-  | 'wallace' | 'hampden' | 'mrswallace';   // + 3 added for 03_flat_earth_bet   // + 5 added for 02_piggly_wiggly   // + 7 added for the free kit (20 total)
+  | 'wallace' | 'hampden' | 'mrswallace'   // + 3 added for 03_flat_earth_bet
+  | 'lizzie' | 'darrow';   // + 2 added for 04_monopoly   // + 5 added for 02_piggly_wiggly   // + 7 added for the free kit (20 total)
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -71,6 +72,9 @@ export const LOOKS: Record<Who, Look> = {
   wallace: {skin: '#f4dcc6', hair: '#7a6450', hairStyle: 'part', outfit: 'suit', main: '#5a4a3a', second: '#f4ead6', accent: '#2f6f73', pants: '#3a3028', glasses: true, mustache: true, beard: true, shoe: '#2a1d1a'},
   hampden: {skin: '#f2d4b8', hair: '#2a2024', hairStyle: 'slick', hat: 'fedora', hatCol: '#1a1820', hatBand: '#8a2a2a', outfit: 'suit', main: '#2b2a33', second: '#f8f4ea', accent: '#8a2a2a', pants: '#24232a', mustache: true, wide: 1.1, shoe: '#16161c'},
   mrswallace: {skin: '#f8e6d6', hair: '#5a3a26', hairStyle: 'bun', outfit: 'dress', main: '#3d6a5a', second: '#f4ead6', accent: '#2f6f73', lace: true, shoe: '#2a1d1a'},
+  // ---- 04_monopoly ----
+  lizzie: {skin: '#f8e6d6', hair: '#6a3a22', hairStyle: 'bun', hat: 'cloche', hatCol: '#8a3a5a', hatBand: '#f2e3c0', outfit: 'dress', main: '#3d6a8a', second: '#f4ead6', accent: '#8a3a5a', lace: true, shoe: '#2a1d1a'},
+  darrow: {skin: '#f0d2b6', hair: '#3a2a22', hairStyle: 'slick', hat: 'fedora', hatCol: '#7a6a58', hatBand: '#3a2a1e', outfit: 'suit', main: '#7a6a58', second: '#efe2c8', accent: '#2f6f73', pants: '#5a4a3a', mustache: true, shoe: '#3a2620'},
 };
 
 // ---------- SHAPE language per character (see review_shape/SHAPE_GUIDE.md) ----------
@@ -107,6 +111,8 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   wallace:    {w: 1.0, h: 1.0, jaw: 0.04, sq: 2.2, sk: -0.02, lean: 0.015, tilt: 0.0},
   hampden:    {w: 1.04, h: 0.98, jaw: 0.1, sq: 2.4, sk: 0.03, lean: -0.02, tilt: 0.12},
   mrswallace: {w: 1.0, h: 0.98, jaw: -0.04, sq: 2.05, sk: 0.02, lean: 0.0, tilt: 0.0},
+  lizzie:     {w: 0.99, h: 1.0, jaw: -0.05, sq: 2.05, sk: 0.03, lean: 0.01, tilt: 0.15},
+  darrow:     {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.3, sk: -0.03, lean: -0.015, tilt: -0.1},
 };
 type Pt = [number, number];
 /** filled brush stroke along a quadratic curve p0-c-p1 with width w0 -> wm (middle) -> w1 (pointed or blunt ends) */

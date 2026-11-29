@@ -1,0 +1,11 @@
+[hook] She invented Monopoly to prove that monopolies are evil. [hook2] Then, a man stole it and became a millionaire.
+[draw] Lizzie Magie draws a board, streets, rent, railroads, a corner that says, "Go to Jail."
+[point] Her point? When one player owns everything, everyone else goes broke. [warn] It wasn't a game, it was a warning.
+[patent] She patents it, the Landlord's game. [copies] People copy it. They draw their own boards, at home, in colleges,
+[parker] Parker Brothers, not interested.
+[later] 30 years later, an out of work salesman named Charles Darrow plays a homemade copy at a friend's house.
+[home] He takes it home, redraws it, calls it Monopoly,
+[sell] and sells it to Parker Brothers as his own invention.
+[rich] Darrow becomes a millionaire. [lizzie] Lizzie? Parker Brothers buys her patent for $500.
+[decades] For decades, the box said Darrow invented it, [court] until a professor fighting Parker Brothers in court dug up her 1904 patent.
+[today] Today, you still play her warning and you still try to win by bankrupting everyone.
