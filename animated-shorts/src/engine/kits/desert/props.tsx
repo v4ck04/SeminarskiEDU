@@ -56,11 +56,13 @@ export type UmbrellaP = {p: V3; open?: number; white?: number; tilt?: number; ry
 const cMats = new Map<number, THREE.Material>();
 const canopyMat = (w: number) => { const k = Math.round(w * 10); let m = cMats.get(k); if (!m) { m = toon('#' + new THREE.Color('#26232b').lerp(new THREE.Color('#f8f4ea'), k / 10).getHexString(), {side: THREE.DoubleSide}); cMats.set(k, m); } return m; };
 const canopyG = new THREE.ConeGeometry(1, 0.42, 8, 1, true);
+// geometries are built ONCE (a new geometry per render leaks GPU memory: the browser loses WebGL and frames go black)
+const handleG = new THREE.TorusGeometry(0.05, 0.012, 6, 12, Math.PI), weedG = new THREE.IcosahedronGeometry(0.28, 1), weedRingG = new THREE.TorusGeometry(0.26, 0.012, 4, 14);
 export const Umbrella: React.FC<{u: UmbrellaP}> = ({u}) => {
   const M = mats(), o = u.open ?? 1, s = u.s ?? 1, h = u.h ?? 1.0, r = 0.055 + 0.645 * o;
   return <group position={u.p} rotation={[0, u.ry ?? 0, u.tilt ?? 0]} scale={s}>
     <mesh geometry={cyl} material={M.iron} position={[0, h / 2, 0]} scale={[0.012, h, 0.012]} castShadow />
-    <mesh geometry={new THREE.TorusGeometry(0.05, 0.012, 6, 12, Math.PI)} material={M.handle} position={[0.05, 0.0, 0]} rotation={[0, 0, Math.PI]} />
+    <mesh geometry={handleG} material={M.handle} position={[0.05, 0.0, 0]} rotation={[0, 0, Math.PI]} />
     <mesh geometry={canopyG} material={canopyMat(u.white ?? 0)} position={[0, h - 0.06 - (1 - o) * 0.22, 0]} scale={[r, 0.6 + 0.75 * (1 - o), r]} castShadow />
     <mesh geometry={sph} material={M.iron} position={[0, h + 0.17, 0]} scale={0.022} />
   </group>;
@@ -73,7 +75,7 @@ export const UmbrellaHeap: React.FC<{p: V3; n?: number; white?: number; k?: numb
 };
 export const Tumbleweed: React.FC<{p: V3; t: number}> = ({p, t}) => { const M = mats();
   return <group position={[p[0] + t * 1.8, p[1] + 0.25 + Math.abs(Math.sin(t * 5)) * 0.18, p[2]]} rotation={[0, 0, -t * 6]}>
-    <mesh geometry={new THREE.IcosahedronGeometry(0.28, 1)} material={M.weed} />{[0, 1, 2].map((i) => <mesh key={i} geometry={new THREE.TorusGeometry(0.26, 0.012, 4, 14)} material={M.weedS} rotation={[i * 1.1, i * 0.7, i * 1.9]} />)}</group>; };
+    <mesh geometry={weedG} material={M.weed} />{[0, 1, 2].map((i) => <mesh key={i} geometry={weedRingG} material={M.weedS} rotation={[i * 1.1, i * 0.7, i * 1.9]} />)}</group>; };
 export const Pump: React.FC<{p: V3; dust?: number}> = ({p, dust = 0}) => { const M = mats();
   return <group position={p}><mesh geometry={circ} material={M.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]} scale={0.4} />
     <mesh geometry={cyl} material={M.rust} position={[0, 0.5, 0]} scale={[0.09, 1.0, 0.09]} castShadow /><mesh geometry={cyl} material={M.rust} position={[0.14, 0.82, 0]} rotation={[0, 0, Math.PI / 2]} scale={[0.04, 0.3, 0.04]} />

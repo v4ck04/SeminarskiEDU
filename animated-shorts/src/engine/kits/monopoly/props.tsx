@@ -10,6 +10,7 @@ import {pop, type V3} from '../../core/clock';
 const INK = '#241726', FONT = '"Archivo Black", Impact, sans-serif', SERIF = 'Georgia, "Times New Roman", serif';
 const box = new THREE.BoxGeometry(1, 1, 1), cyl = new THREE.CylinderGeometry(1, 1, 1, 20), plane = new THREE.PlaneGeometry(1, 1), sph = new THREE.SphereGeometry(1, 14, 10), circ = new THREE.CircleGeometry(1, 28);
 const toon = (c: string, o: THREE.MeshToonMaterialParameters = {}) => lookToon({color: c, ...o});
+const shadeG = new THREE.ConeGeometry(0.35, 0.25, 18, 1, true);   // built once
 const cv = (w: number, h: number) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const tex = (c: HTMLCanvasElement) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 
@@ -79,7 +80,7 @@ export const Table: React.FC<{p: V3; w?: number; d?: number; lamp?: boolean}> = 
   return <group position={p}><mesh geometry={circ} material={M.blob} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]} scale={[w * 0.6, d * 0.6, 1]} />
     <mesh geometry={box} material={M.wood} position={[0, 0.53, 0]} scale={[w, 0.05, d]} castShadow receiveShadow />
     {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <mesh key={i} geometry={box} material={M.woodD} position={[a * (w / 2 - 0.08), 0.26, b * (d / 2 - 0.08)]} scale={[0.07, 0.52, 0.07]} />)}
-    {lamp && <><mesh geometry={cyl} material={M.ink} position={[0, 2.6, 0]} scale={[0.01, 1.4, 0.01]} /><mesh geometry={new THREE.ConeGeometry(0.35, 0.25, 18, 1, true)} material={M.lampShade} position={[0, 1.85, 0]} /><mesh geometry={sph} material={M.lamp} position={[0, 1.76, 0]} scale={0.07} /></>}
+    {lamp && <><mesh geometry={cyl} material={M.ink} position={[0, 2.6, 0]} scale={[0.01, 1.4, 0.01]} /><mesh geometry={shadeG} material={M.lampShade} position={[0, 1.85, 0]} /><mesh geometry={sph} material={M.lamp} position={[0, 1.76, 0]} scale={0.07} /></>}
   </group>; };
 
 // ---------- the board ----------

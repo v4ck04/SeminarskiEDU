@@ -225,10 +225,11 @@ const faceTex = (() => { if (typeof document === 'undefined') return null as any
   for (let i = 1; i <= 12; i++) { const a = (i / 12) * Math.PI * 2; g.fillText(String(i), 128 + Math.sin(a) * 92, 128 - Math.cos(a) * 92); }
   return tex(c); })();
 const CM = (() => { if (typeof document === 'undefined') return null as any; return {face: new THREE.MeshToonMaterial({gradientMap: ramp, map: faceTex}), hand: new THREE.MeshBasicMaterial({color: INK})}; })();
+const FACE_G = typeof document === 'undefined' ? null as any : new THREE.CircleGeometry(0.36, 32);   // built once (per-render geometry leaks GPU memory)
 export const StreetClock: React.FC<{hours: number}> = ({hours}) => {
   const [x, , z] = CLOCK, hA = -(hours / 12) * Math.PI * 2, mA = -(hours % 1) * Math.PI * 2;
   return <group position={[x, 3.42, z]}>{[1, -1].map((s) => <group key={s} rotation={[0, s > 0 ? 0 : Math.PI, 0]}>
-    <mesh geometry={new THREE.CircleGeometry(0.36, 32)} material={CM.face} position={[0, 0, 0.145]} />
+    <mesh geometry={FACE_G} material={CM.face} position={[0, 0, 0.145]} />
     <group position={[0, 0, 0.155]} rotation={[0, 0, hA]}><mesh geometry={PLANE} material={CM.hand} position={[0, 0.1, 0]} scale={[0.04, 0.2, 1]} /></group>
     <group position={[0, 0, 0.16]} rotation={[0, 0, mA]}><mesh geometry={PLANE} material={CM.hand} position={[0, 0.14, 0]} scale={[0.025, 0.28, 1]} /></group>
   </group>)}</group>;

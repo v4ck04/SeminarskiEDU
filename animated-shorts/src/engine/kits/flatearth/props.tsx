@@ -102,12 +102,13 @@ export const Placard: React.FC<{p: V3; lines: [string, number, string?][]; bg?: 
 
 // ---------- the Old Bedford fen: canal along x at FEN (z), markers, telescope, bridges, windmill, sky ----------
 export const FEN: V3 = [0, 0, -260];
+const skyG = new THREE.CylinderGeometry(185, 185, 160, 48, 1, true);   // built once (per-render geometry leaks GPU memory)
 export const MARKER_X = [-20, 0, 20];   // markers along the canal (world x; the real six miles are squeezed for the frame), all 2.4 m above the water
 export const MARKER_Y = 2.4;
 export const Fen: React.FC<{marks?: number[]; lift?: number; line?: number; scope?: V3}> = ({marks = [0, 0, 0], lift = 0, line = 0, scope}) => {
   const M = mats(), z = FEN[2];
   return <group>
-    <mesh geometry={new THREE.CylinderGeometry(185, 185, 160, 48, 1, true)} material={M.sky} position={[0, 60, z]} />
+    <mesh geometry={skyG} material={M.sky} position={[0, 60, z]} />
     <mesh geometry={circ} material={M.skyCap} position={[0, 139, z]} rotation={[Math.PI / 2, 0, 0]} scale={185} />
     {[-1, 1].map((sg) => <mesh key={'gr' + sg} geometry={plane} material={M.grass} position={[0, 0, z + sg * (3.4 + 95)]} rotation={[-Math.PI / 2, 0, 0]} scale={[380, 190, 1]} receiveShadow />)}
     {/* canal: water 5 m wide, sloped banks, towpath */}
