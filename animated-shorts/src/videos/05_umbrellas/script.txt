@@ -1,0 +1,20 @@
+[hook] He opened an umbrella shop in a town where it hadn't rained in three years.
+[dry] Dry Creek, 1931. Cracked roads, dead wells.
+[lastrain] A sign at the station. Last rain, 1928.
+[sign] Eli hangs his sign anyway. Eli's umbrellas.
+[laugh] The whole street laughs.
+[sheriff] The sheriff says, son, the only thing falling here is dust.
+[weeks] Week one, zero sales. Week two, zero.
+[noon] Every day at noon, Eli sits outside under an open umbrella and reads.
+[faint] Then a woman faints at the bus stop, 112 degrees.
+[shade] Eli opens an umbrella over her.
+[buys] Next morning, she buys one. Not for rain, for shade.
+[grow] Then her sister. Then the mailman. Then the whole church choir.
+[hatch] Mr. Hatch, who laughed the loudest, orders 500 black umbrellas. Half price.
+[paint] Eli doesn't fight. He paints his white.
+[compare] Black ones cook you. White ones bounce the sun.
+[friday] By Friday, the whole town walks under white.
+[stuck] Hatch is stuck with 500 black umbrellas.
+[storm] Then, one night, thunder. The first rain in three years.
+[eleven] It lasted 11 minutes.
+[end] And that's why, in a town where it never rains, the richest man sells umbrellas.
