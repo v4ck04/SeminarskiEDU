@@ -7,7 +7,7 @@ import {useMats} from '../../engine/kits/grocery/store';
 import {StreetSet, HouseSet, LivingSet, BankHall, OfficeSet, Bin, Calendar, Check, Envelope, Pen, Phone, MoneyBag, Cash, Paper, PaperPile, Stamp, BINS_P, CAL_P, DESK_P} from '../../engine/kits/junk/props';
 import {SHOT_REAL as R} from './timeline';
 import type {Stage} from './stage';
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: '07_junk/voice.wav', bed: null};
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: '07_junk/soundtrack.wav', bed: null};
 export const POPUPS: {t: number}[] = [{t: R.bag + 0.1}];
 /** transitions: [cut time, half-length s, card text] - dip to black around the cut (cards on the time jumps) */
 export const DIPS: [number, number, string?][] = [[R.mailbox, 0.12], [R.trash, 0.1], [R.deposit, 0.12], [R.later, 0.3, 'FOUR DAYS LATER'], [R.bag, 0.14],
