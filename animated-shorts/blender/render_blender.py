@@ -12,7 +12,7 @@ opt = {'from': 0, 'to': 10 ** 9, 'engine': 'eevee', 'samples': 32, 'scale': 100}
 for i, a in enumerate(argv):
     if a.startswith('--') and i + 1 < len(argv): opt[a[2:]] = argv[i + 1]
 F0, F1, SCALE = int(opt['from']), int(opt['to']), int(opt['scale'])
-SC = os.path.join(D, 'scene'); OUT = os.path.join(D, 'frames'); os.makedirs(OUT, exist_ok=True)
+SC = os.path.join(D, 'scene'); OUT = os.path.join(D, opt.get('out', 'frames')); os.makedirs(OUT, exist_ok=True)
 info = json.load(open(os.path.join(SC, 'info.json')))
 MATS = json.load(open(os.path.join(SC, 'materials.json')))
 GEO = {}
@@ -64,6 +64,89 @@ except Exception: pass
 world = bpy.data.worlds.new('world'); sc.world = world; world.use_nodes = True
 bgn = world.node_tree.nodes['Background']
 
+# ---------------- look v2: practical lights per place, ink lines, depth of field, glow + vignette ----------------
+LOOK = {}
+for cand in (os.path.join(os.path.dirname(os.path.abspath(__file__)), 'looks', info['video'] + '.json'),):
+    if os.path.exists(cand): LOOK = json.load(open(cand))
+NOLOOK = opt.get('look', '1') == '0'
+if NOLOOK: LOOK = {}
+col_lines = bpy.data.collections.new('withLines'); sc.collection.children.link(col_lines)
+col_flat = bpy.data.collections.new('noLines'); sc.collection.children.link(col_flat)
+if LOOK.get('lines'):
+    sc.render.use_freestyle = True; sc.render.line_thickness_mode = 'ABSOLUTE'
+    sc.render.line_thickness = LOOK['lines'].get('px', 2.0) * info['height'] / 1080 * SCALE / 100
+    vl = sc.view_layers[0]; vl.use_freestyle = True; fs = vl.freestyle_settings
+    for ls in list(fs.linesets): fs.linesets.remove(ls)
+    ls = fs.linesets.new('ink'); ls.select_by_collection = True; ls.collection = col_lines
+    ls.select_silhouette, ls.select_border, ls.select_crease, ls.select_external_contour = True, True, True, True
+    fs.crease_angle = math.radians(120)
+    ls.linestyle.color = srgb(LOOK['lines'].get('color', '#241726'))[:3]; ls.linestyle.thickness = 1.0
+PLIGHTS = []
+for pl in LOOK.get('places', []):
+    objs = []
+    for i, L in enumerate(pl.get('lights', [])):
+        ld = bpy.data.lights.new('%s_%d' % (pl['name'], i), 'POINT'); ld.energy = L.get('w', 50); ld.color = srgb(L.get('color', '#ffffff'))[:3]
+        ld.shadow_soft_size = L.get('r', 0.2)
+        lo = bpy.data.objects.new(ld.name, ld); lo.location = C @ Vector(L['p']); sc.collection.objects.link(lo); objs.append(lo)
+    PLIGHTS.append((pl, objs))
+def place_of(x):
+    for pl, objs in PLIGHTS:
+        if pl['x'][0] <= x <= pl['x'][1]: return pl
+    return None
+if LOOK:
+    cam_data.dof.use_dof = True; cam_data.dof.aperture_fstop = LOOK.get('fstop', 2.0); cam_data.dof.aperture_blades = 6
+    # compositor: glow on the bright bits + a soft vignette
+    try:
+        if 'compositing_node_group' in bpy.types.Scene.bl_rna.properties:
+            ng = bpy.data.node_groups.new('comp', 'CompositorNodeTree'); sc.compositing_node_group = ng
+            gin = ng.nodes.new('NodeGroupInput'); gout = ng.nodes.new('NodeGroupOutput')
+            ng.interface.new_socket('Image', in_out='INPUT', socket_type='NodeSocketColor'); ng.interface.new_socket('Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+            rl = ng.nodes.new('CompositorNodeRLayers'); src = rl.outputs['Image']; fin = lambda sock: ng.links.new(sock, gout.inputs[0])
+        else:
+            sc.use_nodes = True; ng = sc.node_tree
+            for n in list(ng.nodes): ng.nodes.remove(n)
+            rl = ng.nodes.new('CompositorNodeRLayers'); src = rl.outputs['Image']; comp = ng.nodes.new('CompositorNodeComposite'); fin = lambda sock: ng.links.new(sock, comp.inputs[0])
+        cur = src
+        if LOOK.get('glow', 0) > 0:
+            gl = ng.nodes.new('CompositorNodeGlare'); ng.links.new(cur, gl.inputs[0])
+            for k, v in (('glare_type', 'FOG_GLOW'), ('quality', 'MEDIUM'), ('threshold', 0.85), ('mix', LOOK['glow'] - 1.0), ('size', 7)):
+                try: setattr(gl, k, v)
+                except Exception: pass
+            for k, v in (('Type', 'Fog Glow'), ('Threshold', 0.85), ('Strength', LOOK['glow']), ('Size', 0.5)):
+                try: gl.inputs[k].default_value = v
+                except Exception: pass
+            cur = gl.outputs[0]
+        if LOOK.get('vignette', 0) > 0:
+            el = ng.nodes.new('CompositorNodeEllipseMask')
+            for k, v in (('width', 1.15), ('height', 1.05)):
+                try: setattr(el, k, v)
+                except Exception: pass
+            for k, v in (('Size', (1.15, 1.05)),):
+                try: el.inputs[k].default_value = v
+                except Exception: pass
+            bl = ng.nodes.new('CompositorNodeBlur')
+            for k, v in (('size_x', 300), ('size_y', 300), ('use_relative', False)):
+                try: setattr(bl, k, v)
+                except Exception: pass
+            try: bl.inputs['Size'].default_value = (300, 300)
+            except Exception: pass
+            ng.links.new(el.outputs[0], bl.inputs[0])
+            try: rmp = ng.nodes.new('CompositorNodeMapRange')
+            except Exception: rmp = ng.nodes.new('ShaderNodeMapRange')
+            ng.links.new(bl.outputs[0], rmp.inputs[0]); rmp.inputs[3].default_value = 1 - LOOK['vignette']; rmp.inputs[4].default_value = 1.0
+            try:
+                mx = ng.nodes.new('CompositorNodeMixRGB'); mx.blend_type = 'MULTIPLY'; ng.links.new(cur, mx.inputs[1]); ng.links.new(rmp.outputs[0], mx.inputs[2]); mx.inputs[0].default_value = 1.0; cur = mx.outputs[0]
+            except Exception:
+                mx = ng.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1.0
+                ng.links.new(cur, mx.inputs[6]); ng.links.new(rmp.outputs[0], mx.inputs[7]); cur = mx.outputs[2]
+        fin(cur)
+    except Exception as e:
+        print('compositor skipped:', e)
+        try: sc.compositing_node_group = None
+        except Exception: pass
+        try: sc.use_nodes = False
+        except Exception: pass
+
 # ---------------- textures / materials ----------------
 IMG = {}
 def image(k):
@@ -98,13 +181,20 @@ def material(k):
         # toon: diffuse light -> Shader to RGB -> 3-step ramp -> x base colour (+ emissive) -> emission
         dif = N.new('ShaderNodeBsdfDiffuse'); dif.inputs['Color'].default_value = (1, 1, 1, 1)
         s2r = N.new('ShaderNodeShaderToRGB'); L.new(dif.outputs[0], s2r.inputs[0])
-        bw = N.new('ShaderNodeRGBToBW'); L.new(s2r.outputs['Color'], bw.inputs[0])
-        ramp = N.new('ShaderNodeValToRGB'); ramp.color_ramp.interpolation = 'EASE'
-        e = ramp.color_ramp.elements; e[0].position, e[0].color = 0.10, (0.50, 0.52, 0.62, 1); e[1].position, e[1].color = 0.42, (1, 1, 1, 1)
-        mid = e.new(0.22); mid.color = (0.74, 0.74, 0.80, 1)
-        L.new(bw.outputs[0], ramp.inputs['Fac'])
-        lm = N.new('ShaderNodeMix'); lm.data_type = 'RGBA'; lm.blend_type = 'MULTIPLY'; lm.inputs['Factor'].default_value = 1
-        L.new(col, lm.inputs[6]); L.new(ramp.outputs['Color'], lm.inputs[7]); c2 = lm.outputs[2]
+        if LOOK:   # look v2: soft coloured light (lamps tint the room), lifted shadows, a gentle cool shadow hue
+            va = N.new('ShaderNodeVectorMath'); va.operation = 'MULTIPLY_ADD'; L.new(s2r.outputs['Color'], va.inputs[0])
+            va.inputs[1].default_value = (0.78, 0.78, 0.78); va.inputs[2].default_value = (0.30, 0.31, 0.38)
+            cl_ = N.new('ShaderNodeVectorMath'); cl_.operation = 'MINIMUM'; L.new(va.outputs[0], cl_.inputs[0]); cl_.inputs[1].default_value = (1.25, 1.22, 1.18)
+            lm = N.new('ShaderNodeMix'); lm.data_type = 'RGBA'; lm.blend_type = 'MULTIPLY'; lm.inputs['Factor'].default_value = 1
+            L.new(col, lm.inputs[6]); L.new(cl_.outputs[0], lm.inputs[7]); c2 = lm.outputs[2]
+        else:
+            bw = N.new('ShaderNodeRGBToBW'); L.new(s2r.outputs['Color'], bw.inputs[0])
+            ramp = N.new('ShaderNodeValToRGB'); ramp.color_ramp.interpolation = 'EASE'
+            e = ramp.color_ramp.elements; e[0].position, e[0].color = 0.10, (0.50, 0.52, 0.62, 1); e[1].position, e[1].color = 0.42, (1, 1, 1, 1)
+            mid = e.new(0.22); mid.color = (0.74, 0.74, 0.80, 1)
+            L.new(bw.outputs[0], ramp.inputs['Fac'])
+            lm = N.new('ShaderNodeMix'); lm.data_type = 'RGBA'; lm.blend_type = 'MULTIPLY'; lm.inputs['Factor'].default_value = 1
+            L.new(col, lm.inputs[6]); L.new(ramp.outputs['Color'], lm.inputs[7]); c2 = lm.outputs[2]
         if r.get('emissive') and r['emissive'] != '#000000':
             ad = N.new('ShaderNodeMix'); ad.data_type = 'RGBA'; ad.blend_type = 'ADD'; ad.inputs['Factor'].default_value = 1
             L.new(c2, ad.inputs[6]); ad.inputs[7].default_value = srgb(r['emissive']); c2 = ad.outputs[2]
@@ -180,7 +270,7 @@ POOL = {}   # geometry key -> [objects]
 def obj_for(gk, i):
     lst = POOL.setdefault(gk, [])
     while len(lst) <= i:
-        o = bpy.data.objects.new(gk + '.%d' % len(lst), mesh(gk)); sc.collection.objects.link(o); lst.append(o)
+        o = bpy.data.objects.new(gk + '.%d' % len(lst), mesh(gk)); col_flat.objects.link(o); lst.append(o)
     return lst[i]
 
 def apply(fr):
@@ -192,6 +282,11 @@ def apply(fr):
             sun.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler(); sun_data.color = srgb(L['color'])[:3]; sun_data.energy = L['i'] * 0.9
         elif L['type'] in ('AmbientLight', 'HemisphereLight'):
             cc = srgb(L['color']); amb = [amb[j] + cc[j] * L['i'] * 0.12 for j in range(3)]
+    camx = c['m'][12]; pl = place_of(camx)
+    for p2, objs in PLIGHTS:
+        for lo in objs: lo.hide_render = p2 is not pl
+    if pl:
+        sun_data.energy *= pl.get('sun', 1.0); sun_data.color = srgb(pl.get('sunColor', '#ffffff'))[:3]; amb = [a * pl.get('world', 1.0) for a in amb]
     bgn.inputs['Color'].default_value = (*amb, 1); bgn.inputs['Strength'].default_value = 1.0
     used = {}
     for row in fr['meshes']:
@@ -214,8 +309,23 @@ def apply(fr):
         cut = r0['type'] == 'MeshBasicMaterial' and r0.get('alphaTest', 0) > 0   # character cut-out parts now cast real shadows
         try: o.visible_shadow = bool(fl & 1) or cut
         except Exception: pass
+        inked = LOOK.get('lines') and r0['type'] != 'MeshBasicMaterial' and not r0.get('transparent') and r0.get('alphaTest', 0) == 0
+        want, other = (col_lines, col_flat) if inked else (col_flat, col_lines)
+        if o.name not in want.objects: want.objects.link(o)
+        if o.name in other.objects: other.objects.unlink(o)
+        if o.name in sc.collection.objects: sc.collection.objects.unlink(o)
     for gk, lst in POOL.items():
         for j in range(used.get(gk, 0), len(lst)): lst[j].hide_render = True
+    if LOOK:   # focus: first thing hit along the view axis (the subject is framed in the middle)
+        bpy.context.view_layer.update(); mw = cam.matrix_world; o0 = mw.translation; d = (mw.to_3x3() @ Vector((0, 0, -1))).normalized()
+        best = None
+        for dx, dy in ((0, 0), (0.04, 0), (-0.04, 0), (0, 0.06), (0, -0.06)):
+            dd = (mw.to_3x3() @ Vector((dx, dy, -1))).normalized()
+            hit, loc, *_ = sc.ray_cast(bpy.context.view_layer.depsgraph, o0, dd, distance=200)
+            if hit:
+                dist = (loc - o0).dot(d)
+                if best is None or dist < best: best = dist
+        cam_data.dof.focus_distance = best if best else 5.0
 
 t0, done = time.time(), 0
 with open(os.path.join(SC, 'frames.jsonl')) as fh:

@@ -1,0 +1,142 @@
+{
+ "comment": "per-place lighting for 07_junk (three.js coords: x y z). Places are picked by the camera x.",
+ "places": [
+  {
+   "name": "street",
+   "x": [
+    180,
+    250
+   ],
+   "sun": 1.0,
+   "sunColor": "#ffe8c8",
+   "world": 1.0,
+   "lights": [],
+   "dof": 1.0
+  },
+  {
+   "name": "house",
+   "x": [
+    280,
+    350
+   ],
+   "sun": 1.0,
+   "sunColor": "#ffe2b8",
+   "world": 1.0,
+   "lights": [],
+   "dof": 1.0
+  },
+  {
+   "name": "living",
+   "x": [
+    390,
+    410
+   ],
+   "sun": 0.75,
+   "sunColor": "#ffd8a8",
+   "world": 0.8,
+   "lights": [
+    {
+     "p": [
+      401.85,
+      0.95,
+      -1.4
+     ],
+     "color": "#ffb060",
+     "w": 120,
+     "r": 0.15
+    },
+    {
+     "p": [
+      401.6,
+      1.8,
+      -2.4
+     ],
+     "color": "#cfe4ff",
+     "w": 240,
+     "r": 0.8
+    }
+   ]
+  },
+  {
+   "name": "bank",
+   "x": [
+    490,
+    510
+   ],
+   "sun": 0.7,
+   "sunColor": "#fff0dc",
+   "world": 0.9,
+   "lights": [
+    {
+     "p": [
+      498.4,
+      3.1,
+      -1.0
+     ],
+     "color": "#fff4e0",
+     "w": 300,
+     "r": 0.4
+    },
+    {
+     "p": [
+      502.6,
+      2.6,
+      -2.0
+     ],
+     "color": "#ffe0b0",
+     "w": 180,
+     "r": 0.3
+    },
+    {
+     "p": [
+      497.0,
+      2.8,
+      1.5
+     ],
+     "color": "#fff4e0",
+     "w": 180,
+     "r": 0.4
+    }
+   ]
+  },
+  {
+   "name": "office",
+   "x": [
+    590,
+    610
+   ],
+   "sun": 0.6,
+   "sunColor": "#ffd0a0",
+   "world": 0.7,
+   "lights": [
+    {
+     "p": [
+      599.3,
+      1.1,
+      -1.5
+     ],
+     "color": "#ffb868",
+     "w": 100,
+     "r": 0.12
+    },
+    {
+     "p": [
+      601.7,
+      1.8,
+      -2.4
+     ],
+     "color": "#d8e8ff",
+     "w": 220,
+     "r": 0.8
+    }
+   ]
+  }
+ ],
+ "lines": {
+  "px": 3.5,
+  "color": "#241726"
+ },
+ "glow": 0.4,
+ "vignette": 0.4,
+ "fstop": 2.0
+}
