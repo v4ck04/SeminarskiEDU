@@ -5,6 +5,8 @@ argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 D = os.path.abspath(argv[0] if argv else 'out/blender/07_junk')
 info = json.load(open(os.path.join(D, 'scene', 'info.json')))
 FR, OV, AU = os.path.join(D, 'frames'), os.path.join(D, 'overlay'), os.path.join(D, 'audio.wav')
+for cand in (os.path.join('public', info['video'], 'soundtrack.wav'), os.path.join('public', info['video'], 'voice.wav')):   # newest mix wins
+    if os.path.exists(cand): AU = os.path.abspath(cand); break
 have = set(f for f in os.listdir(FR) if f.endswith('.png'))
 frames = []
 for i in range(info['from'], info['to'] + 1):   # contiguous from the first frame; stop at the first gap
