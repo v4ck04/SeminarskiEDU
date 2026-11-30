@@ -11,7 +11,7 @@ import {Pie, PieTray, Slate, CoinTin, Jar, Coin, Eggs, Flour, Firewood, Chains, 
 import {T} from '../../engine/core/clock';
 import {SHOT_REAL} from './timeline';
 import {type Stage, STAND, SLATE, TIN_IN, BANK_DOOR} from './stage';
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: '06_pie/voice.wav', bed: null};
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: '06_pie/soundtrack.wav', bed: null};
 export const POPUPS: {t: number}[] = [{t: SHOT_REAL.friday + 0.1}];
 const G0 = T('monday', 'Chains'), G1 = SHOT_REAL.tin, Y0 = SHOT_REAL.later, Y1 = T('later', 'the');
 /** the crash: a grey wash from "Chains" to the end of the question; "ONE YEAR LATER" card */
