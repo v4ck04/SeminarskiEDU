@@ -1,0 +1,15 @@
+[hook] She gave away pie and told everyone to pay tomorrow.
+[town] Millbrook, 1931. Nobody has money,
+[bank] not even the bank.
+[sign] Rosa hangs a sign on her bakery. Pie today, pay tomorrow.
+[banker] The banker across the street laughs so hard he drops his cigar. Lady, tomorrow never pays.
+[day1] Day one, 40 pies out the door, zero cents back.
+[day2] Day two, a farmer brings a dime, then a teacher, then a kid with a jar of pennies.
+[friday] By Friday, half the town has paid.
+[goods] The other half brings eggs, flour, firewood.
+[monday] Then, one Monday morning, the bank doesn't open. Chains on the doors. Everyone's savings, gone.
+[where] So where does a town keep its money when it can't trust a bank?
+[tin] In a pie tin, behind Rosa's counter. Every name, every coin chalked on the wall.
+[later] One year later, the banker shuffles into the bakery.
+[hat] Hat in hand, he needs a loan.
+[slide] Rosa slides a pie across the counter. Pay tomorrow.
