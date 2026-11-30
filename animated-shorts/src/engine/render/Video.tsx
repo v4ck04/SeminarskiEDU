@@ -13,6 +13,7 @@ import {Character} from '../chars/rig';
 import {WORDS, CAPS} from '@story/timeline';
 import {AUDIO, SetBefore, SetAfter, useSetData, POPUPS, HUD} from '@story/set';
 import {SubscribePopup} from './SubscribePopup';
+import {Dump} from './Dump';
 export {TOTAL};
 
 const Rig: React.FC<{c: Cam}> = ({c}) => { const {camera} = useThree(); camera.layers.enableAll(); applyCam(camera as THREE.PerspectiveCamera, c); return null; };   // characters live on a separate layer (NOINK)
@@ -42,25 +43,29 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
     fontSize: 74 * k, color: '#fff', WebkitTextStroke: `${11 * k}px #000`, paintOrder: 'stroke fill', padding: `0 ${50 * k}px`}}>{txt}</div>;
 };
 
-export const Video: React.FC = () => {
+/** mode: 'full' (default) | 'dump' = Blender export (3D only + Dump, no 2D layers) | 'overlay' = 2D layers only on transparent (for the Blender composite) */
+export const Video: React.FC<{mode?: 'full' | 'dump' | 'overlay'; dumpUrl?: string}> = ({mode = 'full', dumpUrl = ''}) => {
   const fr = useCurrentFrame(), {width, height} = useVideoConfig(), rt = fr / 30, f = warp(rt) * 30;
   const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, vel = velocities(f, st), fl = flashAt(rt);
   return (
-    <AbsoluteFill style={{backgroundColor: '#000'}}>
-      {AUDIO.voice && <Audio src={staticFile(AUDIO.voice)} />}
-      {AUDIO.bed && <Audio src={staticFile(AUDIO.bed)} />}
-      <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: 0.05, far: 450}}>
+    <AbsoluteFill style={{backgroundColor: mode === 'overlay' ? 'transparent' : '#000'}}>
+      {mode === 'full' && AUDIO.voice && <Audio src={staticFile(AUDIO.voice)} />}
+      {mode === 'full' && AUDIO.bed && <Audio src={staticFile(AUDIO.bed)} />}
+      {mode !== 'overlay' && <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: 0.05, far: 450}}>
         <color attach="background" args={[LOOK_SKY.day.cap]} />
         <Rig c={cc} />
         <Lights at={cc.anchor} />
         <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod="day" />
         {st.people.map((p, i) => <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod="day" />
-      </ThreeCanvas>
+        {mode === 'dump' && <Dump f={fr} url={dumpUrl} />}
+      </ThreeCanvas>}
+      {mode === 'dump' ? null : <>
       {fl > 0 && <AbsoluteFill style={{backgroundColor: '#fff', opacity: fl}} />}
       {HUD && <HUD t={rt} width={width} height={height} />}
       <Caption f={fr} width={width} height={height} />
       {(POPUPS ?? []).map((p, i) => <SubscribePopup key={i} p={p} t={rt} width={width} height={height} />)}
+      </>}
     </AbsoluteFill>
   );
 };

@@ -6,7 +6,10 @@
     "still": "remotion still src/index.ts Preview out/still.png --frame=60",
     "preview": "remotion render src/index.ts Preview out/preview.mp4 --concurrency=2 --gl=angle",
     "gates": "tsx --tsconfig src/videos/02_piggly_wiggly/tsconfig.json src/engine/check/gates.ts",
-    "full": "remotion render src/index.ts Video out/full.mp4 --concurrency=2 --gl=angle"
+    "full": "remotion render src/index.ts Video out/full.mp4 --concurrency=2 --gl=angle",
+    "blender-export": "node src/engine/tools/blender_export.mjs",
+    "overlay": "node -e \"const v=process.env.VIDEO;require('child_process').execSync('npx remotion render src/index.ts Overlay out/blender/'+v+'/overlay --sequence --image-format=png --concurrency=2 --gl=angle',{stdio:'inherit'})\"",
+    "blender-finish": "node src/engine/tools/blender_finish.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^8.18.0",
