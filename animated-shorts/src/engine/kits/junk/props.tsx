@@ -178,7 +178,7 @@ export const HouseSet: React.FC = () => { const M = mats(), X = HOUSE[0];
   </group>; };
 /** a trash bin; open 0..1 tilts the lid back */
 export const Bin: React.FC<{p: V3; open?: number}> = ({p, open = 0}) => { const M = mats();
-  return <group position={p}>{M_([0, 0.005, 0], [0.4, 0.01, 0.4], M.blob, circ, [-Math.PI / 2, 0, 0], false)}
+  return <group position={p}>{M_([0, 0.005, 0], [0.4, 0.4, 1], M.blob, circ, [-Math.PI / 2, 0, 0], false)}
     <mesh geometry={cyl} material={M.bin} position={[0, 0.42, 0]} scale={[0.3, 0.84, 0.3]} castShadow />
     <group position={[0, 0.86, -0.3]} rotation={[-open * 1.9, 0, 0]}><mesh geometry={cyl} material={M.binB} position={[0, 0.02, 0.3]} scale={[0.32, 0.05, 0.32]} castShadow /></group></group>; };
 
@@ -257,7 +257,7 @@ export const Phone: React.FC<{p: V3; r?: V3; s?: number; state: 0 | 1}> = ({p, r
 /** a money bag, fill 0..1 (flat -> fat), with a $ */
 export const MoneyBag: React.FC<{p: V3; fill: number; s?: number}> = ({p, fill, s = 1}) => { const M = mats(), f = 0.35 + 0.65 * Math.max(0, Math.min(1, fill));
   const dol = cached('dollar', () => { const c = cv(256, 256), g = c.getContext('2d')!; g.fillStyle = '#c8b088'; g.fillRect(0, 0, 256, 256); g.fillStyle = '#2f6a2a'; g.font = `900 200px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('$', 128, 140); return lookToon({map: tex(c)}); });
-  return <group position={p} scale={s}>{M_([0, 0.005, 0], [0.4, 0.01, 0.4], M.blob, circ, [-Math.PI / 2, 0, 0], false)}
+  return <group position={p} scale={s}>{M_([0, 0.005, 0], [0.4, 0.4, 1], M.blob, circ, [-Math.PI / 2, 0, 0], false)}
     <mesh geometry={bagG} material={M.bag} position={[0, 0.32 * f, 0]} scale={[0.36 * f + 0.08, 0.34 * f, 0.3 * f + 0.06]} castShadow />
     <mesh geometry={plane} material={dol} position={[0, 0.34 * f, 0.31 * f + 0.07]} scale={0.26 * f} />
     {M_([0, 0.68 * f + 0.02, 0], [0.12, 0.12, 0.12], M.bagD, sph)}{M_([0, 0.68 * f + 0.1, 0], [0.18, 0.06, 0.18], M.bagD, cyl)}</group>; };

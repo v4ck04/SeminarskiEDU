@@ -114,7 +114,18 @@ def material(k):
         if r.get('emissive') and r['emissive'] != '#000000':
             sh.inputs['Emission Color'].default_value = srgb(r['emissive']); sh.inputs['Emission Strength'].default_value = 1.0
     final = sh.outputs[0]
-    op = float(r.get('opacity', 1))
+    op = float(r.get('opacity', 1)) if r.get('transparent') else 1.0
+    if unlit and op < 1 and alpha is None:   # see-through flat colour (contact blobs, glass): plain alpha on a black-backed Principled
+        pr = N.new('ShaderNodeBsdfPrincipled'); L.new(col, pr.inputs['Base Color']); pr.inputs['Roughness'].default_value = 1.0
+        try: pr.inputs['Specular IOR Level'].default_value = 0.0
+        except Exception: pass
+        L.new(col, pr.inputs['Emission Color']); pr.inputs['Emission Strength'].default_value = 1.0; pr.inputs['Alpha'].default_value = min(1.0, op * 1.4)
+        L.new(pr.outputs[0], out.inputs['Surface']); m.use_backface_culling = False
+        for attr, val in (('surface_render_method', 'DITHERED'), ('blend_method', 'HASHED'), ('use_transparent_shadow', True)):
+            try: setattr(m, attr, val)
+            except Exception: pass
+        MAT[k] = m; return m
+    if not (r.get('transparent') or r.get('alphaTest', 0) > 0): alpha = None   # three.js ignores texture alpha on opaque materials
     if alpha is not None or op < 1:
         tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader')
         if alpha is not None and r.get('alphaTest', 0) > 0:   # alpha test -> hard cut
@@ -125,7 +136,7 @@ def material(k):
         if fac is not None: L.new(fac, mx.inputs['Fac'])
         else: mx.inputs['Fac'].default_value = op
         L.new(tr.outputs[0], mx.inputs[1]); L.new(final, mx.inputs[2]); final = mx.outputs[0]
-        for attr, val in (('surface_render_method', 'DITHERED' if r.get('alphaTest', 0) > 0 or op >= 1 else 'BLENDED'), ('blend_method', 'CLIP' if r.get('alphaTest', 0) > 0 else 'BLEND')):
+        for attr, val in (('surface_render_method', 'DITHERED'), ('blend_method', 'CLIP' if r.get('alphaTest', 0) > 0 else 'HASHED')):
             try: setattr(m, attr, val)
             except Exception: pass
         if op < 1 or not r.get('depthWrite', True):
@@ -195,7 +206,11 @@ def apply(fr):
             slot.link = 'OBJECT'; slot.material = material(mks[min(si, len(mks) - 1)])
         r0 = MATS[mks[0]]
         blob = r0['type'] == 'MeshBasicMaterial' and r0.get('color') == '#000000' and r0.get('opacity', 1) < 0.6 and not r0.get('map')
-        if blob: o.hide_render = True; continue   # the fake blob shadows: Blender casts real ones
+        if blob:
+            o.matrix_world = Matrix.Translation((0, 0, 0.012)) @ o.matrix_world   # lift off the ground (depth fight)
+            try: o.visible_shadow = False
+            except Exception: pass
+            continue   # soft contact blob under the feet (no shadow of its own)
         cut = r0['type'] == 'MeshBasicMaterial' and r0.get('alphaTest', 0) > 0   # character cut-out parts now cast real shadows
         try: o.visible_shadow = bool(fl & 1) or cut
         except Exception: pass
