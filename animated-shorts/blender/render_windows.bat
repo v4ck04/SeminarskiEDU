@@ -17,7 +17,7 @@ for /d %%D in ("C:\Program Files\Blender Foundation\Blender*") do if exist "%%D\
 for /d %%D in ("%LOCALAPPDATA%\Programs\Blender Foundation\Blender*") do if exist "%%D\blender.exe" set "BL=%%D\blender.exe"
 if exist "C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe" set "BL=C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe"
 if "%BL%"=="" for /f "delims=" %%P in ('where blender 2^>nul') do set "BL=%%P"
-if "%BL%"=="" for /d %%D in ("D:\Program Files\Blender Foundation\Blender*" "D:\Blender*" "C:\Blender*") do if exist "%%D\blender.exe" set "BL=%%D\blender.exe"
+if "%BL%"=="" for /d %%D in ("D:\Program Files\Blender Foundation\Blender*" "D:\Blender Foundation\Blender*" "C:\Blender Foundation\Blender*" "D:\Blender*" "C:\Blender*") do if exist "%%D\blender.exe" set "BL=%%D\blender.exe"
 if "%BL%"=="" if exist "%LOCALAPPDATA%\Microsoft\WindowsApps\blender.exe" set "BL=%LOCALAPPDATA%\Microsoft\WindowsApps\blender.exe"
 if not "%BLENDER%"=="" set "BL=%BLENDER%"
 if "%BL%"=="" (
