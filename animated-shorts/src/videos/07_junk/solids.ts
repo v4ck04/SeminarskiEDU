@@ -11,7 +11,7 @@ export const SOLIDS: Box[] = [
   [B - 4.5, B + 4.5, 0, 3.5, -3.5, -3.4, 'bank back'], [B - 4.55, B - 4.45, 0, 3.5, -4, 4], [B + 4.45, B + 4.55, 0, 3.5, -4, 4, 'bank R'],
   [B - 3.45, B + 0.25, 0, 0.8, -1.55, -0.85, 'counter'],
   [O - 4, O + 4, 0, 3.2, -3.1, -3.0, 'office back'], [O - 4.05, O - 3.95, 0, 3.2, -3.5, 3.5, 'office L'], [O + 3.95, O + 4.05, 0, 3.2, -3.5, 3.5, 'office R'],
-  [O - 1.05, O + 1.05, 0, 0.78, -1.8, -0.8, 'desk'], [O - 3.2, O - 1.6, 0, 2.2, -2.95, -2.55, 'bookshelf'],
+  [O - 1.05, O + 1.05, 0, 0.58, -1.8, -0.8, 'desk'], [O - 3.2, O - 1.6, 0, 2.2, -2.95, -2.55, 'bookshelf'],
 ].map((b) => (b.length === 6 ? [...b, 'bank L'] : b) as Box);
 export const LOGIC_SOLIDS: Box[] = SOLIDS.filter((b) => b[2] < 1 && !b[6].startsWith('armchair'));
 export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [];

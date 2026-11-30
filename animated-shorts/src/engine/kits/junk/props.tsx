@@ -234,8 +234,7 @@ export const OfficeSet: React.FC = () => { const M = mats(), X = OFFICE[0];
     {M_([X, 0.012, -0.6], [3.4, 0.02, 2.6], M.rug, box, [0, 0, 0], false)}
     <group position={[X + 1.7, 1.75, -2.98]}>{M_([0, 0, 0], [2.0, 1.5, 0.06], M.frame)}{M_([0, 0, 0.035], [1.8, 1.3, 0.02], M.winView, box, [0, 0, 0], false)}</group>
     <group position={[X - 2.4, 0, -2.75]}>{M_([0, 1.1, 0], [1.6, 2.2, 0.4], M.shelf)}{[0.4, 1.0, 1.6].map((y, i) => <group key={y}>{[0, 1, 2, 3, 4, 5, 6].map((k) => M_([-0.6 + k * 0.2, y + 0.15, 0.12], [0.14, 0.32, 0.26], M.books[(i + k) % 4]))}</group>)}</group>
-    <group position={DESK_P}>{M_([0, 0.37, 0], [2.0, 0.74, 0.9], M.desk)}{M_([0, 0.755, 0], [2.1, 0.04, 1.0], M.deskTop)}{M_([0.55, 0.85, 0.42], [0.7, 0.18, 0.05], M.plate, box, [-0.3, 0, 0], false)}</group>
-    {M_([X, 0.45, -2.1], [0.8, 0.9, 0.6], M.leather)}{M_([X, 1.1, -2.35], [0.8, 0.8, 0.15], M.leather)}
+    <group position={DESK_P}>{M_([0, 0.27, 0], [2.0, 0.54, 0.9], M.desk)}{M_([0, 0.555, 0], [2.1, 0.04, 1.0], M.deskTop)}{M_([0.55, 0.65, 0.42], [0.7, 0.18, 0.05], M.plate, box, [-0.3, 0, 0], false)}</group>
   </group>; };
 
 // ---------- props ----------

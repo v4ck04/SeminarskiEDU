@@ -30,7 +30,7 @@ export const SetBefore: React.FC<P> = ({st}) => (<>
   {st.loc === 'house' && <><HouseSet />{BINS_P.map((b, i) => <Bin key={i} p={b} open={st.bins[i]} />)}</>}
   {st.loc === 'living' && <><LivingSet /><Calendar p={CAL_P} day={st.cal.day} sub={st.cal.sub} red={st.cal.red} flip={st.cal.flip} /></>}
   {st.loc === 'bank' && <BankHall vault={st.vault} cash={st.vaultCash} />}
-  {st.loc === 'office' && <><OfficeSet /><PaperPile p={[DESK_P[0] - 0.55, 0.775, DESK_P[2]]} n={st.pile} /></>}
+  {st.loc === 'office' && <><OfficeSet /><PaperPile p={[DESK_P[0] - 0.55, 0.575, DESK_P[2]]} n={st.pile} /></>}
   {st.checks.map((c, i) => <Check key={i} p={c.p} r={c.r} s={c.s} kind={c.kind} sign={c.sign} mark={c.mark} />)}
   {st.env && <Envelope p={st.env.p} open={st.env.open} s={st.env.s} />}
   {st.pen && <Pen p={st.pen} />}

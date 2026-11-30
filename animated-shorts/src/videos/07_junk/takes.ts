@@ -41,7 +41,7 @@ export const TAKES: Take[] = [
   {name: 'vault', why: 'into the vault, the wheel spins shut', keys: [K(R.vault, ['pat', 'pos:502.6,1.15,-3.32,1.1'], 'FS', -25, 6, 48, {push: 1.05})]},
   {name: 'office', why: 'weeks later: the president finds the blunder', keys: [
     K(R.office, 'prez', 'MS', 0, 6, 42, {push: 1.06}),
-    K(T('office', 'noticed'), 'pos:600.2,0.95,-1.65,0.3', 'MS', 0, 4, 38, {move: 'pullpush', bump: 0.04, dur: 0.35}),
+    K(T('office', 'noticed'), 'pos:600.2,0.9,-1.65,0.3', 'MS', 0, 4, 38, {move: 'pullpush', bump: 0.04, dur: 0.35}),
     K(T('office', 'blunder'), 'prez', 'MCU', 10, 3, 40, {move: 'pullpush', bump: 0.05, dur: 0.3})]},
   {name: 'lawyers', why: 'the lawyers march in with the lawsuit; whip to the president on "jail"', keys: [
     K(R.lawyers, ['prez', 'lawyer1', 'lawyer2'], 'FS', 0, 10, 50, {push: 1.04}),
@@ -50,7 +50,7 @@ export const TAKES: Take[] = [
   {name: 'home', why: 'the question: he sits calm at home', keys: [K(R.home, 'pat', 'MS', -20, 6, 42, {push: 1.1})]},
   {name: 'deadline', why: 'the bank missed its own deadline', keys: [
     K(R.deadline, ['pat', CAL], 'MS', 15, 6, 46),
-    K(T('deadline', 'deadline'), 'pos:397.65,1.72,-2.92,0.45', 'MS', 0, 2, 40, {move: 'pullpush', bump: 0.05, dur: 0.35})]},
+    K(T('deadline', 'deadline'), 'pos:399.25,1.72,-2.92,0.45', 'MS', 0, 2, 40, {move: 'pullpush', bump: 0.05, dur: 0.35})]},
   {name: 'sorry', why: 'all he wanted: a polite apology', keys: [K(R.sorry, 'pat', 'MS', 0, 4, 42, {push: 1.08})]},
   {name: 'letter', why: 'months later: the apology arrives', keys: [
     K(R.letter, ['pat', 'mailman'], 'FS', 20, 6, 46),
@@ -58,9 +58,9 @@ export const TAKES: Take[] = [
   {name: 'return', why: 'every penny back on the counter', keys: [K(R.return, ['pat', 'teller'], 'MS', 45, 8, 46, {push: 1.05})]},
   {name: 'write', why: 'his own check: zoom down onto the scribble', keys: [
     K(R.write, 'pat', 'MS', 30, 6, 42),
-    K(T('write', 'scribbled'), COUNTER, 'MS', 0, 60, 40, {move: 'pullpush', bump: 0.05, dur: 0.4})]},
+    K(T('write', 'scribbled'), COUNTER, 'MS', 70, 42, 40, {move: 'pullpush', bump: 0.05, dur: 0.4})]},
   {name: 'paid', why: 'PAID again: zoom out to his wink', keys: [
-    K(R.paid, COUNTER, 'MS', 0, 75, 40, {push: 1.06}),
+    K(R.paid, COUNTER, 'MS', 70, 42, 40, {push: 1.06}),
     K(T('paid', 'again'), 'pat', 'MCU', 20, 4, 40, {move: 'pullpush', bump: 0.05, dur: 0.3})]},
 ];
 export const KICKS: Kick[] = [{t: T('paid', 'cashed') + 0.2, a: 0.8, z: 0.015}, {t: T('phone', 'fainted') + 0.3, a: 0.6, z: 0.01}];

@@ -33,7 +33,7 @@ export const PAT_MB: V3 = [MAILBOX_P[0] - 0.5, 0, MAILBOX_P[2] + 0.35];
 export const PAT_CHAIR: V3 = [CHAIR_P[0], 0, CHAIR_P[2] + 0.1];
 export const PAT_COUNTER: V3 = [498.4, 0, -0.45];
 export const TELLER: V3 = [498.4, 0, -1.85];
-export const PREZ: V3 = [DESK_P[0], 0, DESK_P[2] - 0.75];
+export const PREZ: V3 = [DESK_P[0], 0, DESK_P[2] - 0.8];
 const SLOT: V3 = [ATM_P[0], 0.8, 0.26];
 const HOLD = (p: V3, dx = 0.18): V3 => [p[0] + dx, 0.72, p[2] + 0.2];
 
@@ -108,13 +108,13 @@ export function stage(f: number): Stage {
       const bl = w('phone', 'balance'), ne = w('phone', 'nearly'), fa = w('phone', 'fainted');
       pat(PAT_CHAIR, [[0, 'idle', 'neutral'], [bl + 4, 'idle', 'surprised'], [ne, 'idle', 'shock'], [fa + 4, 'slump', 'closed']], {sit: true, gaze: lf < fa ? [PAT_CHAIR[0] + 0.12, 0.85, PAT_CHAIR[2] + 0.35] : undefined});
       const st1: 0 | 1 = lf >= bl + 4 ? 1 : 0, u = ease((lf - fa) / 10);
-      st.phone = {p: lerp3([PAT_CHAIR[0] + 0.12, 0.85, PAT_CHAIR[2] + 0.38], [PAT_CHAIR[0] + 0.3, 0.012, PAT_CHAIR[2] + 0.75], u), r: [-0.25 - u * 1.33, 0, u * 0.7], state: st1, s: 1.0};
+      st.phone = {p: lerp3([PAT_CHAIR[0] + 0.12, 0.85, PAT_CHAIR[2] + 0.38], [PAT_CHAIR[0] + 0.3, 0.035, PAT_CHAIR[2] + 0.75], u), r: [-0.25 - u * 1.33, 0, u * 0.7], state: st1, s: 1.0};
       break;
     }
     case 'cashed': {
       st.loc = 'living'; st.cal = {day: 'FRI', sub: 'JUNE'};
       pat(PAT_CHAIR, [[0, 'slump', 'closed'], [w('cashed', 'real') - 2, 'idle', 'shock']], {sit: true});
-      st.phone = {p: [PAT_CHAIR[0] + 0.3, 0.012, PAT_CHAIR[2] + 0.75], r: [-Math.PI / 2, 0, 0.7], state: 1, s: 1.0};
+      st.phone = {p: [PAT_CHAIR[0] + 0.3, 0.035, PAT_CHAIR[2] + 0.75], r: [-Math.PI / 2, 0, 0.7], state: 1, s: 1.0};
       break;
     }
     case 'bag': {
@@ -145,7 +145,7 @@ export function stage(f: number): Stage {
       st.loc = 'office';
       const no = w('office', 'noticed'), bl = w('office', 'blunder');
       P.push({who: 'prez', p: PREZ, ...seq(lf, [[0, 'idle', 'neutral'], [no - 6, 'present', 'surprised'], [bl, 'idle', 'rage']]), gaze: lf < bl ? [PREZ[0] + 0.2, 0.95, PREZ[2] + 0.35] : 'cam'});
-      if (lf >= no - 6) st.papers.push({p: [PREZ[0] + 0.2, 0.95, PREZ[2] + 0.4], kind: 'blunders', k: cl((lf - no + 6) / 6), s: 0.85});
+      if (lf >= no - 6) st.papers.push({p: [PREZ[0] + 0.2, 0.9, PREZ[2] + 0.45], kind: 'blunders', k: cl((lf - no + 6) / 6), s: 0.85});
       break;
     }
     case 'lawyers': {
@@ -167,8 +167,8 @@ export function stage(f: number): Stage {
     case 'deadline': {
       st.loc = 'living'; st.cal = {day: 'MISSED', sub: 'DEADLINE', red: true};
       const dl = w('deadline', 'deadline');
-      pat([CAL_P[0] + 0.85, 0, -1.9], [[0, 'idle', 'smirk'], [dl - 10, 'point', 'grin']], {pointUp: true, gaze: lf < dl + 20 ? CAL_P : 'cam'});
-      st.papers.push({p: [CAL_P[0] - 0.75, 1.7, -2.93], kind: 'deadline', s: 0.9, k: cl((lf - w('deadline', 'legal') + 4) / 6)});
+      pat([CAL_P[0] + 0.45, 0, -1.75], [[0, 'idle', 'smirk'], [dl - 10, 'point', 'grin']], {pointUp: true, gaze: lf < dl + 20 ? CAL_P : 'cam'});
+      st.papers.push({p: [CAL_P[0] + 0.85, 1.7, -2.93], kind: 'deadline', s: 0.9, k: cl((lf - w('deadline', 'legal') + 4) / 6)});
       break;
     }
     case 'sorry': {
