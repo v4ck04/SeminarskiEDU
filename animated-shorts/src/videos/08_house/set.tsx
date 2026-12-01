@@ -11,7 +11,7 @@ import {Chair} from '../../engine/kits/desert/props';
 import {Cash} from '../../engine/kits/junk/props';
 import {SHOT_REAL as R} from './timeline';
 import {type Stage, PODIUM, MAP_P, WALTER_YARD} from './stage';
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: '08_house/voice.wav', bed: null};
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: '08_house/soundtrack.wav', bed: null};
 export const POPUPS: {t: number}[] = [{t: R.box + 0.1}];
 export const HUD: React.FC<{t: number; width: number; height: number}> | null = null;
 export const useSetData = () => useMats();
