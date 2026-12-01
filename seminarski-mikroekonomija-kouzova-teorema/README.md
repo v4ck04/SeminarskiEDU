@@ -5,8 +5,9 @@
 - `Milica Pesic - Kouzova teorema.pdf`: рад за предају (18 страна: насловна, садржај и 16 нумерисаних).
 - `rad.md`: текст рада, извезен из Claude документа (ревизија 14).
 - `build.py`: прави PDF из `rad.md` (pandoc са MathML за формуле, Chromium за прелом, садржај са бројевима страна у два пролаза).
+- `Milica Pesic - Kouzova teorema - beleske za odbranu.pdf`: белешке за одбрану (7 страна), из `beleske.md` преко `build_beleske.py`.
 - `logo.png`: лого факултета, исти као у раду „Међународно кретање капитала“.
 
 Литература: 14 извора на српском, сви доступни на интернету. У PDF-у су адресе извора исписане у целини.
 
-Поновна израда: `python3 build.py`
+Поновна израда: `python3 build.py` (рад) и `python3 build_beleske.py` (белешке)
