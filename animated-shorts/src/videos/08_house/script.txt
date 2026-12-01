@@ -1,0 +1,23 @@
+[hook] He bought the ugliest house in town for one dollar,
+[laugh] and the whole town laughed.
+[town] Pinecrest, 1934.
+[roof] The roof leaked,
+[stairs] the stairs screamed,
+[cursed] and everyone swore the place was cursed.
+[auction] At the auction, nobody else raised a hand.
+[sold] Sold for one dollar to Walter, the town's broke mailman.
+[bets] His neighbors placed bets on how long he'd last. Most said one week.
+[night1] Night one, the floor creaked.
+[night2] Night two, the pipes howled.
+[night3] Night three, Walter found the reason.
+[brick] A loose brick in the basement wall.
+[box] Behind it, a rusty tin box.
+[deeds] Inside, a stack of old papers. Deeds.
+[map] The man who built the house had secretly bought every empty lot on Main Street, and never told a soul.
+[valid] The papers were still valid, and every lot belonged to whoever owned the house. Walter.
+[bank] The bank wanted those lots.
+[mayor] The mayor wanted those lots.
+[rent] The neighbors who laughed now paid him rent.
+[never] And Walter? He never moved out.
+[fixed] He just fixed the stairs, so they finally stopped screaming.
+[end] Not bad, for one dollar.

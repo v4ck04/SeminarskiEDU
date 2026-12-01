@@ -13,21 +13,27 @@ import {Character} from '../chars/rig';
 import {WORDS, CAPS} from '@story/timeline';
 import {AUDIO, SetBefore, SetAfter, useSetData, POPUPS, HUD} from '@story/set';
 import {SubscribePopup} from './SubscribePopup';
+import * as STORY_LOOK from '@story/look';
 import {Dump} from './Dump';
 export {TOTAL};
 
 const Rig: React.FC<{c: Cam}> = ({c}) => { const {camera} = useThree(); camera.layers.enableAll(); applyCam(camera as THREE.PerspectiveCamera, c); return null; };   // characters live on a separate layer (NOINK)
 
 /** one warm key sun (casts shadows) + cool sky fill + a little ambient — see references/07_BASIC_LIGHT.md */
-const Lights: React.FC<{at: THREE.Vector3}> = ({at}) => {
-  const L = LOOK_LIGHT, target = React.useMemo(() => new THREE.Object3D(), []);
+/** a story may light each moment itself: look.ts `export const LIGHT_AT = (t) => ({...LOOK_LIGHT overrides, bg?, points?: [{p, color, i, dist?, shadow?}]})` */
+type LightAt = Partial<typeof LOOK_LIGHT> & {bg?: string; points?: {p: [number, number, number]; color: string; i: number; dist?: number; shadow?: boolean}[]};
+const LIGHT_AT: ((t: number, st?: any) => LightAt) | undefined = (STORY_LOOK as any).LIGHT_AT;
+const Lights: React.FC<{at: THREE.Vector3; t: number; st?: unknown}> = ({at, t, st}) => {
+  const o = LIGHT_AT ? LIGHT_AT(t, st) : {}, L = {...LOOK_LIGHT, ...o}, target = React.useMemo(() => new THREE.Object3D(), []);
   target.position.set(at.x, 0, at.z);
   return (<>
     <primitive object={target} />
     <ambientLight intensity={L.ambI} color={L.amb} />
     <hemisphereLight args={[L.skyFill, L.groundFill, L.hemiI]} />
     <directionalLight position={[at.x + L.sunOff[0], L.sunOff[1], at.z + L.sunOff[2]]} target={target} intensity={L.sunI} color={L.sun} castShadow
-      shadow-mapSize={[2048, 2048]} shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={20} shadow-camera-bottom={-20} shadow-bias={-0.0004} />
+      shadow-mapSize={[2048, 2048]} shadow-camera-left={-14} shadow-camera-right={14} shadow-camera-top={14} shadow-camera-bottom={-14} shadow-bias={-0.0004} shadow-normalBias={0.02} />
+    {(o.points ?? []).map((q, i) => <pointLight key={i} position={q.p} color={q.color} intensity={q.i} distance={q.dist ?? 0} decay={2} castShadow={!!q.shadow}
+      shadow-mapSize={[1024, 1024]} shadow-bias={-0.002} />)}
   </>);
 };
 
@@ -46,15 +52,16 @@ const Caption: React.FC<{f: number; width: number; height: number}> = ({f, width
 /** mode: 'full' (default) | 'dump' = Blender export (3D only + Dump, no 2D layers) | 'overlay' = 2D layers only on transparent (for the Blender composite) */
 export const Video: React.FC<{mode?: 'full' | 'dump' | 'overlay'; dumpUrl?: string}> = ({mode = 'full', dumpUrl = ''}) => {
   const fr = useCurrentFrame(), {width, height} = useVideoConfig(), rt = fr / 30, f = warp(rt) * 30;
+  const bgNow = (LIGHT_AT ? LIGHT_AT(rt, stage(warp(rt) * 30)).bg : undefined) ?? LOOK_SKY.day.cap;
   const d = useSetData(), st = stage(f), cc = camAt(rt), cam = cc.p, vel = velocities(f, st), fl = flashAt(rt);
   return (
     <AbsoluteFill style={{backgroundColor: mode === 'overlay' ? 'transparent' : '#000'}}>
       {mode === 'full' && AUDIO.voice && <Audio src={staticFile(AUDIO.voice)} />}
       {mode === 'full' && AUDIO.bed && <Audio src={staticFile(AUDIO.bed)} />}
       {mode !== 'overlay' && <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: 0.05, far: 450}}>
-        <color attach="background" args={[LOOK_SKY.day.cap]} />
+        <color key={bgNow} attach="background" args={[bgNow]} />
         <Rig c={cc} />
-        <Lights at={cc.anchor} />
+        <Lights at={cc.anchor} t={rt} st={st} />
         <SetBefore d={d} f={f} st={st} cam={cam} vel={vel} tod="day" />
         {st.people.map((p, i) => <Character key={i} c={p} f={f} cam={cam} vel={vel[i]} />)}
         <SetAfter d={d} f={f} st={st} cam={cam} vel={vel} tod="day" />

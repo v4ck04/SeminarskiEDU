@@ -29,7 +29,7 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker'
   | 'clerk' | 'grocer1' | 'grocer2' | 'banker2' | 'banker3'
   | 'wallace' | 'hampden' | 'mrswallace'   // + 3 added for 03_flat_earth_bet
-  | 'lizzie' | 'darrow' | 'bankerbare' | 'pat' | 'teller' | 'prez' | 'lawyer1' | 'lawyer2' | 'mailman' | 'nb1' | 'nb2' | 'nb3';   // + 2 added for 04_monopoly   // + 5 added for 02_piggly_wiggly   // + 7 added for the free kit (20 total)
+  | 'lizzie' | 'darrow' | 'bankerbare' | 'pat' | 'teller' | 'prez' | 'lawyer1' | 'lawyer2' | 'mailman' | 'nb1' | 'nb2' | 'nb3' | 'walter' | 'auct' | 'mayor';   // + 2 added for 04_monopoly   // + 5 added for 02_piggly_wiggly   // + 7 added for the free kit (20 total)
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -59,6 +59,9 @@ export const LOOKS: Record<Who, Look> = {
   teacher: {skin: '#f6e0cc', hair: '#5a3a26', hairStyle: 'bun', outfit: 'dress', main: '#e0a040', second: '#f4ead6', accent: '#7a3b22', glasses: true, shoe: '#4a2418'},
   banker: {skin: '#f0d8c2', hair: '#2a2024', hairStyle: 'slick', hat: 'fedora', hatCol: '#1e1e26', hatBand: '#6a6a78', outfit: 'suit', main: '#4a4a58', second: '#f8f4ea', accent: '#b2391f', pants: '#3a3a46', mustache: true, shoe: '#16161c'},
   bankerbare: {skin: '#f0d8c2', hair: '#2a2024', hairStyle: 'slick', outfit: 'suit', main: '#4a4a58', second: '#f8f4ea', accent: '#b2391f', pants: '#3a3a46', mustache: true, shoe: '#16161c'},
+  walter: {skin: '#f0d2b6', hair: '#6a4a2a', hairStyle: 'part', hat: 'cap', hatCol: '#2a4a7a', outfit: 'vest', main: '#4a6a9a', second: '#e8eef4', accent: '#c8a040', pants: '#2a3a5a', glasses: true, mustache: true, scale: 0.98, shoe: '#3a2620'},
+  auct: {skin: '#f2d4b8', hair: '#3a2a22', hairStyle: 'slick', hat: 'boater', hatCol: '#e8c878', hatBand: '#b2391f', outfit: 'vest', main: '#b2391f', second: '#f4ead6', accent: '#f2b234', pants: '#3a3a46', mustache: true, wide: 1.08, shoe: '#16161c'},
+  mayor: {skin: '#f4dcc6', hair: '#d8d2cc', hairStyle: 'part', hat: 'fedora', hatCol: '#1a1820', hatBand: '#d9a84a', outfit: 'suit', main: '#3a2a4a', second: '#f8f4ea', accent: '#d9a84a', pants: '#24202a', mustache: true, beard: true, wide: 1.15, shoe: '#16161c'},
   pat: {skin: '#f2d6bd', hair: '#5a3a26', hairStyle: 'part', hat: 'cap', hatCol: '#d0332a', outfit: 'vest', main: '#3d7fd0', second: '#f4f4f0', accent: '#f2b234', pants: '#2d3550', shoe: '#e8e8e8'},
   teller: {skin: '#e8c0a0', hair: '#2a1a14', hairStyle: 'bob', outfit: 'dress', main: '#2f8f7f', second: '#f4f4f0', accent: '#1f5f55', glasses: true, scale: 0.97, shoe: '#2a1d1a'},
   prez: {skin: '#f4dcc6', hair: '#cfcac4', hairStyle: 'slick', outfit: 'suit', main: '#1f2a44', second: '#f8f4ea', accent: '#d9a84a', pants: '#1a2238', mustache: true, wide: 1.18, shoe: '#16161c'},
@@ -110,6 +113,9 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   teacher:    {w: 1.01, h: 0.98, jaw: 0.04, sq: 2.1, sk: -0.02, lean: -0.012, tilt: 0.0},
   banker:     {w: 1.02, h: 0.99, jaw: 0.08, sq: 2.35, sk: 0.02, lean: -0.02, tilt: 0.06},
   bankerbare: {w: 1.02, h: 0.99, jaw: 0.08, sq: 2.35, sk: 0.02, lean: -0.02, tilt: 0.06},
+  walter: {w: 0.98, h: 1.0, jaw: -0.03, sq: 2.15, sk: 0.03, lean: 0.01, tilt: -0.08},
+  auct: {w: 1.04, h: 0.98, jaw: 0.08, sq: 2.3, sk: 0.02, lean: -0.02, tilt: 0.1},
+  mayor: {w: 1.06, h: 0.97, jaw: 0.12, sq: 2.4, sk: 0.02, lean: -0.03, tilt: 0.05},
   pat: {w: 1.0, h: 1.0, jaw: -0.02, sq: 2.15, sk: 0.03, lean: -0.02, tilt: -0.12},
   teller: {w: 1.0, h: 0.98, jaw: -0.05, sq: 2.05, sk: -0.02, lean: 0.01, tilt: 0.05},
   prez: {w: 1.06, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.02, lean: -0.03, tilt: 0.1},
