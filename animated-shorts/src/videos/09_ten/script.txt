@@ -1,0 +1,24 @@
+[hook] One ten dollar bill paid every debt in town, and nobody earned a cent.
+[town] Dustville, 1933.
+[owes] Everyone owes everyone. Nobody has cash.
+[stranger] Then, a stranger walks into
+[desk] the hotel and slaps a ten dollar bill on the counter.
+[rooms] I'd like to see the rooms first.
+[grab] The second he's upstairs, the hotel owner grabs the ten
+[butcher] and runs to the butcher
+[butcher2] to pay for last month's meat.
+[farmer] The butcher runs it to
+[farmer2] the farmer, for the pig.
+[feed] The farmer runs it to
+[feed2] the feed store, for the grain.
+[mabel] The feed store owner runs it to
+[mabel2] Mabel, the seamstress, for the suit she sewed him.
+[back] And Mabel?
+[back2] She owed the hotel for a room.
+[lands] So the ten lands right back on the counter, just in time.
+[down] The stranger walks downstairs, says the rooms are too small,
+[leaves] picks up his ten, and
+[leaves2] leaves town.
+[nobody] Nobody sold anything. Nobody earned a cent.
+[night] But that night,
+[night2] for the first time in years, nobody in Dustville owed a dime.
