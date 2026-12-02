@@ -20,7 +20,7 @@ export const TAKES: Take[] = [
     K(T('owes', 'Nobody'), ['hotelier', 'butcher'], 'MS', 20, 4, 44, {move: 'arc', dur: 0.4})]},
   {name: 'stranger', why: 'a black car pulls up at the hotel, the stranger walks in', keys: [K(R.stranger, 'pos:38.5,1,8.6,2.6', 'FS', -30, 8, 50, {push: 1.03})]},
   {name: 'desk', why: 'at the front desk', keys: [K(R.desk, ['stranger', 'hotelier'], 'MS', 25, 8, 50)]},
-  {name: 'desk_b', why: 'SLAP: the bill on the counter', keys: [K(T('desk', 'slaps'), BILL, 'MS', 20, 45, 38, {push: 1.08})]},
+  {name: 'desk_b', why: 'SLAP: the bill on the counter', keys: [K(T('desk', 'slaps'), BILL, 'MS', -60, 45, 38, {push: 1.08})]},
   {name: 'rooms', why: '"I\'d like to see the rooms first"', keys: [K(R.rooms, 'stranger', 'MCU', 25, 3, 40, {push: 1.06})]},
   {name: 'grab', why: 'he heads for the stairs', keys: [K(R.grab, 'pos:38.4,1,-200.2,1.7', 'FS', 40, 10, 56)]},
   {name: 'grab_b', why: 'the second he is gone: the grab', keys: [
@@ -29,7 +29,7 @@ export const TAKES: Take[] = [
   run('butcher', R.butcher, 'hotelier', -60, 'he runs down the sand street with the bill'),
   {name: 'butcher_b', why: 'the butcher shop: pays for last month\'s meat', keys: [
     K(R.butcher2 - 0.03, ['butcher', 'hotelier'], 'MS', 25, 8, 50),
-    K(T('butcher2', 'pay'), 'pos:120.3,0.95,-200.95,0.25', 'MS', 80, 10, 40, {move: 'pullpush', bump: 0.05, dur: 0.35})]},
+    K(T('butcher2', 'pay'), 'pos:120.3,1.0,-200.95,0.4', 'MS', 25, 15, 42, {move: 'pullpush', bump: 0.05, dur: 0.35})]},
   run('farmer', R.farmer, 'butcher', -60, 'the butcher runs it on'),
   {name: 'farmer_b', why: 'the farm: for the pig', keys: [
     K(R.farmer2, ['farmer', 'butcher', 'pos:1.8,0.4,-200.8,0.6'], 'FS', 20, 12, 54),
@@ -46,7 +46,7 @@ export const TAKES: Take[] = [
   run('back_b', R.back2, 'mabel', -60, 'Mabel runs back to the hotel'),
   {name: 'lands', why: 'the bill lands back on the counter', keys: [
     K(R.lands, ['mabel', 'hotelier'], 'MS', 40, 8, 50),
-    K(T('lands', 'lands'), BILL, 'MS', 20, 45, 38, {move: 'pullpush', bump: 0.05, dur: 0.3})]},
+    K(T('lands', 'lands'), BILL, 'MS', -60, 45, 38, {move: 'pullpush', bump: 0.05, dur: 0.3})]},
   {name: 'lands_b', why: 'just in time: the stranger is back at the stairs (low angle)', keys: [K(T('lands', 'just'), 'stranger', 'MS', 40, 2, 42, {push: 1.05})]},
   {name: 'down', why: 'he walks down: "the rooms are too small"', keys: [
     K(R.down, 'stranger', 'FS', -30, 8, 50, {track: 3}),

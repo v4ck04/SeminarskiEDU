@@ -1,0 +1,236 @@
+{
+ "creak__fs-822745.mp3": {
+  "cat": "creak",
+  "query": "wood floor creak",
+  "id": "822745",
+  "user": "Nox_Sound",
+  "page": "https://freesound.org/people/Nox_Sound/sounds/822745/",
+  "licence": "CC0 (search filter)",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "title": "Freesound - Foley_Creak_Wood_Floor_Sequence_Stereo by Nox_Sound"
+ },
+ "owl__fs-559100.mp3": {
+  "cat": "owl",
+  "query": "owl night",
+  "id": "559100",
+  "user": "saralana",
+  "page": "https://freesound.org/people/saralana/sounds/559100/",
+  "licence": "CC0 (search filter)",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "title": "Freesound - Owl at night by saralana"
+ },
+ "steps__fs-459964.mp3": {
+  "cat": "steps",
+  "query": "footsteps walking indoor",
+  "id": "459964",
+  "user": "florianreichelt",
+  "page": "https://freesound.org/people/florianreichelt/sounds/459964/",
+  "licence": "CC0 (search filter)",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "title": "Freesound - Footsteps on concrete by florianreichelt"
+ },
+ "paper__fs-471903.mp3": {
+  "cat": "paper",
+  "query": "newspaper rustle",
+  "id": "471903",
+  "user": "Sheyvan",
+  "page": "https://freesound.org/people/Sheyvan/sounds/471903/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Paper Rustling 1 (Newspaper) by Sheyvan",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?"
+ },
+ "pop__fs-676000.mp3": {
+  "cat": "pop",
+  "query": "cartoon pop",
+  "id": "676000",
+  "user": "craigsmith",
+  "page": "https://freesound.org/people/craigsmith/sounds/676000/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - S24-24 Comedy cartoon cork pop.wav by craigsmith",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?"
+ },
+ "pop__fs-741368.mp3": {
+  "cat": "pop",
+  "query": "cartoon pop",
+  "id": "741368",
+  "user": "Mish7913",
+  "page": "https://freesound.org/people/Mish7913/sounds/741368/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Cartoon Pop by Mish7913",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?"
+ },
+ "ding__fs-452379.mp3": {
+  "cat": "ding",
+  "query": "bell ding small",
+  "id": "452379",
+  "user": "steffcaffrey",
+  "page": "https://freesound.org/people/steffcaffrey/sounds/452379/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Small Bell #2 by steffcaffrey",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?"
+ },
+ "cheer__fs-462362.mp3": {
+  "cat": "cheer",
+  "query": "small crowd cheer",
+  "id": "462362",
+  "user": "Breviceps",
+  "page": "https://freesound.org/people/Breviceps/sounds/462362/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Small applause by Breviceps",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?"
+ },
+ "stamp__fs-784295.mp3": {
+  "cat": "stamp",
+  "query": "stomp wood floor",
+  "id": "784295",
+  "user": "dilly_deelin",
+  "page": "https://freesound.org/people/dilly_deelin/sounds/784295/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Stomp by dilly_deelin",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?"
+ },
+ "clock__fs-42139.mp3": {
+  "cat": "clock",
+  "query": "clock ticking",
+  "id": "42139",
+  "user": "fauxpress",
+  "page": "https://freesound.org/people/fauxpress/sounds/42139/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Old Scots Clock - Ticking.wav by fauxpress",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?"
+ },
+ "laugh__fs-875592.mp3": {
+  "cat": "laugh",
+  "query": "laughter people",
+  "id": "875592",
+  "user": "zoway.sound",
+  "page": "https://freesound.org/people/zoway.sound/sounds/875592/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - CROWDS-LAUGHTER_ShortLaughterHysterical  _Zoway_DamAct by zoway.sound",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "DO NOT USE FOR (TRAINING) AI   A short recording of laughter at a party without music.   Name following UCS (Universal Category System) standard: CR"
+ },
+ "coin__fs-458399.mp3": {
+  "cat": "coin",
+  "query": "coin drop counter",
+  "id": "458399",
+  "user": "Breviceps",
+  "page": "https://freesound.org/people/Breviceps/sounds/458399/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Coin sounds by Breviceps",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Several sounds of coins being spun, dropped or counted on a wooden table. Recorded with a Zoom H2n"
+ },
+ "coin__fs-443858.mp3": {
+  "cat": "coin",
+  "query": "coin drop counter",
+  "id": "443858",
+  "user": "bwarpus99",
+  "page": "https://freesound.org/people/bwarpus99/sounds/443858/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Coins Dropping by bwarpus99",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "This is the sound of coins dropping on a counter top ."
+ },
+ "thud__fs-417994.mp3": {
+  "cat": "thud",
+  "query": "body fall",
+  "id": "417994",
+  "user": "DylanTheFish",
+  "page": "https://freesound.org/people/DylanTheFish/sounds/417994/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Body fall.wav by DylanTheFish",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "A few sound gathered from here compiled to make a convincing sound of a person falling on a wood floor.   Su"
+ },
+ "street__fs-689548.mp3": {
+  "cat": "street",
+  "id": "689548",
+  "page": "https://freesound.org/people/xkeril/sounds/689548/",
+  "title": "Freesound - Quiet and calm street (Switzerland) by xkeril",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "crickets__fs-522299.mp3": {
+  "cat": "crickets",
+  "query": "crickets night",
+  "id": "522299",
+  "user": "Defelozedd94",
+  "page": "https://freesound.org/people/Defelozedd94/sounds/522299/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Crickets At Night - Raw sound by Defelozedd94",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Crickets recorded at night, in my garden, in summer, with a stormy weather in background.    Recorded with a"
+ },
+ "music__fs-520931.mp3": {
+  "cat": "music",
+  "query": "ragtime piano",
+  "id": "520931",
+  "user": "code_box",
+  "page": "https://freesound.org/people/code_box/sounds/520931/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Rogue Strings Rag by code_box",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?"
+ },
+ "doorbell__fs-494565.mp3": {
+  "cat": "doorbell",
+  "query": "shop door bell",
+  "id": "494565",
+  "user": "775noise",
+  "page": "https://freesound.org/people/775noise/sounds/494565/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Shop door bell.wav by 775noise",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "A bell from the opening of s shop door, recorded a foley"
+ },
+ "click__fs-678248.mp3": {
+  "cat": "click",
+  "query": "mouse click",
+  "id": "678248",
+  "user": "Pixeliota",
+  "page": "https://freesound.org/people/Pixeliota/sounds/678248/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Mouse Click Sound.mp3 by Pixeliota",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Freesound: collaborative database of creative-commons licensed sound for musicians and sound lovers. Have you freed your sound today?"
+ },
+ "wind__fs-827840.mp3": {
+  "cat": "wind",
+  "query": "desert wind",
+  "id": "827840",
+  "user": "Sassaby",
+  "page": "https://freesound.org/people/Sassaby/sounds/827840/",
+  "licence": "CC0 (search filter)",
+  "title": "Freesound - Wind in the Mexican Desert by Sassaby",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/",
+  "desc": "Wind in the Mexican Desert. Recorded on a Zoom H2N"
+ },
+ "car__fs-573177.mp3": {
+  "cat": "car",
+  "id": "573177",
+  "page": "https://freesound.org/people/TRP/sounds/573177/",
+  "title": "Freesound - Old car start idle revs pulls away rumble 180607.wav by TRP",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "pig__fs-442906.mp3": {
+  "cat": "pig",
+  "id": "442906",
+  "page": "https://freesound.org/people/qubodup/sounds/442906/",
+  "title": "Freesound - Pig Oink by qubodup",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "murmur__fs-653920.mp3": {
+  "cat": "murmur",
+  "id": "653920",
+  "page": "https://freesound.org/people/IENBA/sounds/653920/",
+  "title": "Freesound - Small Crowd Walla by IENBA",
+  "licence_seen": "creativecommons.org/publicdomain/zero/1.0/"
+ }
+}

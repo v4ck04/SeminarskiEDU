@@ -10,7 +10,7 @@ import {SandStreet, shopSignMat, Tumbleweed, Pump} from '../../engine/kits/deser
 import {LobbySet, ButcherSet, FarmSet, FeedSet, TailorSet, Bill} from '../../engine/kits/ten/props';
 import {SHOT_REAL as R} from './timeline';
 import type {Stage} from './stage';
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: '09_ten/voice.wav', bed: null};
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: '09_ten/soundtrack.wav', bed: null};
 export const POPUPS: {t: number}[] = [{t: R.feed + 0.1}];
 export const HUD: React.FC<{t: number; width: number; height: number}> | null = null;
 export const useSetData = () => useMats();

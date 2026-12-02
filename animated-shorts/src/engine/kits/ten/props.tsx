@@ -219,8 +219,8 @@ export const TailorSet: React.FC<{t: number}> = ({t}) => { const M = mats(), [X,
         {M_([0.25, 0.2, 0], [0.03, 0.2 + Math.sin(t * 20) * 0.02, 0.03], M.steel, cyl)}{M_([-0.36, 0.38, 0], [0.09, 0.03, 0.09], M.gold, cyl, [Math.PI / 2, 0, 0])}{M_([0.05, 0.38, 0.085], [0.4, 0.02, 0.005], M.gold, box, [0, 0, 0], false)}</group>
       <mesh geometry={plane} material={M.fabric[1]} position={[0.1, 0.415, 0.1]} rotation={[-Math.PI / 2, 0, 0.2]} scale={[0.6, 0.4, 1]} /></group>
     {/* mannequin with the suit */}
-    <group position={[X + 1.8, 0, Z - 2.0]}>{M_([0, 0.03, 0], [0.25, 0.03, 0.25], M.woodD, cyl)}{M_([0, 0.5, 0], [0.025, 0.9, 0.025], M.woodD, cyl)}{M_([0, 1.15, 0], [0.24, 0.42, 0.16], M.suit, sph)}{M_([0, 1.45, 0], [0.06, 0.1, 0.06], M.dummy, cyl)}
-      {M_([0, 1.18, 0.15], [0.05, 0.3, 0.02], M.white, box, [0, 0, 0], false)}{M_([0, 1.13, 0.165], [0.03, 0.18, 0.01], M.red, box, [0, 0, 0], false)}</group>
+    <group position={[X + 1.8, 0, Z - 2.0]}>{M_([0, 0.03, 0], [0.25, 0.03, 0.25], M.woodD, cyl)}{M_([0, 0.5, 0], [0.025, 0.9, 0.025], M.woodD, cyl)}{M_([0, 1.1, 0], [0.44, 0.62, 0.24], M.suit, box)}{M_([0, 1.42, 0], [0.5, 0.06, 0.26], M.suit, box)}{M_([0, 1.5, 0], [0.06, 0.1, 0.06], M.dummy, cyl)}{M_([0, 1.6, 0], [0.12, 0.12, 0.12], M.dummy, sph)}{[-0.08, 0.08].map((x) => M_([x, 1.24, 0.125], [0.07, 0.3, 0.01], M.machine, box, [0, 0, x > 0 ? -0.35 : 0.35], false))}{[0.98, 0.88].map((y) => M_([0, y, 0.125], [0.025, 0.025, 0.01], M.gold, sph, [0, 0, 0], false))}
+      {M_([0, 1.25, 0.122], [0.09, 0.28, 0.01], M.white, box, [0, 0, 0], false)}{M_([0, 1.2, 0.13], [0.035, 0.18, 0.01], M.red, box, [0, 0, 0], false)}</group>
     {/* spools wall + fabric bolts + mirror */}
     <group position={[X, 2.05, Z - 2.92]}>{M_([0, 0, -0.02], [2.2, 1.0, 0.04], M.woodD, box, [0, 0, 0], false)}
       {Array.from({length: 18}, (_, i) => M_([-0.9 + (i % 9) * 0.225, 0.22 - Math.floor(i / 9) * 0.45, 0.08], [0.06, 0.13, 0.06], M.spools[i % 6], cyl))}</group>
