@@ -21,6 +21,7 @@ from services.container import get_services
 from services.youtube_service import start_background_sync
 from state.app_state import AppState
 from state.context import AppContext, provide_app
+from ui.navigation.routes import R
 from ui.theme import apply_theme
 
 settings = get_settings()
@@ -59,6 +60,10 @@ async def main(page: ft.Page) -> None:
                      file_picker=picker)
 
     async def on_login(e: ft.LoginEvent) -> None:
+        if app.oauth_purpose == "youtube":
+            app.oauth_purpose = None
+            await connect_youtube(e)
+            return
         if e.error:
             log.warning("Google sign-in failed: %s", e.error)
             app.toast_error(AuthenticationError("auth.google_failed"))
@@ -81,9 +86,32 @@ async def main(page: ft.Page) -> None:
         await app.sign_in(result)
         app.toast(t("auth.logged_in"))
 
+    async def connect_youtube(e: ft.LoginEvent) -> None:
+        """Second use of Google OAuth: an administrator authorises read-only access to the channel."""
+        token = page.auth.token if page.auth and not e.error else None
+        refresh = getattr(token, "refresh_token", None)
+        user = app.state.user
+        if not refresh or user is None:
+            log.warning("YouTube authorisation returned no refresh token: %s", e.error)
+            app.toast(t("admin.youtube.connect_failed"), error=True)
+            return
+        try:
+            info = await app.run(app.services.youtube.connect, user.id, refresh)
+        except Exception as exc:  # noqa: BLE001
+            app.toast_error(exc)
+            return
+        app.toast(t("admin.youtube.connected", channel=info.title or ""))
+        page.logout()  # the token is stored encrypted on the server; drop the in-page copy
+        app.navigate(R.ADMIN_YOUTUBE)
+
+    def on_close(_e) -> None:  # noqa: ANN001
+        app.closed = True
+
     page.on_login = on_login
+    page.on_close = on_close
 
     await app.restore()
+    page.run_task(app.poll)
     log.info("Session started (%s)", settings.env)
     page.render(App, app)
 

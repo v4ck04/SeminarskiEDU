@@ -238,6 +238,8 @@ def bottom_nav(app: AppContext, location: str) -> ft.NavigationBar:
         ),
     ]
     selected = next((i for i, d in enumerate(destinations) if _is_active(location, d[0])), None)
+    if selected is None and any(_is_active(location, r) for r in (R.FAVORITES, R.LISTS, R.MESSAGES)):
+        selected = len(destinations) - 1  # personal pages live under the account tab
 
     def on_change(e: ft.Event) -> None:
         app.navigate(destinations[int(e.control.selected_index)][0])

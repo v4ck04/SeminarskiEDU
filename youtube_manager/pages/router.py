@@ -5,11 +5,14 @@ from __future__ import annotations
 import flet as ft
 
 from config.settings import get_settings
-from pages._pending import pending_page
 from pages.design_preview import DesignPreviewPage
 from pages.admin_news import AdminNewsEditPage, AdminNewsPage
+from pages.admin_panel import AdminContactsPage, AdminDashboardPage, AdminUsersPage, AdminYoutubePage
+from pages.admin_videos import AdminCategoriesPage, AdminVideoEditPage, AdminVideosPage
 from pages.home import HomePage
 from pages.info import AboutPage, ContactPage
+from pages.library import FavoritesPage, ListDetailPage, ListsPage, PublicProfilePage, SharedListPage
+from pages.messages import AdminMessagesPage, MessagesPage
 from pages.auth import LoginPage, RegisterPage
 from pages.news import NewsDetailPage, NewsPage
 from pages.not_found import NotFoundPage
@@ -19,23 +22,6 @@ from ui.layouts.admin_shell import AdminShell
 from ui.layouts.public_shell import PublicShell
 from ui.navigation.guards import require_user
 
-I = ft.Icons
-
-# --- Public / user pages (replaced phase by phase) ------------------------------
-SharedListPage = pending_page("lists.share_title", None, "lists.not_available", None, I.PLAYLIST_PLAY)
-FavoritesPage = pending_page("favorites.title", None, "favorites.empty", "favorites.empty_hint", I.FAVORITE_BORDER)
-ListsPage = pending_page("lists.title", None, "lists.empty", "lists.empty_hint", I.PLAYLIST_PLAY)
-ListDetailPage = pending_page("lists.title", None, "lists.list_empty", "lists.list_empty_hint", I.PLAYLIST_PLAY)
-MessagesPage = pending_page("messages.title", None, "messages.empty", "messages.empty_hint", I.CHAT_BUBBLE_OUTLINE)
-
-# --- Admin pages (AdminShell enforces the admin role for all of them) -----------
-AdminDashboardPage = pending_page("admin.dashboard.title", None, "admin.dashboard.no_activity", None, I.DASHBOARD_OUTLINED, admin=True)
-AdminVideosPage = pending_page("admin.videos.title", None, "videos.empty", None, I.VIDEO_LIBRARY_OUTLINED, admin=True)
-AdminCategoriesPage = pending_page("admin.categories.title", None, "admin.categories.title", None, I.LABEL_OUTLINE, admin=True)
-AdminUsersPage = pending_page("admin.users.title", None, "admin.users.title", None, I.GROUP_OUTLINED, admin=True)
-AdminMessagesPage = pending_page("admin.messages.title", None, "messages.empty", None, I.CHAT_BUBBLE_OUTLINE, admin=True)
-AdminContactsPage = pending_page("admin.contacts.title", None, "admin.contacts.empty", None, I.MAIL_OUTLINE, admin=True)
-AdminYoutubePage = pending_page("admin.youtube.title", None, "admin.youtube.not_connected", None, I.SYNC, admin=True)
 
 
 def build_routes() -> list[ft.Route]:
@@ -50,6 +36,7 @@ def build_routes() -> list[ft.Route]:
         ft.Route(path="prijava", component=LoginPage),
         ft.Route(path="registracija", component=RegisterPage),
         ft.Route(path="deljeno/:share_id", component=SharedListPage),
+        ft.Route(path="korisnik/:user_id", component=PublicProfilePage),
         ft.Route(path="profil", component=require_user(ProfilePage)),
         ft.Route(path="profil/podesavanja", component=require_user(SettingsPage)),
         ft.Route(path="omiljeni", component=require_user(FavoritesPage)),
@@ -64,6 +51,8 @@ def build_routes() -> list[ft.Route]:
     admin_children = [
         ft.Route(index=True, component=AdminDashboardPage),
         ft.Route(path="video", component=AdminVideosPage),
+        ft.Route(path="video/novi", component=AdminVideoEditPage),
+        ft.Route(path="video/:video_id", component=AdminVideoEditPage),
         ft.Route(path="vesti", component=AdminNewsPage),
         ft.Route(path="vesti/nova", component=AdminNewsEditPage),
         ft.Route(path="vesti/:news_id", component=AdminNewsEditPage),

@@ -21,6 +21,7 @@ class R:
 
     ADMIN = "/admin"
     ADMIN_VIDEOS = "/admin/video"
+    ADMIN_VIDEO_NEW = "/admin/video/novi"
     ADMIN_NEWS = "/admin/vesti"
     ADMIN_NEWS_NEW = "/admin/vesti/nova"
     ADMIN_CATEGORIES = "/admin/kategorije"
@@ -70,6 +71,23 @@ class R:
     @staticmethod
     def admin_conversation(conversation_id: int | str) -> str:
         return f"/admin/poruke/{conversation_id}"
+
+    @staticmethod
+    def public_profile(user_id: int | str) -> str:
+        return f"/korisnik/{user_id}"
+
+    @staticmethod
+    def admin_video_edit(video_id: int | str) -> str:
+        return f"{R.ADMIN_VIDEOS}/{video_id}"
+
+    @staticmethod
+    def with_query(path: str, **params: object) -> str:
+        """`path?k=v` keeping only non-empty values (filters in admin lists)."""
+        clean = {k: str(v).strip() for k, v in params.items() if v is not None and str(v).strip()}
+        if clean.get("strana") in ("0", "1"):
+            clean.pop("strana")
+        encoded = urlencode(clean)
+        return f"{path}?{encoded}" if encoded else path
 
     @staticmethod
     def login_next(next_route: str) -> str:

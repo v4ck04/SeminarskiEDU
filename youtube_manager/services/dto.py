@@ -226,3 +226,198 @@ class NewsInput:
     status: str
     publish_at_text: str
     is_featured: bool
+
+
+# --- favorites and lists ------------------------------------------------------------
+@dataclass(frozen=True)
+class ListSummary:
+    id: int
+    name: str
+    description: str | None
+    privacy: str
+    share_id: str
+    video_count: int
+    cover_url: str | None
+    updated_at: datetime
+
+
+@dataclass(frozen=True)
+class ListDetail:
+    summary: ListSummary
+    items: list[VideoCard]
+    owner_id: int
+    owner_name: str
+    is_owner: bool
+
+
+@dataclass(frozen=True)
+class ListChoice:
+    """A list in the "add to list" dialog and whether it already holds the video."""
+
+    id: int
+    name: str
+    contains: bool
+
+
+@dataclass(frozen=True)
+class PublicProfile:
+    id: int
+    full_name: str
+    initials: str
+    bio: str | None
+    avatar_path: str | None
+    member_since: datetime
+    is_admin: bool
+    lists: list[ListSummary]
+
+
+# --- messaging --------------------------------------------------------------------
+@dataclass(frozen=True)
+class ConversationSummary:
+    id: int
+    subject: str
+    status: str
+    user_id: int
+    user_name: str
+    last_message_at: datetime
+    preview: str
+    unread: int
+
+
+@dataclass(frozen=True)
+class MessageItem:
+    id: int
+    body: str
+    sender_name: str
+    from_user: bool  # written by the conversation owner (not an administrator)
+    mine: bool  # written by the viewer
+    created_at: datetime
+    read_at: datetime | None
+
+
+@dataclass(frozen=True)
+class ConversationDetail:
+    summary: ConversationSummary
+    messages: list[MessageItem]
+    user_email: str
+
+
+@dataclass(frozen=True)
+class ConversationPage:
+    items: list[ConversationSummary]
+    total: int
+    page: int
+    pages: int
+
+
+# --- administration ---------------------------------------------------------------
+@dataclass(frozen=True)
+class ActivityItem:
+    action: str
+    actor_name: str | None
+    summary: str | None
+    created_at: datetime
+
+
+@dataclass(frozen=True)
+class DashboardData:
+    users: int
+    users_week: int
+    videos: int
+    news: int
+    unread_messages: int
+    new_contacts: int
+    activity: list[ActivityItem]
+    channel: ChannelInfo
+
+
+@dataclass(frozen=True)
+class AdminVideoRow:
+    id: int
+    youtube_id: str
+    title: str
+    thumbnail_url: str
+    status: str
+    category_id: int | None
+    category_name: str | None
+    is_featured: bool
+    source: str
+    view_count: int
+    published_at: datetime | None
+
+
+@dataclass(frozen=True)
+class AdminVideoPage:
+    items: list[AdminVideoRow]
+    total: int
+    page: int
+    pages: int
+
+
+@dataclass(frozen=True)
+class VideoInput:
+    url: str
+    title: str
+    description: str
+    category_id: int | None
+    status: str
+    is_featured: bool
+
+
+@dataclass(frozen=True)
+class CategoryRow:
+    id: int
+    name: str
+    slug: str
+    video_count: int
+
+
+@dataclass(frozen=True)
+class AdminUserRow:
+    id: int
+    full_name: str
+    email: str
+    role: str
+    is_active: bool
+    created_at: datetime
+    last_login_at: datetime | None
+    google_linked: bool
+
+
+@dataclass(frozen=True)
+class AdminUserPage:
+    items: list[AdminUserRow]
+    total: int
+    page: int
+    pages: int
+
+
+@dataclass(frozen=True)
+class ContactRow:
+    id: int
+    name: str
+    email: str
+    subject: str
+    message: str
+    status: str
+    created_at: datetime
+    user_id: int | None
+    handled_by: str | None
+
+
+@dataclass(frozen=True)
+class ContactPage:
+    items: list[ContactRow]
+    total: int
+    page: int
+    pages: int
+
+
+@dataclass(frozen=True)
+class YouTubeStatus:
+    channel: ChannelInfo
+    configured: bool
+    oauth_connected: bool
+    api_key_configured: bool
+    google_enabled: bool
+    sync_hours: int

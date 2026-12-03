@@ -47,6 +47,8 @@ def _active(location: str, path: str) -> bool:
 def _badge_for(app: AppContext, path: str) -> int:
     if path == R.ADMIN_MESSAGES:
         return app.state.unread_messages
+    if path == R.ADMIN_CONTACTS:
+        return app.state.new_contacts
     return 0
 
 

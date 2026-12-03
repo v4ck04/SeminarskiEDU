@@ -20,6 +20,7 @@ class AppState:
     dark_mode: bool = True
     width: float = 1280
     unread_messages: int = 0
+    new_contacts: int = 0  # administrators only
     favorite_ids: set[int] = field(default_factory=set)
 
     # --- derived -----------------------------------------------------------

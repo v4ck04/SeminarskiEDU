@@ -30,6 +30,7 @@ from ui.components import (
     thumbnail,
     title,
 )
+from pages.library import open_add_to_list
 from ui.components.share import share_dialog
 from ui.components.video import video_grid, views_label
 from ui.navigation.routes import R
@@ -209,6 +210,7 @@ def VideoDetailPage() -> ft.Control:
         return content_width(loading_state())
 
     card = video.card
+    is_favorite = card.id in app.state.favorite_ids
     meta_parts = [views_label(card.view_count)]
     if card.published_at:
         meta_parts.append(t("videos.published_on", date=format_date(card.published_at)))
@@ -232,6 +234,10 @@ def VideoDetailPage() -> ft.Control:
         [
             primary_button(t("videos.open_youtube"), lambda _: app.page.run_task(app.open_url, video.youtube_url),
                            icon=ft.Icons.OPEN_IN_NEW),
+            secondary_button(t("videos.remove_favorite") if is_favorite else t("videos.add_favorite"),
+                             lambda _: app.page.run_task(app.toggle_favorite, card.id),
+                             icon=ft.Icons.FAVORITE if is_favorite else ft.Icons.FAVORITE_BORDER),
+            secondary_button(t("lists.add_to"), lambda _: open_add_to_list(app, card.id), icon=ft.Icons.PLAYLIST_ADD),
             secondary_button(t("action.share"), lambda _: app.show_dialog(share_dialog(app, app.absolute_url(R.video(card.youtube_id)), "videos.share_title", "videos.share_text")),
                              icon=ft.Icons.SHARE_OUTLINED),
         ],

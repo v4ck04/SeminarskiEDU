@@ -20,9 +20,11 @@ from i18n import t
 from services.container import Services
 from services.dto import AuthResult, SessionUser
 from state.app_state import AppState
+from ui.navigation.routes import R
 from ui.theme import apply_theme
 
 SESSION_KEY = "vackoyt.session"
+POLL_SECONDS = 20
 THEME_KEY = "vackoyt.theme"
 
 log = get_logger("context")
@@ -38,6 +40,8 @@ class AppContext:
     launcher: ft.UrlLauncher | None = None
     file_picker: ft.FilePicker | None = None
     session_token: str | None = None
+    closed: bool = False
+    oauth_purpose: str | None = None  # "youtube" while an administrator connects the channel
 
     # --- navigation --------------------------------------------------------
     def navigate(self, route: str) -> None:
@@ -169,11 +173,64 @@ class AppContext:
             await self.prefs.set(SESSION_KEY, result.token)
         except Exception:  # noqa: BLE001
             log.debug("Could not persist session token")
+        await self.load_user_data()
+
+    # --- per-user data (favorites, badges) -----------------------------------
+    async def load_user_data(self) -> None:
+        user = self.state.user
+        if user is None:
+            return
+        try:
+            self.state.favorite_ids = await self.run(self.services.library.favorite_ids, user.id)
+        except Exception:  # noqa: BLE001
+            log.debug("Could not load favorites")
+        await self.refresh_counts()
+
+    async def refresh_counts(self) -> None:
+        """Unread messages (and new contact requests for administrators) for the navigation badges."""
+        user = self.state.user
+        if user is None:
+            return
+        try:
+            unread = await self.run(self.services.messages.unread_count, user.id)
+            contacts = await self.run(self.services.admin.new_contacts_count, user.id) if user.is_admin else 0
+        except Exception:  # noqa: BLE001 - e.g. the account was deactivated meanwhile
+            return
+        if unread != self.state.unread_messages:
+            self.state.unread_messages = unread
+        if contacts != self.state.new_contacts:
+            self.state.new_contacts = contacts
+
+    async def poll(self) -> None:
+        """Keep badges fresh while the browser tab is open."""
+        while not self.closed:
+            await asyncio.sleep(POLL_SECONDS)
+            if not self.closed:
+                await self.refresh_counts()
+
+    async def toggle_favorite(self, video_id: int) -> None:
+        user = self.state.user
+        if user is None:
+            self.navigate(R.login_next(self.page.route or R.HOME))
+            return
+        try:
+            now_favorite = await self.run(self.services.library.toggle_favorite, user.id, video_id)
+        except Exception as exc:  # noqa: BLE001
+            self.toast_error(exc)
+            return
+        ids = set(self.state.favorite_ids)
+        if now_favorite:
+            ids.add(video_id)
+        else:
+            ids.discard(video_id)
+        self.state.favorite_ids = ids
+        self.toast(t("favorites.added") if now_favorite else t("favorites.removed"))
 
     async def sign_out(self) -> None:
         token, self.session_token = self.session_token, None
         self.state.user = None
         self.state.unread_messages = 0
+        self.state.new_contacts = 0
         self.state.favorite_ids = set()
         try:
             await self.prefs.remove(SESSION_KEY)
@@ -196,6 +253,7 @@ class AppContext:
             if user:
                 self.session_token = token
                 self.state.user = user
+                await self.load_user_data()
             else:
                 await self.prefs.remove(SESSION_KEY)
 

@@ -222,3 +222,53 @@ def test_settings_repr_hides_secrets():
     settings = replace(get_settings(), youtube_api_key="tajni-kljuc-123")
     assert "tajni-kljuc-123" not in repr(settings)
     assert settings.secret_key not in repr(settings)
+
+
+# --- connecting the channel (OAuth) ---------------------------------------------------
+@pytest.fixture
+def admin_id(db, make_user, session) -> int:
+    user = make_user(Role.ADMIN)
+    session.commit()
+    return user.id
+
+
+def oauth_service(fake: FakeYouTube) -> YouTubeService:
+    google = GoogleOAuthSettings(client_id="id.apps.googleusercontent.com", client_secret="tajna", redirect_url="http://localhost/oauth")
+    settings = replace(get_settings(), google=google, youtube_api_key=None, youtube_channel_id=None)
+    return YouTubeService(settings, http_factory=lambda: httpx.Client(transport=httpx.MockTransport(fake)))
+
+
+def test_connect_stores_encrypted_token_and_disconnects(admin_id):
+    service = oauth_service(FakeYouTube([video_item("aaaaaaaaaaa", "Prvi")]))
+    info = service.connect(admin_id, "osvezavajuci-token")
+    assert info.title == "VackoYT" and info.connected
+    with session_scope() as s:
+        row = s.query(YoutubeChannel).one()
+        assert row.refresh_token_encrypted and "osvezavajuci-token" not in row.refresh_token_encrypted
+    status = service.status(admin_id)
+    assert status.oauth_connected and status.configured
+    assert service.sync(admin_id).created == 1
+    service.disconnect(admin_id)
+    assert not service.status(admin_id).oauth_connected
+
+
+def test_connect_requires_admin(db, make_user, session):
+    user = make_user(Role.USER)
+    session.commit()
+    from core.exceptions import PermissionDeniedError
+
+    with pytest.raises(PermissionDeniedError):
+        oauth_service(FakeYouTube([])).connect(user.id, "token")
+
+
+def test_connect_failure_is_reported(admin_id):
+    with pytest.raises(ExternalServiceError) as err:
+        oauth_service(FakeYouTube([], fail=401)).connect(admin_id, "token")
+    assert err.value.message_key == "admin.youtube.connect_failed"
+
+
+def test_video_metadata(admin_id):
+    service = make_service(FakeYouTube([video_item("bbbbbbbbbbb", "Đuveč")]))
+    assert service.video_metadata("bbbbbbbbbbb").title == "Đuveč"
+    with pytest.raises(ExternalServiceError):
+        make_service(FakeYouTube([], fail=403)).video_metadata("bbbbbbbbbbb")

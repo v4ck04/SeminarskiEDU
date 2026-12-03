@@ -10,9 +10,9 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 | 4 | Authentication & roles (email + Google OAuth) | ✅ Done |
 | 5 | Public pages & YouTube integration | ✅ Done |
 | 6 | News management & media uploads | ✅ Done |
-| 7 | Messaging, favorites & sharing | ⏳ Next |
-| 8 | Administrator panel | ☐ |
-| 9 | Full testing pass | ☐ |
+| 7 | Messaging, favorites & sharing | ✅ Done |
+| 8 | Administrator panel | ✅ Done |
+| 9 | Full testing pass | ⏳ Next |
 | 10 | Polish: responsiveness, motion, performance, copy review | ☐ |
 | 11 | README & documentation | ☐ |
 
@@ -76,8 +76,18 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 - Verified in Chromium (desktop 1280 + phone 390): list, search, article with video and gallery, scheduled article returns 404 before its time, admin list and filters, validation errors, preview, save → edit URL, gallery editing.
 - Tests: 202 passing.
 
-### Pending pages
-Screens not yet implemented render `pages/_pending.py` (their real title and empty state). Each later phase replaces its entries in `pages/router.py`.
+## Phase 7 – done
+- `services/library_service.py`: favorites (toggle, list newest first, hidden videos drop out), personal lists (create/rename/describe, privacy private/link/public, add/remove/reorder, limits of 50 lists and 200 videos), share links (`/deljeno/<id>`, renewable so an old link stops working), public profiles (`/korisnik/<id>`, only public lists). Other people's lists answer "not found"; an inactive owner hides their shared lists.
+- `services/message_service.py`: user ↔ administrators conversations; reading marks the other side's messages as read; "Pročitano" receipts; archived conversations reopen on a new message; rate limits for regular users (5 new conversations per hour, 30 messages per 10 minutes).
+- Pages: `/omiljeni`, `/liste`, `/liste/<id>`, `/deljeno/<id>`, `/korisnik/<id>`, `/poruke` and `/poruke/<id>` (two panes on desktop, one on phones; thread refreshes every 6 s). Video page: favorite, "Dodaj na listu" dialog (checkbox per list plus a new list inline), share.
+- Unread messages and new contact requests are refreshed every 20 s and shown as badges in the top bar and admin menu.
+
+## Phase 8 – done
+- `services/admin_service.py` (every method re-checks the administrator role): dashboard numbers and recent activity, videos (search, category/status filters, add by YouTube URL with optional metadata fetch, edit, delete), categories (slug, duplicate check; deleting keeps videos uncategorised), users (search, role filter, promote/demote, deactivate — revokes sessions — and delete; nobody can change their own account and an author of news cannot be deleted), contact requests (status workflow new → read → answered/archived).
+- YouTube: connect the channel with Google (scope `youtube.readonly`; the refresh token is stored encrypted), disconnect, manual sync, setup checklist.
+- Pages: `/admin`, `/admin/video`, `/admin/video/novi`, `/admin/video/<id>`, `/admin/kategorije`, `/admin/korisnici`, `/admin/poruke`, `/admin/kontakt`, `/admin/youtube`. `pages/_pending.py` removed: every route is real.
+- Verified in Chromium at 1280 and 390 (user and admin), no page or server errors.
+- Tests: 229 passing.
 
 ## Verified versions
 Python 3.13 · Flet 1.1.4 (declarative: `@ft.component`, `ft.Router`) · flet-webview 1.1.4 · SQLAlchemy 2.1.9 · Alembic 1.20 · bcrypt 5.1
