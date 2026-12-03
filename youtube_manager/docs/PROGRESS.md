@@ -8,8 +8,8 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 | 2 | Design system in code (theme, components, shells, router, guards) | ✅ Done |
 | 3 | Database models, migrations, init script with admins | ✅ Done |
 | 4 | Authentication & roles (email + Google OAuth) | ✅ Done |
-| 5 | Public pages & YouTube integration | ⏳ Next |
-| 6 | News management & media uploads | ☐ |
+| 5 | Public pages & YouTube integration | ✅ Done |
+| 6 | News management & media uploads | ⏳ Next |
 | 7 | Messaging, favorites & sharing | ☐ |
 | 8 | Administrator panel | ☐ |
 | 9 | Full testing pass | ☐ |
@@ -55,6 +55,16 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 - Role checks for later services: `AuthService.require_active_user` / `require_admin` re-read the user from the DB on every protected action.
 - Verified in Chromium: registration with validation errors, login error banner, phone layout, session survives reload, profile edit with č ć š ž đ, password change, theme switch, logout, guard after logout.
 - Tests: 110 passing.
+
+## Phase 5 – done
+- `services/video_service.py`: published-only catalogue, search, category filter, sort (newest/oldest/popular), pagination, detail, related videos, home sections (featured or newest hero, latest, popular).
+- Search ignores case and Serbian diacritics ("cevapi" finds "Ćevapi") on SQLite and PostgreSQL via a folded `videos.search_text` column (migration `0002`, kept in sync by an ORM hook); LIKE wildcards are escaped.
+- `integrations/youtube_api.py` + `services/youtube_service.py`: YouTube Data API v3 (API key or stored OAuth refresh token), uploads pagination, batch video details, ISO 8601 durations. Sync creates public videos, refreshes statistics, keeps admin choices (status, category, featured; titles of manually added videos), never deletes. Background sync every `YOUTUBE_SYNC_HOURS`; `python -m scripts.sync_youtube` on demand. Failures leave local data untouched.
+- Pages: Home, `/video` (filters live in the URL: `?q=&kategorija=&sort=&strana=`; debounced search; back button works), `/video/<youtube id>` (embedded privacy-enhanced player with Serbian YouTube UI, share dialog with copy link, open on YouTube, expandable description, related videos), `/o-nama` (channel stats, mission, team = active administrators), `/kontakt` (validated form, rate limit 3 per 15 min per email).
+- Embedded player: Flet's web server sends COOP/COEP headers that block cross-origin iframes; `core/asgi.py` removes them (and adds `nosniff` / referrer policy). Run the web app with `python app.py`.
+- Settings repr hides secrets (`SECRET_KEY`, API key, OAuth secret, admin passwords).
+- Verified in Chromium (desktop 1280 + phone 390): grid, search with diacritics, filters, pagination + back, player loads, share link copied, 404 video, about, contact errors + success.
+- Tests: 165 passing (YouTube HTTP is mocked; a test fails if any translation key used in code is missing).
 
 ### Pending pages
 Screens not yet implemented render `pages/_pending.py` (their real title and empty state). Each later phase replaces its entries in `pages/router.py`.

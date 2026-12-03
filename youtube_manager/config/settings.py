@@ -52,13 +52,13 @@ class AdminSeed:
 
     email: str
     full_name: str
-    password: str | None  # None -> init script generates a strong one
+    password: str | None = field(repr=False)  # None -> init script generates a strong one
 
 
 @dataclass(frozen=True)
 class GoogleOAuthSettings:
     client_id: str | None
-    client_secret: str | None
+    client_secret: str | None = field(repr=False)
     redirect_url: str
 
     @property
@@ -71,18 +71,20 @@ class Settings:
     app_name: str
     env: str
     debug: bool
-    secret_key: str
+    secret_key: str = field(repr=False)
     database_url: str
     host: str
     port: int
+    public_url: str | None
     locale: str
     timezone: str
     upload_dir: Path
     max_upload_mb: int
     session_days: int
     page_size: int
-    youtube_api_key: str | None
+    youtube_api_key: str | None = field(repr=False)
     youtube_channel_id: str | None
+    youtube_sync_hours: int
     google: GoogleOAuthSettings
     admins: tuple[AdminSeed, ...] = field(default_factory=tuple)
 
@@ -161,6 +163,7 @@ def load_settings(env_file: Path | None = None) -> Settings:
         database_url=database_url or "",
         host=_env("APP_HOST", "127.0.0.1") or "127.0.0.1",
         port=port,
+        public_url=_env("APP_PUBLIC_URL"),
         locale=_env("APP_LOCALE", "sr-Latn-RS") or "sr-Latn-RS",
         timezone=_env("APP_TIMEZONE", "Europe/Belgrade") or "Europe/Belgrade",
         upload_dir=upload_dir,
@@ -169,6 +172,7 @@ def load_settings(env_file: Path | None = None) -> Settings:
         page_size=_env_int("PAGE_SIZE", 12),
         youtube_api_key=_env("YOUTUBE_API_KEY"),
         youtube_channel_id=_env("YOUTUBE_CHANNEL_ID"),
+        youtube_sync_hours=_env_int("YOUTUBE_SYNC_HOURS", 6),
         google=_load_google_oauth(port),
         admins=_load_admins(),
     )

@@ -82,3 +82,11 @@ def test_slugify_serbian():
 def test_truncate():
     assert truncate("kratko", 10) == "kratko"
     assert truncate("ovo je dugačak tekst", 10) == "ovo je du…"
+
+
+def test_fold_for_search():
+    from utils.helpers import fold_for_search
+
+    assert fold_for_search("Ćevapi u  ĐAKOVICI, Šabac & Žabalj!") == "cevapi u djakovici, sabac & zabalj!"
+    assert fold_for_search(None) == ""
+    assert fold_for_search("čćšžđ ČĆŠŽĐ") == "ccszdj ccszdj"

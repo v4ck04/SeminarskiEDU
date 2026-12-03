@@ -21,9 +21,9 @@ def heading(text: str, level: int = 1, **kwargs) -> ft.Text:
     return ft.Text(text, size=size, weight=weight, font_family=FONT_DISPLAY, **kwargs)
 
 
-def title(text: str, **kwargs) -> ft.Text:
+def title(text: str, size: float = 16, **kwargs) -> ft.Text:
     kwargs.setdefault("weight", ft.FontWeight.W_600)
-    return ft.Text(text, size=16, **kwargs)
+    return ft.Text(text, size=size, **kwargs)
 
 
 def body(text: str, **kwargs) -> ft.Text:

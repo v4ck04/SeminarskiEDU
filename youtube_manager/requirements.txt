@@ -5,6 +5,7 @@ alembic>=1.16
 bcrypt>=4.2
 cryptography>=44
 httpx>=0.28
+uvicorn>=0.30
 Pillow>=11
 python-dotenv>=1.0
 pytest>=8

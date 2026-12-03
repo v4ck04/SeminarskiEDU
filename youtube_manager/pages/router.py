@@ -8,9 +8,11 @@ from config.settings import get_settings
 from pages._pending import pending_page
 from pages.design_preview import DesignPreviewPage
 from pages.home import HomePage
+from pages.info import AboutPage, ContactPage
 from pages.auth import LoginPage, RegisterPage
 from pages.not_found import NotFoundPage
 from pages.profile import ProfilePage, SettingsPage
+from pages.videos import VideoDetailPage, VideosPage
 from ui.layouts.admin_shell import AdminShell
 from ui.layouts.public_shell import PublicShell
 from ui.navigation.guards import require_user
@@ -18,12 +20,8 @@ from ui.navigation.guards import require_user
 I = ft.Icons
 
 # --- Public / user pages (replaced phase by phase) ------------------------------
-VideosPage = pending_page("videos.title", "videos.subtitle", "videos.empty", "videos.empty_hint", I.SMART_DISPLAY_OUTLINED)
-VideoDetailPage = pending_page("videos.title", None, "videos.not_found", None, I.SMART_DISPLAY_OUTLINED)
 NewsPage = pending_page("news.title", "news.subtitle", "news.empty", "news.empty_hint", I.NEWSPAPER_OUTLINED)
 NewsDetailPage = pending_page("news.title", None, "news.not_found", None, I.NEWSPAPER_OUTLINED)
-AboutPage = pending_page("about.title", None, "about.mission", None, I.INFO_OUTLINE)
-ContactPage = pending_page("contact.title", "contact.subtitle", "contact.title", None, I.MAIL_OUTLINE)
 SharedListPage = pending_page("lists.share_title", None, "lists.not_available", None, I.PLAYLIST_PLAY)
 FavoritesPage = pending_page("favorites.title", None, "favorites.empty", "favorites.empty_hint", I.FAVORITE_BORDER)
 ListsPage = pending_page("lists.title", None, "lists.empty", "lists.empty_hint", I.PLAYLIST_PLAY)

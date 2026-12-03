@@ -1,8 +1,10 @@
 """VackoYT entry point.
 
-Run (web, recommended):   flet run --web app.py
-Run (desktop window):     flet run app.py
-Run (plain Python):       python app.py
+Run (web, recommended):   python app.py            -> http://127.0.0.1:8550
+Run (desktop window):     python app.py --desktop
+
+The web server is Flet's ASGI app behind `core.asgi.EmbedFriendlyHeaders`
+(required for the embedded YouTube player), served by uvicorn.
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ from i18n import t
 from i18n.formatting import set_timezone
 from pages.router import ROUTES, NotFoundRoute
 from services.container import get_services
+from services.youtube_service import start_background_sync
 from state.app_state import AppState
 from state.context import AppContext, provide_app
 from ui.theme import apply_theme
@@ -24,6 +27,7 @@ settings = get_settings()
 configure_logging(settings.debug)
 set_timezone(settings.timezone)
 log = get_logger("app")
+start_background_sync(get_services().youtube, settings.youtube_sync_hours)
 
 SERBIAN = ft.Locale("sr", "RS", "Latn")
 
@@ -49,9 +53,9 @@ async def main(page: ft.Page) -> None:
 
     page.on_resize = on_resize
 
-    prefs = ft.SharedPreferences()
-    page.services.append(prefs)
-    app = AppContext(page=page, state=state, services=get_services(), prefs=prefs)
+    prefs, clipboard, launcher = ft.SharedPreferences(), ft.Clipboard(), ft.UrlLauncher()
+    page.services.extend([prefs, clipboard, launcher])
+    app = AppContext(page=page, state=state, services=get_services(), prefs=prefs, clipboard=clipboard, launcher=launcher)
 
     async def on_login(e: ft.LoginEvent) -> None:
         if e.error:
@@ -83,5 +87,31 @@ async def main(page: ft.Page) -> None:
     page.render(App, app)
 
 
+def create_web_app():  # noqa: ANN201
+    """ASGI application for the browser (also usable with any ASGI server: `uvicorn app:create_web_app --factory`)."""
+    import flet_web.fastapi as flet_fastapi
+
+    from core.asgi import EmbedFriendlyHeaders
+
+    return EmbedFriendlyHeaders(
+        flet_fastapi.app(
+            main,
+            assets_dir=str(PROJECT_ROOT / "assets"),
+            upload_dir=str(settings.upload_dir),
+            app_name=settings.app_name,
+            app_description=t("app.tagline"),
+            secret_key=settings.secret_key,
+        )
+    )
+
+
 if __name__ == "__main__":
-    ft.run(main, assets_dir=str(PROJECT_ROOT / "assets"), host=settings.host, port=settings.port)
+    import sys
+
+    if "--desktop" in sys.argv:
+        ft.run(main, assets_dir=str(PROJECT_ROOT / "assets"))
+    else:
+        import uvicorn
+
+        log.info("VackoYT: http://%s:%s", settings.host, settings.port)
+        uvicorn.run(create_web_app(), host=settings.host, port=settings.port, log_level="warning")

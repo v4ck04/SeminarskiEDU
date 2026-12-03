@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 
 class R:
@@ -29,8 +29,16 @@ class R:
     ADMIN_YOUTUBE = "/admin/youtube"
 
     @staticmethod
-    def video(video_id: int | str) -> str:
-        return f"/video/{video_id}"
+    def video(youtube_id: str) -> str:
+        return f"/video/{youtube_id}"
+
+    @staticmethod
+    def videos(query: str = "", category: str = "", sort: str = "", page: int = 1) -> str:
+        """Video list URL with its filters in the query string (shareable, back-button friendly)."""
+        params = {"q": query.strip(), "kategorija": category, "sort": sort if sort and sort != "newest" else "",
+                  "strana": str(page) if page > 1 else ""}
+        encoded = urlencode({k: v for k, v in params.items() if v})
+        return f"{R.VIDEOS}?{encoded}" if encoded else R.VIDEOS
 
     @staticmethod
     def news_item(slug: str) -> str:

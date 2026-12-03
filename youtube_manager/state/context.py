@@ -34,6 +34,8 @@ class AppContext:
     state: AppState
     services: Services
     prefs: ft.SharedPreferences
+    clipboard: ft.Clipboard | None = None
+    launcher: ft.UrlLauncher | None = None
     session_token: str | None = None
 
     # --- navigation --------------------------------------------------------
@@ -50,6 +52,40 @@ class AppContext:
         except Exception:  # noqa: BLE001 - missing query string
             return None
         return value or None
+
+    def absolute_url(self, route: str) -> str:
+        """Shareable absolute link for an app route (APP_PUBLIC_URL wins over the browser's origin)."""
+        base = self.services.settings.public_url or getattr(self.page, "url", None) or ""
+        base = base.split("?")[0].split("#")[0].rstrip("/")
+        # Flet reports the WebSocket address of the session; links need the page's scheme.
+        if base.startswith("ws://"):
+            base = "http://" + base[5:]
+        elif base.startswith("wss://"):
+            base = "https://" + base[6:]
+        if base.count("/") > 2:  # keep scheme://host[:port] only
+            base = "/".join(base.split("/")[:3])
+        return f"{base}{route}"
+
+    @property
+    def supports_embedded_player(self) -> bool:
+        """The WebView player works on web, iOS, Android and macOS (not Windows/Linux desktop)."""
+        if self.page.web:
+            return True
+        return self.page.platform in (ft.PagePlatform.IOS, ft.PagePlatform.ANDROID, ft.PagePlatform.MACOS)
+
+    async def copy(self, text: str, message_key: str = "common.link_copied") -> None:
+        try:
+            if self.clipboard is not None:
+                await self.clipboard.set(text)
+                self.toast(t(message_key))
+                return
+        except Exception:  # noqa: BLE001
+            log.debug("Clipboard unavailable")
+        self.toast(t("errors.generic"), error=True)
+
+    async def open_url(self, url: str) -> None:
+        if self.launcher is not None:
+            await self.launcher.launch_url(url)
 
     # --- feedback ----------------------------------------------------------
     def toast(self, message: str, *, error: bool = False) -> None:

@@ -91,3 +91,22 @@ def test_plural_entries_have_three_forms():
     for key, value in STRINGS.items():
         if isinstance(value, tuple):
             assert len(value) == 3, key
+
+
+def test_every_literal_key_used_in_code_exists():
+    """Catches typos such as t("videos.titel") that would show a raw key in the UI."""
+    import re
+    from pathlib import Path
+
+    from i18n.sr_latn import STRINGS
+
+    root = Path(__file__).resolve().parents[2]
+    pattern = re.compile(r"""\b(?:t|tp|field_error|empty_state|AuthenticationError|ValidationError|ExternalServiceError|NotFoundError|PermissionDeniedError|AppError)\(\s*["']([a-z_]+\.[a-z0-9_.]+)["']""")
+    missing = set()
+    for path in root.rglob("*.py"):
+        if ".venv" in path.parts or "tests" in path.parts or "migrations" in path.parts:
+            continue
+        for key in pattern.findall(path.read_text(encoding="utf-8")):
+            if key not in STRINGS:
+                missing.add(f"{path.relative_to(root)}: {key}")
+    assert not missing, sorted(missing)

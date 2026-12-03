@@ -16,6 +16,19 @@ def slugify(text: str, max_length: int = 80) -> str:
     return text[:max_length].rstrip("-") or "stavka"
 
 
+def fold_for_search(text: str | None) -> str:
+    """Lowercase, strip diacritics and collapse spaces: 'Ćevapi u Đakovici' -> 'cevapi u djakovici'.
+
+    Stored next to searchable text and applied to queries, so searches work with
+    or without Serbian diacritics and case-insensitively on SQLite and PostgreSQL.
+    """
+    if not text:
+        return ""
+    text = text.translate(_SERBIAN_TRANSLIT).lower()
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
+    return normalize_whitespace(text)
+
+
 def normalize_whitespace(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 

@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Index, Integer, String, Text, event
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from core.enums import VideoSource, VideoStatus
 from database.base import Base, IdMixin, TimestampMixin, UTCDateTime
 from models.types import enum_column
+from utils.helpers import fold_for_search
 
 
 class Category(IdMixin, TimestampMixin, Base):
@@ -44,6 +45,8 @@ class Video(IdMixin, TimestampMixin, Base):
     is_featured: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
     source: Mapped[VideoSource] = enum_column(VideoSource, default=VideoSource.MANUAL)
     synced_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
+    # Folded title + description (see utils.helpers.fold_for_search); kept in sync automatically.
+    search_text: Mapped[str] = mapped_column(Text, default="", server_default="", nullable=False)
 
     category: Mapped[Category | None] = relationship(back_populates="videos")
 
@@ -54,3 +57,9 @@ class Video(IdMixin, TimestampMixin, Base):
     @property
     def embed_url(self) -> str:
         return f"https://www.youtube-nocookie.com/embed/{self.youtube_id}"
+
+
+@event.listens_for(Video, "before_insert")
+@event.listens_for(Video, "before_update")
+def _update_video_search_text(_mapper, _connection, video: Video) -> None:
+    video.search_text = fold_for_search(f"{video.title} {video.description or ''}")

@@ -10,6 +10,7 @@ PASSWORD_MIN_LENGTH = 8
 # Practical email check (RFC 5322 is broader; this matches what users type).
 _EMAIL_RE = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\.[A-Za-z]{2,}$")
 _YOUTUBE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
+YOUTUBE_ID_RE = _YOUTUBE_ID_RE
 
 
 def validate_required(value: str | None) -> str | None:

@@ -40,17 +40,10 @@ def thumbnail(
 ) -> ft.Container:
     """16:9 image with duration and badge overlays; gradient fallback if missing/broken."""
     fallback_icon = None if play_icon else ft.Icons.IMAGE_OUTLINED
-    layers: list[ft.Control] = [
-        ft.Image(
-            src=src,
-            fit=ft.BoxFit.COVER,
-            expand=True,
-            error_content=_fallback(fallback_icon),
-            fade_in_animation=ft.Animation(250, ft.AnimationCurve.EASE_OUT),
-        )
-        if src
-        else _fallback(fallback_icon)
-    ]
+    # The gradient sits underneath, so a missing or broken image still looks intentional.
+    layers: list[ft.Control] = [_fallback(fallback_icon)]
+    if src:
+        layers.append(ft.Container(image=ft.DecorationImage(src=src, fit=ft.BoxFit.COVER)))
     if play_icon:
         layers.append(
             ft.Container(

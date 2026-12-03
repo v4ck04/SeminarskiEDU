@@ -41,3 +41,19 @@ def test_offline_sql_for_postgresql(capsys):
     assert "CREATE TABLE users" in sql
     assert "TIMESTAMP WITH TIME ZONE" in sql
     assert "CONSTRAINT ck_users_role_enum CHECK" in sql or "role_enum" in sql
+
+
+def test_0002_backfills_search_text(engine):
+    import sqlalchemy as sa
+
+    cfg = _config()
+    with engine.begin() as conn:
+        cfg.attributes["connection"] = conn
+        command.upgrade(cfg, "0001")
+        conn.execute(sa.text(
+            "INSERT INTO videos (youtube_id, title, description, view_count, status, is_featured, source, created_at, updated_at) "
+            "VALUES ('abcdefghijk', 'Ćevapi u Đakovici', 'Šta JE novo', 0, 'published', 0, 'manual', '2026-01-01', '2026-01-01')"
+        ))
+        command.upgrade(cfg, "head")
+        value = conn.execute(sa.text("SELECT search_text FROM videos")).scalar_one()
+    assert value == "cevapi u djakovici sta je novo"
