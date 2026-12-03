@@ -29,7 +29,7 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker'
   | 'clerk' | 'grocer1' | 'grocer2' | 'banker2' | 'banker3'
   | 'wallace' | 'hampden' | 'mrswallace'   // + 3 added for 03_flat_earth_bet
-  | 'lizzie' | 'darrow' | 'bankerbare' | 'pat' | 'teller' | 'prez' | 'lawyer1' | 'lawyer2' | 'mailman' | 'nb1' | 'nb2' | 'nb3' | 'walter' | 'auct' | 'mayor' | 'stranger' | 'hotelier' | 'butcher' | 'farmer' | 'feedman' | 'mabel';   // + 2 added for 04_monopoly   // + 5 added for 02_piggly_wiggly   // + 7 added for the free kit (20 total)
+  | 'lizzie' | 'darrow' | 'bankerbare' | 'pat' | 'teller' | 'prez' | 'lawyer1' | 'lawyer2' | 'mailman' | 'nb1' | 'nb2' | 'nb3' | 'walter' | 'auct' | 'mayor' | 'stranger' | 'hotelier' | 'butcher' | 'farmer' | 'feedman' | 'mabel' | 'leo' | 'grant' | 'painter' | 'mayorwife' | 'reporter';   // + 2 added for 04_monopoly   // + 5 added for 02_piggly_wiggly   // + 7 added for the free kit (20 total)
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -59,6 +59,11 @@ export const LOOKS: Record<Who, Look> = {
   teacher: {skin: '#f6e0cc', hair: '#5a3a26', hairStyle: 'bun', outfit: 'dress', main: '#e0a040', second: '#f4ead6', accent: '#7a3b22', glasses: true, shoe: '#4a2418'},
   banker: {skin: '#f0d8c2', hair: '#2a2024', hairStyle: 'slick', hat: 'fedora', hatCol: '#1e1e26', hatBand: '#6a6a78', outfit: 'suit', main: '#4a4a58', second: '#f8f4ea', accent: '#b2391f', pants: '#3a3a46', mustache: true, shoe: '#16161c'},
   bankerbare: {skin: '#f0d8c2', hair: '#2a2024', hairStyle: 'slick', outfit: 'suit', main: '#4a4a58', second: '#f8f4ea', accent: '#b2391f', pants: '#3a3a46', mustache: true, shoe: '#16161c'},
+  leo: {skin: '#f2d6bd', hair: '#8a4a2a', hairStyle: 'part', outfit: 'vest', main: '#2f6f73', second: '#f4ead6', accent: '#f2b234', pants: '#3a3a46', apron: true, scale: 0.97, shoe: '#3a2620'},
+  grant: {skin: '#f4dcc6', hair: '#2a2024', hairStyle: 'slick', hat: 'fedora', hatCol: '#4a3a2a', hatBand: '#c8a040', outfit: 'suit', main: '#5a4030', second: '#f8f4ea', accent: '#c8a040', pants: '#3a2a20', mustache: true, wide: 1.2, shoe: '#16161c'},
+  painter: {skin: '#e2b48e', hair: '#3a2a22', hairStyle: 'part', hat: 'cap', hatCol: '#f4f2ec', outfit: 'overalls', main: '#f4f2ec', second: '#e8eef4', accent: '#c8432a', dots: '#7aa8d8', shoe: '#5a3a22'},
+  mayorwife: {skin: '#f8e6d6', hair: '#3a2a22', hairStyle: 'bob', hat: 'cloche', hatCol: '#8a2a5a', hatBand: '#f2b234', outfit: 'dress', main: '#b2396a', second: '#f4ead6', accent: '#7a1f44', lace: true, shoe: '#2a1d1a'},
+  reporter: {skin: '#f0d0b2', hair: '#5a3a26', hairStyle: 'part', hat: 'fedora', hatCol: '#8a7a6a', hatBand: '#241726', outfit: 'vest', main: '#a8907a', second: '#f4f2ec', accent: '#241726', pants: '#4a4038', glasses: true, shoe: '#3a2620'},
   stranger: {skin: '#e8c4a4', hair: '#1e1612', hairStyle: 'slick', hat: 'fedora', hatCol: '#3a3a46', hatBand: '#8a2a2a', outfit: 'suit', main: '#5a5a6a', second: '#f8f4ea', accent: '#8a2a2a', pants: '#3a3a46', mustache: true, shoe: '#16161c'},
   hotelier: {skin: '#f4dcc6', hair: '#d8d2cc', hairStyle: 'part', outfit: 'vest', main: '#7a2a3a', second: '#f8f4ea', accent: '#d9a84a', pants: '#2a2a34', glasses: true, wide: 1.1, shoe: '#16161c'},
   butcher: {skin: '#f0c8a8', hair: '#3a2a22', hairStyle: 'part', outfit: 'vest', main: '#f4f2ec', second: '#e8eef4', accent: '#c8432a', pants: '#3a3a46', apron: true, mustache: true, bigArms: true, wide: 1.2, shoe: '#2a1d1a'},
@@ -119,6 +124,11 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   teacher:    {w: 1.01, h: 0.98, jaw: 0.04, sq: 2.1, sk: -0.02, lean: -0.012, tilt: 0.0},
   banker:     {w: 1.02, h: 0.99, jaw: 0.08, sq: 2.35, sk: 0.02, lean: -0.02, tilt: 0.06},
   bankerbare: {w: 1.02, h: 0.99, jaw: 0.08, sq: 2.35, sk: 0.02, lean: -0.02, tilt: 0.06},
+  leo: {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.15, sk: 0.04, lean: -0.02, tilt: -0.12},
+  grant: {w: 1.06, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.02, lean: -0.03, tilt: 0.1},
+  painter: {w: 1.02, h: 0.98, jaw: 0.06, sq: 2.25, sk: 0.0, lean: 0.0, tilt: 0.05},
+  mayorwife: {w: 1.0, h: 0.98, jaw: -0.05, sq: 2.05, sk: -0.02, lean: 0.02, tilt: 0.05},
+  reporter: {w: 0.99, h: 1.0, jaw: -0.02, sq: 2.2, sk: 0.03, lean: -0.01, tilt: -0.05},
   stranger: {w: 0.98, h: 1.0, jaw: 0.04, sq: 2.3, sk: 0.03, lean: -0.02, tilt: 0.08},
   hotelier: {w: 1.04, h: 0.97, jaw: 0.08, sq: 2.3, sk: 0.0, lean: 0.0, tilt: 0.0},
   butcher: {w: 1.06, h: 0.97, jaw: 0.14, sq: 2.45, sk: 0.0, lean: 0.0, tilt: 0.0},

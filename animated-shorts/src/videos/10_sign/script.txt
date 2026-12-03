@@ -1,0 +1,21 @@
+[hook] Everyone in town laughed at his sign.
+[hook2] A year later, he owned their stores.
+[town] Maple Falls, 1936.
+[three] Three general stores on one street, and Leo's was the smallest.
+[morning] So one morning, Leo hung a brand new sign.
+[sign] General Store, Cheap Prices.
+[noon] By noon, the whole town was talking.
+[teacher] The school teacher,
+[wife] the mayor's wife,
+[preacher] even the preacher marched in to tell him he'd spelled it wrong.
+[leo] And Leo? He thanked every single one.
+[coffee] Then he smiled and asked, since you're here, need any coffee?
+[did] They all did.
+[paper] The newspaper printed a photo of the sign.
+[cars] People drove in from three towns over just to laugh at it,
+[bags] and every one of them left with a full bag.
+[rival] His rival, Mr. Grant, hired a painter and hung a perfect sign.
+[nobody] Nobody even looked.
+[xmas] By Christmas, Leo had bought out both stores.
+[final] And the new sign over all three?
+[end] Leo's. Bigger and better.
