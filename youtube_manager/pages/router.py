@@ -8,7 +8,9 @@ from config.settings import get_settings
 from pages._pending import pending_page
 from pages.design_preview import DesignPreviewPage
 from pages.home import HomePage
+from pages.auth import LoginPage, RegisterPage
 from pages.not_found import NotFoundPage
+from pages.profile import ProfilePage, SettingsPage
 from ui.layouts.admin_shell import AdminShell
 from ui.layouts.public_shell import PublicShell
 from ui.navigation.guards import require_user
@@ -22,11 +24,7 @@ NewsPage = pending_page("news.title", "news.subtitle", "news.empty", "news.empty
 NewsDetailPage = pending_page("news.title", None, "news.not_found", None, I.NEWSPAPER_OUTLINED)
 AboutPage = pending_page("about.title", None, "about.mission", None, I.INFO_OUTLINE)
 ContactPage = pending_page("contact.title", "contact.subtitle", "contact.title", None, I.MAIL_OUTLINE)
-LoginPage = pending_page("auth.login_title", "auth.login_subtitle", "auth.google_unavailable", None, I.LOGIN)
-RegisterPage = pending_page("auth.register_title", "auth.register_subtitle", "auth.register_title", None, I.PERSON_ADD_ALT)
 SharedListPage = pending_page("lists.share_title", None, "lists.not_available", None, I.PLAYLIST_PLAY)
-ProfilePage = pending_page("profile.title", None, "profile.title", None, I.PERSON_OUTLINE)
-SettingsPage = pending_page("nav.settings", None, "profile.change_password", None, I.SETTINGS_OUTLINED)
 FavoritesPage = pending_page("favorites.title", None, "favorites.empty", "favorites.empty_hint", I.FAVORITE_BORDER)
 ListsPage = pending_page("lists.title", None, "lists.empty", "lists.empty_hint", I.PLAYLIST_PLAY)
 ListDetailPage = pending_page("lists.title", None, "lists.list_empty", "lists.list_empty_hint", I.PLAYLIST_PLAY)

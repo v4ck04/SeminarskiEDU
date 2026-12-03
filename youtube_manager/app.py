@@ -10,9 +10,12 @@ from __future__ import annotations
 import flet as ft
 
 from config.settings import PROJECT_ROOT, get_settings
+from core.exceptions import AuthenticationError
 from core.logger import configure_logging, get_logger
+from i18n import t
 from i18n.formatting import set_timezone
 from pages.router import ROUTES, NotFoundRoute
+from services.container import get_services
 from state.app_state import AppState
 from state.context import AppContext, provide_app
 from ui.theme import apply_theme
@@ -30,7 +33,7 @@ def App(app: AppContext) -> ft.Control:
     return provide_app(app, lambda: ft.Router(ROUTES, not_found=NotFoundRoute))
 
 
-def main(page: ft.Page) -> None:
+async def main(page: ft.Page) -> None:
     page.title = settings.app_name
     page.padding = 0
     page.spacing = 0
@@ -46,7 +49,36 @@ def main(page: ft.Page) -> None:
 
     page.on_resize = on_resize
 
-    app = AppContext(page=page, state=state)
+    prefs = ft.SharedPreferences()
+    page.services.append(prefs)
+    app = AppContext(page=page, state=state, services=get_services(), prefs=prefs)
+
+    async def on_login(e: ft.LoginEvent) -> None:
+        if e.error:
+            log.warning("Google sign-in failed: %s", e.error)
+            app.toast_error(AuthenticationError("auth.google_failed"))
+            return
+        info = page.auth.user if page.auth else None
+        if not info:
+            app.toast_error(AuthenticationError("auth.google_failed"))
+            return
+        try:
+            result = await app.run(
+                app.services.auth.google_sign_in,
+                str(info.get("sub") or info.get("id") or ""),
+                info.get("email"),
+                bool(info.get("email_verified", False)),
+                info.get("name"),
+            )
+        except Exception as exc:  # noqa: BLE001
+            app.toast_error(exc)
+            return
+        await app.sign_in(result)
+        app.toast(t("auth.logged_in"))
+
+    page.on_login = on_login
+
+    await app.restore()
     log.info("Session started (%s)", settings.env)
     page.render(App, app)
 

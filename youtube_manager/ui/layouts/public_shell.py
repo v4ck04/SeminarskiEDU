@@ -67,12 +67,12 @@ def _theme_button(app: AppContext) -> ft.IconButton:
 
 
 def _logout(app: AppContext) -> None:
-    if app.services is not None and hasattr(app.services, "auth"):
-        app.services.auth.logout(app)
-    else:
-        app.state.user = None
-    app.toast(t("auth.logged_out"))
-    app.navigate(R.HOME)
+    async def run() -> None:
+        await app.sign_out()
+        app.toast(t("auth.logged_out"))
+        app.navigate(R.HOME)
+
+    app.page.run_task(run)
 
 
 def _user_menu(app: AppContext) -> ft.PopupMenuButton:

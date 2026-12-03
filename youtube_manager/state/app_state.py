@@ -4,32 +4,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+__all__ = ["AppState", "SessionUser"]
+
 import flet as ft
 
 from core.enums import Role
+from services.dto import SessionUser
 from ui.theme import Breakpoint
-
-
-@dataclass(frozen=True)
-class SessionUser:
-    """The signed-in user as the UI sees it (no ORM objects in the UI)."""
-
-    id: int
-    email: str
-    full_name: str
-    role: Role
-    avatar_path: str | None = None
-
-    @property
-    def is_admin(self) -> bool:
-        return self.role == Role.ADMIN
-
-    @property
-    def initials(self) -> str:
-        parts = [p for p in self.full_name.split() if p]
-        if not parts:
-            return self.email[:1].upper()
-        return (parts[0][0] + (parts[-1][0] if len(parts) > 1 else "")).upper()
 
 
 @ft.observable

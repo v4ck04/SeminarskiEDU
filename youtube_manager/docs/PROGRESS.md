@@ -7,8 +7,8 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 | 1 | Architecture & project setup | ✅ Done |
 | 2 | Design system in code (theme, components, shells, router, guards) | ✅ Done |
 | 3 | Database models, migrations, init script with admins | ✅ Done |
-| 4 | Authentication & roles (email + Google OAuth) | ⏳ Next |
-| 5 | Public pages & YouTube integration | ☐ |
+| 4 | Authentication & roles (email + Google OAuth) | ✅ Done |
+| 5 | Public pages & YouTube integration | ⏳ Next |
 | 6 | News management & media uploads | ☐ |
 | 7 | Messaging, favorites & sharing | ☐ |
 | 8 | Administrator panel | ☐ |
@@ -46,6 +46,15 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 - `utils/security.py` (bcrypt, session token hashing, share ids, Fernet for OAuth tokens), `utils/validators.py` (email, password, YouTube URL), `utils/helpers.py` (Serbian-aware slugify).
 - Repositories: generic base with pagination, users and sessions.
 - Tests: 86 passing.
+
+## Phase 4 – done
+- `services/auth_service.py`: registration, email/password login, Google sign-in (links an existing account only for a Google-verified email), logout, sign-out from all other devices, profile update, password change (Google-only accounts can set a first password).
+- Security: bcrypt, generic "wrong email or password" message, constant-time path for unknown emails, lockout for 15 min after 5 failed attempts, inactive accounts refused, only SHA-256 digests of session tokens stored, sessions expire after `SESSION_DAYS`, password change revokes other sessions.
+- `state/context.py`: session token kept in browser storage (`SharedPreferences`), restored and re-validated on reload; theme choice persisted.
+- Pages: `/prijava` (with safe `?next=` redirect), `/registracija`, `/profil`, `/profil/podesavanja`; Google button appears only when OAuth is configured.
+- Role checks for later services: `AuthService.require_active_user` / `require_admin` re-read the user from the DB on every protected action.
+- Verified in Chromium: registration with validation errors, login error banner, phone layout, session survives reload, profile edit with č ć š ž đ, password change, theme switch, logout, guard after logout.
+- Tests: 110 passing.
 
 ### Pending pages
 Screens not yet implemented render `pages/_pending.py` (their real title and empty state). Each later phase replaces its entries in `pages/router.py`.
