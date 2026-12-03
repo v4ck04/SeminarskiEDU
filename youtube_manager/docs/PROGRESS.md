@@ -14,7 +14,7 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 | 8 | Administrator panel | ✅ Done |
 | 9 | Full testing pass | ✅ Done |
 | 10 | Polish: responsiveness, motion, performance, copy review | ✅ Done |
-| 11 | README & documentation | ⏳ Next |
+| 11 | README & documentation | ✅ Done |
 
 ## Phase 1 – done
 - Project structure (Clean Architecture layers, see README).
@@ -103,6 +103,9 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 - Admin: contact filters sit under the search field, category picker in the video editor fills its panel.
 - Copy: gender-neutral wording without "/la" ("Autor liste: …", "Obrada: …").
 - Checked in dark and light theme at 1280 and 390 px.
+
+## Phase 11 – done
+- `README.md`: features by role, requirements, installation, every environment variable, administrator setup (env-only, bcrypt-hashed passwords), Google sign-in and YouTube channel connection, security measures, tests, production deployment (reverse proxy with WebSockets, HTTPS, backups), project layout.
 
 ## Verified versions
 Python 3.13 · Flet 1.1.4 (declarative: `@ft.component`, `ft.Router`) · flet-webview 1.1.4 · SQLAlchemy 2.1.9 · Alembic 1.20 · bcrypt 5.1
