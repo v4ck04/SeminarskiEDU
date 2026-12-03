@@ -22,6 +22,7 @@ class R:
     ADMIN = "/admin"
     ADMIN_VIDEOS = "/admin/video"
     ADMIN_NEWS = "/admin/vesti"
+    ADMIN_NEWS_NEW = "/admin/vesti/nova"
     ADMIN_CATEGORIES = "/admin/kategorije"
     ADMIN_USERS = "/admin/korisnici"
     ADMIN_MESSAGES = "/admin/poruke"
@@ -43,6 +44,16 @@ class R:
     @staticmethod
     def news_item(slug: str) -> str:
         return f"/vesti/{slug}"
+
+    @staticmethod
+    def news_list(query: str = "", page: int = 1) -> str:
+        params = {"q": query.strip(), "strana": str(page) if page > 1 else ""}
+        encoded = urlencode({k: v for k, v in params.items() if v})
+        return f"{R.NEWS}?{encoded}" if encoded else R.NEWS
+
+    @staticmethod
+    def admin_news_edit(news_id: int | str) -> str:
+        return f"{R.ADMIN_NEWS}/{news_id}"
 
     @staticmethod
     def list_detail(list_id: int | str) -> str:

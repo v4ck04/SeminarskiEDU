@@ -4,9 +4,11 @@ from i18n.formatting import (
     format_compact_number,
     format_date,
     format_datetime,
+    format_datetime_input,
     format_duration,
     format_number,
     format_relative,
+    parse_datetime_input,
     plural_form,
 )
 from i18n.translator import t, tp
@@ -18,9 +20,11 @@ __all__ = [
     "format_compact_number",
     "format_date",
     "format_datetime",
+    "format_datetime_input",
     "format_duration",
     "format_number",
     "format_relative",
+    "parse_datetime_input",
     "plural_form",
     "t",
     "tp",

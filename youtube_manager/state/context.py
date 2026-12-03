@@ -14,7 +14,7 @@ from typing import Any
 
 import flet as ft
 
-from core.exceptions import AppError
+from core.exceptions import AppError, ValidationError
 from core.logger import get_logger
 from i18n import t
 from services.container import Services
@@ -36,6 +36,7 @@ class AppContext:
     prefs: ft.SharedPreferences
     clipboard: ft.Clipboard | None = None
     launcher: ft.UrlLauncher | None = None
+    file_picker: ft.FilePicker | None = None
     session_token: str | None = None
 
     # --- navigation --------------------------------------------------------
@@ -82,6 +83,29 @@ class AppContext:
         except Exception:  # noqa: BLE001
             log.debug("Clipboard unavailable")
         self.toast(t("errors.generic"), error=True)
+
+    async def pick_images(self, multiple: bool = False) -> list[bytes]:
+        """Let the user choose image files; returns their contents (empty if cancelled)."""
+        if self.file_picker is None:
+            return []
+        from services.media_service import ALLOWED_EXTENSIONS
+
+        files = await self.file_picker.pick_files(
+            allow_multiple=multiple,
+            file_type=ft.FilePickerFileType.CUSTOM,
+            allowed_extensions=ALLOWED_EXTENSIONS,
+            with_data=True,
+        )
+        result: list[bytes] = []
+        for file in files or []:
+            if file.size > self.services.settings.max_upload_bytes:
+                raise ValidationError({"image": "validation.file_size"})
+            if file.bytes is not None:
+                result.append(file.bytes)
+            elif file.path:  # desktop pickers may return a path instead of data
+                with open(file.path, "rb") as handle:
+                    result.append(handle.read())
+        return result
 
     async def open_url(self, url: str) -> None:
         if self.launcher is not None:

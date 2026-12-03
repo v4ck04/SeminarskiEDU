@@ -9,8 +9,8 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 | 3 | Database models, migrations, init script with admins | ✅ Done |
 | 4 | Authentication & roles (email + Google OAuth) | ✅ Done |
 | 5 | Public pages & YouTube integration | ✅ Done |
-| 6 | News management & media uploads | ⏳ Next |
-| 7 | Messaging, favorites & sharing | ☐ |
+| 6 | News management & media uploads | ✅ Done |
+| 7 | Messaging, favorites & sharing | ⏳ Next |
 | 8 | Administrator panel | ☐ |
 | 9 | Full testing pass | ☐ |
 | 10 | Polish: responsiveness, motion, performance, copy review | ☐ |
@@ -65,6 +65,16 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 - Settings repr hides secrets (`SECRET_KEY`, API key, OAuth secret, admin passwords).
 - Verified in Chromium (desktop 1280 + phone 390): grid, search with diacritics, filters, pagination + back, player loads, share link copied, 404 video, about, contact errors + success.
 - Tests: 165 passing (YouTube HTTP is mocked; a test fails if any translation key used in code is missing).
+
+## Phase 6 – done
+- `services/news_service.py`: public list (search ignoring case and diacritics via `news.search_text`, migration `0003`), latest, article by slug; admin list with status filter, create/edit with validation, delete (files removed after the commit), activity log entries.
+- Statuses: draft (no date), scheduled (future date required, `DD.MM.GGGG. SS:MM`), published (keeps its original date when edited). Scheduled articles become public on time without a background job: an article is live when it is published/scheduled and `publish_at` has passed. The address (slug) stays fixed once an article has been public.
+- `services/media_service.py`: images are checked by content (JPEG/PNG/WebP via Pillow, not by extension), limited by `MAX_UPLOAD_MB` and 40 MP (decompression bombs), rotated by EXIF, scaled to at most 1920 px and re-encoded to WebP, which strips metadata. Random file names under `assets/uploads/news/YYYY/MM/`; deletes are confined to the upload folder; `UPLOAD_DIR` must be inside `assets/`.
+- Cover image (add/replace/remove) and gallery (up to 20 images, captions, reorder, remove); a failed batch upload leaves no stray files.
+- Pages: `/vesti` (search + pagination in the URL), `/vesti/<slug>` (cover, Markdown body, embedded video, gallery with large-image viewer, share, latest news), home page news section, `/admin/vesti` (search, status filter, live/scheduled badges, edit, delete with confirmation), `/admin/vesti/nova` and `/admin/vesti/<id>` (editor with Markdown preview, status, scheduling, featured, cover and gallery).
+- Markdown is rendered without raw HTML; internal links navigate inside the app, http(s)/mailto open externally, any other scheme is ignored.
+- Verified in Chromium (desktop 1280 + phone 390): list, search, article with video and gallery, scheduled article returns 404 before its time, admin list and filters, validation errors, preview, save → edit URL, gallery editing.
+- Tests: 202 passing.
 
 ### Pending pages
 Screens not yet implemented render `pages/_pending.py` (their real title and empty state). Each later phase replaces its entries in `pages/router.py`.

@@ -30,6 +30,7 @@ from ui.components import (
     thumbnail,
     title,
 )
+from ui.components.share import share_dialog
 from ui.components.video import video_grid, views_label
 from ui.navigation.routes import R
 from ui.theme import Radius, Space
@@ -175,32 +176,6 @@ def player(app: AppContext, video: VideoDetail) -> ft.Control:
     )
 
 
-def share_dialog(app: AppContext, link: str) -> ft.AlertDialog:
-    async def copy(_) -> None:  # noqa: ANN001
-        app.close_dialog()
-        await app.copy(link)
-
-    return ft.AlertDialog(
-        modal=False,
-        title=ft.Text(t("videos.share_title")),
-        content=ft.Container(
-            width=460,
-            content=ft.Column(
-                [
-                    muted(t("videos.share_text"), size=14),
-                    ft.TextField(value=link, read_only=True, dense=True, border_radius=Radius.SM, text_size=13.5),
-                ],
-                tight=True,
-                spacing=Space.SM,
-            ),
-        ),
-        actions=[
-            ft.TextButton(content=t("action.close"), on_click=lambda _: app.close_dialog()),
-            primary_button(t("action.copy_link"), copy, icon=ft.Icons.LINK),
-        ],
-    )
-
-
 def description_block(text: str | None, expanded: bool, on_toggle) -> ft.Control:  # noqa: ANN001
     if not text:
         return muted(t("videos.no_description"), size=14)
@@ -257,7 +232,7 @@ def VideoDetailPage() -> ft.Control:
         [
             primary_button(t("videos.open_youtube"), lambda _: app.page.run_task(app.open_url, video.youtube_url),
                            icon=ft.Icons.OPEN_IN_NEW),
-            secondary_button(t("action.share"), lambda _: app.show_dialog(share_dialog(app, app.absolute_url(R.video(card.youtube_id)))),
+            secondary_button(t("action.share"), lambda _: app.show_dialog(share_dialog(app, app.absolute_url(R.video(card.youtube_id)), "videos.share_title", "videos.share_text")),
                              icon=ft.Icons.SHARE_OUTLINED),
         ],
         wrap=True,

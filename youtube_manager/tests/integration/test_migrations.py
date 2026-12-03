@@ -57,3 +57,23 @@ def test_0002_backfills_search_text(engine):
         command.upgrade(cfg, "head")
         value = conn.execute(sa.text("SELECT search_text FROM videos")).scalar_one()
     assert value == "cevapi u djakovici sta je novo"
+
+
+def test_0003_backfills_news_search_text(engine):
+    import sqlalchemy as sa
+
+    cfg = _config()
+    with engine.begin() as conn:
+        cfg.attributes["connection"] = conn
+        command.upgrade(cfg, "0002")
+        conn.execute(sa.text(
+            "INSERT INTO users (email, password_hash, full_name, role, is_active, failed_login_count, created_at, updated_at) "
+            "VALUES ('a@primer.rs', 'x', 'Admin', 'admin', 1, 0, '2026-01-01', '2026-01-01')"
+        ))
+        conn.execute(sa.text(
+            "INSERT INTO news (title, slug, excerpt, body, status, is_featured, author_id, created_at, updated_at) "
+            "VALUES ('Žurka u Čačku', 'zurka', 'Uvod', 'Đuveč', 'draft', 0, 1, '2026-01-01', '2026-01-01')"
+        ))
+        command.upgrade(cfg, "head")
+        value = conn.execute(sa.text("SELECT search_text FROM news")).scalar_one()
+    assert value == "zurka u cacku uvod djuvec"

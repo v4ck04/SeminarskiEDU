@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Index, Integer, String, Text
+from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Index, Integer, String, Text, event
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from core.enums import NewsStatus
 from database.base import Base, IdMixin, TimestampMixin, UTCDateTime
 from models.types import enum_column
 from models.user import User
+from utils.helpers import fold_for_search
 
 
 class News(IdMixin, TimestampMixin, Base):
@@ -31,6 +32,8 @@ class News(IdMixin, TimestampMixin, Base):
     status: Mapped[NewsStatus] = enum_column(NewsStatus, default=NewsStatus.DRAFT)
     publish_at: Mapped[datetime | None] = mapped_column(UTCDateTime())
     is_featured: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    # Folded title + excerpt + body for diacritic-insensitive search; kept in sync automatically.
+    search_text: Mapped[str] = mapped_column(Text, default="", server_default="", nullable=False)
 
     author: Mapped[User] = relationship()
     images: Mapped[list[NewsImage]] = relationship(
@@ -47,3 +50,9 @@ class NewsImage(IdMixin, TimestampMixin, Base):
     sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 
     news: Mapped[News] = relationship(back_populates="images")
+
+
+@event.listens_for(News, "before_insert")
+@event.listens_for(News, "before_update")
+def _update_news_search_text(_mapper, _connection, news: News) -> None:
+    news.search_text = fold_for_search(f"{news.title} {news.excerpt or ''} {news.body or ''}")

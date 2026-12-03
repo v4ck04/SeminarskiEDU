@@ -140,3 +140,89 @@ class SyncResult:
     updated: int
     skipped: int
     channel_title: str
+
+
+# --- news -------------------------------------------------------------------------
+@dataclass(frozen=True)
+class NewsCard:
+    id: int
+    slug: str
+    title: str
+    excerpt: str | None
+    cover_image: str | None
+    published_at: datetime | None
+    author_name: str
+    is_featured: bool
+
+
+@dataclass(frozen=True)
+class NewsImageItem:
+    id: int
+    path: str
+    caption: str | None
+
+
+@dataclass(frozen=True)
+class NewsDetail:
+    card: NewsCard
+    body: str
+    embed_youtube_id: str | None
+    images: list[NewsImageItem]
+
+
+@dataclass(frozen=True)
+class NewsPage:
+    items: list[NewsCard]
+    total: int
+    page: int
+    pages: int
+
+
+@dataclass(frozen=True)
+class AdminNewsRow:
+    id: int
+    slug: str
+    title: str
+    status: str
+    publish_at: datetime | None
+    updated_at: datetime
+    author_name: str
+    is_featured: bool
+    is_live: bool  # visible to the public right now
+
+
+@dataclass(frozen=True)
+class AdminNewsPage:
+    items: list[AdminNewsRow]
+    total: int
+    page: int
+    pages: int
+
+
+@dataclass(frozen=True)
+class NewsEditData:
+    id: int
+    slug: str
+    title: str
+    excerpt: str
+    body: str
+    cover_image: str | None
+    embed_url: str
+    status: str
+    publish_at: datetime | None
+    is_featured: bool
+    images: list[NewsImageItem]
+    is_live: bool
+
+
+@dataclass(frozen=True)
+class NewsInput:
+    """What the editor submits; validated by NewsService.save."""
+
+    title: str
+    excerpt: str
+    body: str
+    embed_url: str
+    status: str
+    publish_at_text: str
+    is_featured: bool

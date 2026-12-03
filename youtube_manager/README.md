@@ -32,6 +32,14 @@ sync (`YOUTUBE_API_KEY` + `YOUTUBE_CHANNEL_ID`, or the channel an administrator
 connects with Google in the admin panel), which runs in the background every `YOUTUBE_SYNC_HOURS`
 and on demand. If YouTube is unreachable, the stored videos keep being shown.
 
+## News and images
+
+Administrators write news in Markdown at `/admin/vesti`, save them as drafts,
+schedule them (they appear on the site at the chosen time, no extra process
+needed) or publish them immediately. Uploaded images are verified, resized and
+re-encoded to WebP without metadata, and stored under `assets/uploads/`
+(git-ignored; back this folder up together with the database).
+
 ## Project layout
 
 ```

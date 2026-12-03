@@ -1,4 +1,4 @@
-"""Home page: brand hero with the featured (or newest) video, latest and popular videos."""
+"""Home page: brand hero with the featured (or newest) video, latest and popular videos, latest news."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from ui.components import (
     section_header,
     thumbnail,
 )
+from pages.news import news_grid
 from ui.components.video import video_grid, video_meta
 from ui.navigation.routes import R
 from ui.theme import Radius, Space
@@ -108,6 +109,7 @@ def HomePage() -> ft.Control:
     app = use_app()
     home = use_async(app, app.services.videos.home, deps=[])
     channel = use_async(app, app.services.youtube.channel_info, deps=[])
+    news = use_async(app, app.services.news.latest, 3, deps=[])
     open_video = lambda vid: app.navigate(R.video(vid))  # noqa: E731
 
     sections: list[ft.Control]
@@ -129,8 +131,9 @@ def HomePage() -> ft.Control:
             sections.append(section_header(t("home.popular_videos"), t("action.view_all"), lambda _: app.navigate(R.videos(sort="popular"))))
             sections.append(video_grid(data.popular, open_video))
 
-    sections += [
-        section_header(t("home.latest_news"), t("action.view_all"), lambda _: app.navigate(R.NEWS)),
-        empty_state(t("news.empty"), t("news.empty_hint"), icon=ft.Icons.NEWSPAPER_OUTLINED),
-    ]
+    sections.append(section_header(t("home.latest_news"), t("action.view_all"), lambda _: app.navigate(R.NEWS)))
+    if news.data:
+        sections.append(news_grid(app, news.data))
+    elif news.data is not None:
+        sections.append(empty_state(t("news.empty"), t("news.empty_hint"), icon=ft.Icons.NEWSPAPER_OUTLINED))
     return content_width(ft.Column(sections, spacing=Space.LG))

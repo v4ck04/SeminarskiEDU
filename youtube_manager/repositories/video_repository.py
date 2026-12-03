@@ -9,12 +9,7 @@ from sqlalchemy.orm import joinedload
 
 from core.enums import VideoSort, VideoStatus
 from models import Category, Video, YoutubeChannel
-from repositories.base import Page, Repository
-from utils.helpers import fold_for_search
-
-
-def _escape_like(term: str) -> str:
-    return term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+from repositories.base import Page, Repository, match_all_words
 
 
 class VideoRepository(Repository[Video]):
@@ -32,8 +27,7 @@ class VideoRepository(Repository[Video]):
     # --- public listing -------------------------------------------------------
     def published_query(self, search: str = "", category_slug: str | None = None, sort: VideoSort = VideoSort.NEWEST) -> Select:
         stmt = select(Video).options(joinedload(Video.category)).where(Video.status == VideoStatus.PUBLISHED)
-        for word in fold_for_search(search).split()[:8]:
-            stmt = stmt.where(Video.search_text.like(f"%{_escape_like(word)}%", escape="\\"))
+        stmt = match_all_words(stmt, Video.search_text, search)
         if category_slug:
             stmt = stmt.join(Category, Video.category_id == Category.id).where(Category.slug == category_slug)
         published = func.coalesce(Video.published_at, Video.created_at)

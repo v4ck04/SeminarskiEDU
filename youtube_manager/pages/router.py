@@ -7,9 +7,11 @@ import flet as ft
 from config.settings import get_settings
 from pages._pending import pending_page
 from pages.design_preview import DesignPreviewPage
+from pages.admin_news import AdminNewsEditPage, AdminNewsPage
 from pages.home import HomePage
 from pages.info import AboutPage, ContactPage
 from pages.auth import LoginPage, RegisterPage
+from pages.news import NewsDetailPage, NewsPage
 from pages.not_found import NotFoundPage
 from pages.profile import ProfilePage, SettingsPage
 from pages.videos import VideoDetailPage, VideosPage
@@ -20,8 +22,6 @@ from ui.navigation.guards import require_user
 I = ft.Icons
 
 # --- Public / user pages (replaced phase by phase) ------------------------------
-NewsPage = pending_page("news.title", "news.subtitle", "news.empty", "news.empty_hint", I.NEWSPAPER_OUTLINED)
-NewsDetailPage = pending_page("news.title", None, "news.not_found", None, I.NEWSPAPER_OUTLINED)
 SharedListPage = pending_page("lists.share_title", None, "lists.not_available", None, I.PLAYLIST_PLAY)
 FavoritesPage = pending_page("favorites.title", None, "favorites.empty", "favorites.empty_hint", I.FAVORITE_BORDER)
 ListsPage = pending_page("lists.title", None, "lists.empty", "lists.empty_hint", I.PLAYLIST_PLAY)
@@ -31,7 +31,6 @@ MessagesPage = pending_page("messages.title", None, "messages.empty", "messages.
 # --- Admin pages (AdminShell enforces the admin role for all of them) -----------
 AdminDashboardPage = pending_page("admin.dashboard.title", None, "admin.dashboard.no_activity", None, I.DASHBOARD_OUTLINED, admin=True)
 AdminVideosPage = pending_page("admin.videos.title", None, "videos.empty", None, I.VIDEO_LIBRARY_OUTLINED, admin=True)
-AdminNewsPage = pending_page("admin.news.title", None, "news.empty", None, I.ARTICLE_OUTLINED, admin=True)
 AdminCategoriesPage = pending_page("admin.categories.title", None, "admin.categories.title", None, I.LABEL_OUTLINE, admin=True)
 AdminUsersPage = pending_page("admin.users.title", None, "admin.users.title", None, I.GROUP_OUTLINED, admin=True)
 AdminMessagesPage = pending_page("admin.messages.title", None, "messages.empty", None, I.CHAT_BUBBLE_OUTLINE, admin=True)
@@ -66,6 +65,8 @@ def build_routes() -> list[ft.Route]:
         ft.Route(index=True, component=AdminDashboardPage),
         ft.Route(path="video", component=AdminVideosPage),
         ft.Route(path="vesti", component=AdminNewsPage),
+        ft.Route(path="vesti/nova", component=AdminNewsEditPage),
+        ft.Route(path="vesti/:news_id", component=AdminNewsEditPage),
         ft.Route(path="kategorije", component=AdminCategoriesPage),
         ft.Route(path="korisnici", component=AdminUsersPage),
         ft.Route(path="poruke", component=AdminMessagesPage),

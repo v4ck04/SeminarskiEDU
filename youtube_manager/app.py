@@ -53,9 +53,10 @@ async def main(page: ft.Page) -> None:
 
     page.on_resize = on_resize
 
-    prefs, clipboard, launcher = ft.SharedPreferences(), ft.Clipboard(), ft.UrlLauncher()
-    page.services.extend([prefs, clipboard, launcher])
-    app = AppContext(page=page, state=state, services=get_services(), prefs=prefs, clipboard=clipboard, launcher=launcher)
+    prefs, clipboard, launcher, picker = ft.SharedPreferences(), ft.Clipboard(), ft.UrlLauncher(), ft.FilePicker()
+    page.services.extend([prefs, clipboard, launcher, picker])
+    app = AppContext(page=page, state=state, services=get_services(), prefs=prefs, clipboard=clipboard, launcher=launcher,
+                     file_picker=picker)
 
     async def on_login(e: ft.LoginEvent) -> None:
         if e.error:
@@ -97,7 +98,6 @@ def create_web_app():  # noqa: ANN201
         flet_fastapi.app(
             main,
             assets_dir=str(PROJECT_ROOT / "assets"),
-            upload_dir=str(settings.upload_dir),
             app_name=settings.app_name,
             app_description=t("app.tagline"),
             secret_key=settings.secret_key,

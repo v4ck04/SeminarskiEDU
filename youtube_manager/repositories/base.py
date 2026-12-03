@@ -7,12 +7,25 @@ from dataclasses import dataclass
 from math import ceil
 from typing import Generic, TypeVar
 
-from sqlalchemy import Select, func, select
+from sqlalchemy import ColumnElement, Select, func, select
 from sqlalchemy.orm import Session
 
 from database.base import Base
+from utils.helpers import fold_for_search
 
 ModelT = TypeVar("ModelT", bound=Base)
+MAX_SEARCH_WORDS = 8
+
+
+def _escape_like(term: str) -> str:
+    return term.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+def match_all_words(stmt: Select, search_column: ColumnElement, search: str) -> Select:
+    """Require every word of `search` in a folded search column (case/diacritic insensitive, wildcards escaped)."""
+    for word in fold_for_search(search).split()[:MAX_SEARCH_WORDS]:
+        stmt = stmt.where(search_column.like(f"%{_escape_like(word)}%", escape="\\"))
+    return stmt
 T = TypeVar("T")
 
 

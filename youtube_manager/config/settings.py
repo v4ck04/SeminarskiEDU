@@ -153,6 +153,9 @@ def load_settings(env_file: Path | None = None) -> Settings:
     if not upload_dir.is_absolute():
         upload_dir = PROJECT_ROOT / upload_dir
 
+    if not upload_dir.resolve().is_relative_to((PROJECT_ROOT / "assets").resolve()):
+        raise SettingsError("UPLOAD_DIR must be inside the assets directory so uploaded images can be served.")
+
     database_url = _env("DATABASE_URL", f"sqlite:///{PROJECT_ROOT / 'data' / 'vackoyt.db'}")
 
     return Settings(

@@ -6,6 +6,7 @@ platform Flet runs on.
 
 from __future__ import annotations
 
+import re
 from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -86,6 +87,27 @@ def format_time(value: datetime) -> str:
 def format_datetime(value: datetime) -> str:
     """'3. decembra 2026. u 14:05'"""
     return _s("time.at").format(date=format_date(value), time=format_time(value))
+
+
+_DATETIME_INPUT_RE = re.compile(r"^\s*(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})\.?\s+(\d{1,2})[:.](\d{2})\s*$")
+
+
+def format_datetime_input(value: datetime) -> str:
+    """Value for date/time text fields: '15.12.2026. 18:30' (local time)."""
+    return to_local(value).strftime("%d.%m.%Y. %H:%M")
+
+
+def parse_datetime_input(text: str | None) -> datetime | None:
+    """Parse 'DD.MM.GGGG. SS:MM' (local time) into an aware UTC datetime; None if invalid."""
+    match = _DATETIME_INPUT_RE.match(text or "")
+    if not match:
+        return None
+    day, month, year, hour, minute = (int(g) for g in match.groups())
+    try:
+        local = datetime(year, month, day, hour, minute, tzinfo=_TZ)
+    except ValueError:
+        return None
+    return local.astimezone(timezone.utc)
 
 
 def format_duration(seconds: int | None) -> str:
