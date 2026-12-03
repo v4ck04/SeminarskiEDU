@@ -139,3 +139,28 @@ def test_inactive_owner_hides_shared_list(library, people, session):
     session.commit()
     with pytest.raises(NotFoundError):
         library.shared_list(lst.share_id)
+
+
+def test_list_limits(library, people, videos, monkeypatch):
+    from services import library_service
+
+    owner, _ = people
+    monkeypatch.setattr(library_service, "MAX_LISTS", 2)
+    monkeypatch.setattr(library_service, "MAX_LIST_ITEMS", 1)
+    first = library.create_list(owner, "Prva lista")
+    library.create_list(owner, "Druga lista")
+    with pytest.raises(ValidationError):
+        library.create_list(owner, "Treća lista")
+    library.add_to_list(owner, first.id, videos[0])
+    with pytest.raises(ValidationError):
+        library.add_to_list(owner, first.id, videos[1])
+
+
+def test_move_item_at_the_edges_is_harmless(library, people, videos):
+    owner, _ = people
+    lst = library.create_list(owner, "Redosled")
+    library.add_to_list(owner, lst.id, videos[0])
+    library.add_to_list(owner, lst.id, videos[1])
+    library.move_item(owner, lst.id, videos[0], -1)  # already first
+    library.move_item(owner, lst.id, videos[1], 1)  # already last
+    assert [c.id for c in library.get_list(owner, lst.id).items] == [videos[0], videos[1]]

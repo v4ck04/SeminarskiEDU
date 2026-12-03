@@ -20,7 +20,6 @@ from ui.components import (
     empty_state,
     error_state,
     ghost_button,
-    icon_button,
     loading_state,
     muted,
     page_header,

@@ -8,7 +8,7 @@ import flet as ft
 
 from i18n import t
 from state.context import AppContext, use_app
-from ui.components import avatar, count_badge, muted, primary_button, secondary_button
+from ui.components import avatar, muted, primary_button, secondary_button
 from ui.navigation.routes import R
 from ui.theme import FONT_DISPLAY, Breakpoint, Radius, Space
 

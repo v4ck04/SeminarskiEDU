@@ -18,3 +18,9 @@ def test_route_builders():
     assert R.videos("šljive i đuveč", "muzika", "popular", 2) == "/video?q=%C5%A1ljive+i+%C4%91uve%C4%8D&kategorija=muzika&sort=popular&strana=2"
     assert R.videos(sort="newest", page=1) == "/video"
     assert R.shared_list("abc") == "/deljeno/abc"
+
+
+def test_with_query_drops_empty_values_and_first_page():
+    assert R.with_query(R.ADMIN_USERS) == R.ADMIN_USERS
+    assert R.with_query(R.ADMIN_USERS, q="  ", uloga=None, strana=1) == R.ADMIN_USERS
+    assert R.with_query(R.ADMIN_USERS, q="petar perić", strana=2) == "/admin/korisnici?q=petar+peri%C4%87&strana=2"

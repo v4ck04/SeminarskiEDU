@@ -9,7 +9,6 @@ from alembic.autogenerate import compare_metadata
 
 import models  # noqa: F401
 from database.base import Base
-from database.connection import get_engine
 
 ROOT = Path(__file__).resolve().parents[2]
 

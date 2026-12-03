@@ -94,3 +94,25 @@ def test_rate_limit(messages, people, monkeypatch):
     with pytest.raises(ValidationError) as err:
         messages.start_conversation(user, "Treće pitanje", "Tekst")
     assert err.value.message_key == "messages.rate_limited"
+
+
+def test_message_rate_limit_spares_admins(messages, people, monkeypatch):
+    user, _, admin, _ = people
+    monkeypatch.setattr(message_service, "MESSAGES_PER_10_MIN", 3)
+    conv = messages.start_conversation(user, "Pitanje", "Prva")  # counts as a message
+    messages.send(user, conv, "Druga")
+    messages.send(user, conv, "Treća")
+    with pytest.raises(ValidationError) as err:
+        messages.send(user, conv, "Četvrta")
+    assert err.value.message_key == "messages.rate_limited"
+    for i in range(5):  # administrators are never limited
+        messages.send(admin, conv, f"Odgovor {i}")
+
+
+def test_message_body_limits(messages, people):
+    user, *_ = people
+    conv = messages.start_conversation(user, "Dugačko", "Tekst")
+    with pytest.raises(ValidationError):
+        messages.send(user, conv, "x" * (message_service.BODY_MAX + 1))
+    with pytest.raises(ValidationError):
+        messages.send(user, conv, "   ")

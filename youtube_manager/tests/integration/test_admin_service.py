@@ -154,3 +154,20 @@ def test_contacts_and_dashboard(admin_service, people, session):
     assert admin_service.contacts(admin, "all", "mika").total == 1
     with session_scope() as s:
         assert s.query(ActivityLog).filter_by(action="contact.answered").count() == 1
+
+
+def test_contact_status_must_be_known(admin_service, people, session):
+    admin, _, user = people
+    session.add(ContactSubmission(name="Ana", email="ana@primer.rs", subject="Saradnja", message="Poruka"))
+    session.commit()
+    contact_id = admin_service.contacts(admin, "all").items[0].id
+    with pytest.raises(ValidationError):
+        admin_service.set_contact_status(admin, contact_id, "obrisano")
+    with pytest.raises(PermissionDeniedError):
+        admin_service.contacts(user)
+
+
+def test_youtube_status_without_configuration(admin_service, people):
+    admin, *_ = people
+    status = admin_service.youtube.status(admin)
+    assert status.oauth_connected is False

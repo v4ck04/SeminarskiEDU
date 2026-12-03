@@ -12,8 +12,8 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 | 6 | News management & media uploads | ✅ Done |
 | 7 | Messaging, favorites & sharing | ✅ Done |
 | 8 | Administrator panel | ✅ Done |
-| 9 | Full testing pass | ⏳ Next |
-| 10 | Polish: responsiveness, motion, performance, copy review | ☐ |
+| 9 | Full testing pass | ✅ Done |
+| 10 | Polish: responsiveness, motion, performance, copy review | ⏳ Next |
 | 11 | README & documentation | ☐ |
 
 ## Phase 1 – done
@@ -88,6 +88,13 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 - Pages: `/admin`, `/admin/video`, `/admin/video/novi`, `/admin/video/<id>`, `/admin/kategorije`, `/admin/korisnici`, `/admin/poruke`, `/admin/kontakt`, `/admin/youtube`. `pages/_pending.py` removed: every route is real.
 - Verified in Chromium at 1280 and 390 (user and admin), no page or server errors.
 - Tests: 229 passing.
+
+## Phase 9 – done
+- New tests: message rate limit (admins exempt) and body limits, list count/item limits, reorder at the edges, unknown contact status, YouTube status without configuration, `R.with_query`.
+- `tests/unit/test_repo_hygiene.py`: `.gitignore` covers secrets, no `.env`/`client_secret*.json` is tracked, no Google secret/API key/private key in any tracked file, `.env.example` leaves every secret empty.
+- Every page crawled in Chromium as guest, user and admin at 1280 and 390 px; a crash on the users/contacts pages (`padding` passed twice to a card) was found and fixed.
+- Unused imports removed (pyflakes clean).
+- Run: `python -m pytest` → 240 passing.
 
 ## Verified versions
 Python 3.13 · Flet 1.1.4 (declarative: `@ft.component`, `ft.Router`) · flet-webview 1.1.4 · SQLAlchemy 2.1.9 · Alembic 1.20 · bcrypt 5.1
