@@ -43,8 +43,9 @@ class AppState:
 
     # --- derived -----------------------------------------------------------
     @property
-    def role(self) -> Role:
-        return self.user.role if self.user else Role.GUEST
+    def role(self) -> Role | None:
+        """None for guests (anonymous visitors)."""
+        return self.user.role if self.user else None
 
     @property
     def is_authenticated(self) -> bool:

@@ -4,9 +4,10 @@ from enum import StrEnum
 
 
 class Role(StrEnum):
+    """Stored account roles. A guest (anonymous visitor) has no account and no role."""
+
     ADMIN = "admin"
     USER = "user"
-    GUEST = "guest"  # never stored; represents an anonymous visitor
 
 
 class VideoStatus(StrEnum):

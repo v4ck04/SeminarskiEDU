@@ -6,8 +6,8 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 |---|-------|--------|
 | 1 | Architecture & project setup | ✅ Done |
 | 2 | Design system in code (theme, components, shells, router, guards) | ✅ Done |
-| 3 | Database models, migrations, init script with admins | ⏳ Next |
-| 4 | Authentication & roles (email + Google OAuth) | ☐ |
+| 3 | Database models, migrations, init script with admins | ✅ Done |
+| 4 | Authentication & roles (email + Google OAuth) | ⏳ Next |
 | 5 | Public pages & YouTube integration | ☐ |
 | 6 | News management & media uploads | ☐ |
 | 7 | Messaging, favorites & sharing | ☐ |
@@ -35,6 +35,17 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 - `pages/router.py`: full route table for every screen in the spec; `/dizajn` component gallery in debug mode; 404 page inside the layout.
 - Verified in Chromium: desktop, phone (390 px), dark and light themes, guest guard and admin layout.
 - Tests: 39 passing.
+
+## Phase 3 – done
+- 14 tables: users, user_sessions, categories, videos, news, news_images, conversations, messages, favorites, favorite_lists, favorite_list_items, contact_submissions, activity_log, youtube_channel.
+- Enums stored as VARCHAR + CHECK (portable); `UTCDateTime` keeps every timestamp timezone-aware UTC on SQLite and PostgreSQL and rejects naive datetimes.
+- Deletion rules: user → cascades sessions, favorites, lists, conversations; video → cascades favorites and list items; category → videos keep `category_id = NULL`; admin → past replies keep `sender_id = NULL`; news author → RESTRICT.
+- Constraints: unique email, google_sub, youtube_id (11 chars), share_id, (user, video) favorites, (user, list name), (list, video); scheduled news needs `publish_at`; empty messages rejected.
+- Alembic `0001_initial_schema`, verified upgrade → model diff empty → downgrade, plus PostgreSQL offline SQL.
+- `scripts/init_db.py`: migrations, two admins from env (bcrypt, generated password shown once, weak passwords refused, idempotent), default categories.
+- `utils/security.py` (bcrypt, session token hashing, share ids, Fernet for OAuth tokens), `utils/validators.py` (email, password, YouTube URL), `utils/helpers.py` (Serbian-aware slugify).
+- Repositories: generic base with pagination, users and sessions.
+- Tests: 86 passing.
 
 ### Pending pages
 Screens not yet implemented render `pages/_pending.py` (their real title and empty state). Each later phase replaces its entries in `pages/router.py`.

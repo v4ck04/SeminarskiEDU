@@ -26,3 +26,49 @@ def engine():
     eng = connection.init_engine()
     yield eng
     eng.dispose()
+
+
+@pytest.fixture
+def db(engine):
+    """Fresh schema (from models) for each test."""
+    import models  # noqa: F401
+    from database.base import Base
+
+    Base.metadata.create_all(engine)
+    yield engine
+
+
+@pytest.fixture
+def session(db):
+    """A session that is rolled back after the test (tests may trigger DB errors on purpose)."""
+    from database import connection
+
+    s = connection._session_factory()
+    try:
+        yield s
+    finally:
+        s.rollback()
+        s.close()
+
+
+@pytest.fixture
+def make_user(session):
+    from core.enums import Role
+    from models import User
+
+    counter = {"n": 0}
+
+    def _make(role=Role.USER, **kwargs):
+        counter["n"] += 1
+        user = User(
+            email=kwargs.pop("email", f"korisnik{counter['n']}@primer.rs"),
+            full_name=kwargs.pop("full_name", f"Korisnik {counter['n']}"),
+            password_hash=kwargs.pop("password_hash", None),
+            role=role,
+            **kwargs,
+        )
+        session.add(user)
+        session.flush()
+        return user
+
+    return _make

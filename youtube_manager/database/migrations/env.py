@@ -24,6 +24,15 @@ if config.config_file_name is not None:
 target_metadata = Base.metadata
 
 
+def _render_item(type_, obj, autogen_context):  # noqa: ANN001
+    """Render app-specific column types as plain SQLAlchemy types in migrations."""
+    from database.base import UTCDateTime
+
+    if type_ == "type" and isinstance(obj, UTCDateTime):
+        return "sa.DateTime(timezone=True)"
+    return False
+
+
 def _database_url() -> str:
     return config.attributes.get("database_url") or get_settings().database_url
 
@@ -34,6 +43,7 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         render_as_batch=True,
+        render_item=_render_item,
         dialect_opts={"paramstyle": "named"},
     )
     with context.begin_transaction():
@@ -53,7 +63,9 @@ def run_migrations_online() -> None:
 
 def _run(connection) -> None:  # noqa: ANN001
     # render_as_batch lets ALTER TABLE migrations work on SQLite too.
-    context.configure(connection=connection, target_metadata=target_metadata, render_as_batch=True)
+    context.configure(
+        connection=connection, target_metadata=target_metadata, render_as_batch=True, render_item=_render_item
+    )
     with context.begin_transaction():
         context.run_migrations()
 
