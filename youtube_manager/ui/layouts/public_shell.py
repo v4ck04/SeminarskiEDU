@@ -216,7 +216,9 @@ def footer(app: AppContext) -> ft.Container:
                 run_spacing=Space.MD,
                 controls=[
                     ft.Column([brand(app, 28), muted(t("app.tagline"))], spacing=Space.XS, col={"xs": 12, "md": 5}),
-                    ft.Row(links, wrap=True, spacing=0, col={"xs": 12, "md": 7}, alignment=ft.MainAxisAlignment.END),
+                    # Phones already have the bottom navigation, so the footer stays short there.
+                    *([] if app.state.is_phone else
+                      [ft.Row(links, wrap=True, spacing=0, col={"xs": 12, "md": 7}, alignment=ft.MainAxisAlignment.END)]),
                     ft.Container(muted(t("app.footer", year=date.today().year), size=12), col=12),
                 ],
             ),
@@ -254,15 +256,23 @@ def bottom_nav(app: AppContext, location: str) -> ft.NavigationBar:
     )
 
 
+TOP_BAR_HEIGHT = 61
+BOTTOM_NAV_HEIGHT = 64
+# Approximate footer height including its top margin; keeps the footer at the bottom of short pages.
+FOOTER_HEIGHT = {"phone": 190, "other": 200}
+
+
 def public_frame(app: AppContext, location: str, page_content: ft.Control) -> ft.Column:
+    phone = app.state.is_phone
+    chrome = TOP_BAR_HEIGHT + (BOTTOM_NAV_HEIGHT if phone else 0) + FOOTER_HEIGHT["phone" if phone else "other"]
     content = ft.Column(
         expand=True,
         scroll=ft.ScrollMode.AUTO,
         spacing=0,
-        controls=[ft.Container(page_content), footer(app)],
+        controls=[ft.Container(page_content, min_height=max(0, app.state.height - chrome)), footer(app)],
     )
     controls: list[ft.Control] = [top_bar(app, location), content]
-    if app.state.is_phone:
+    if phone:
         controls.append(bottom_nav(app, location))
     return ft.Column(controls, expand=True, spacing=0)
 

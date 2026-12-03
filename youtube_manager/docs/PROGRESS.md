@@ -13,8 +13,8 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 | 7 | Messaging, favorites & sharing | ✅ Done |
 | 8 | Administrator panel | ✅ Done |
 | 9 | Full testing pass | ✅ Done |
-| 10 | Polish: responsiveness, motion, performance, copy review | ⏳ Next |
-| 11 | README & documentation | ☐ |
+| 10 | Polish: responsiveness, motion, performance, copy review | ✅ Done |
+| 11 | README & documentation | ⏳ Next |
 
 ## Phase 1 – done
 - Project structure (Clean Architecture layers, see README).
@@ -95,6 +95,14 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 - Every page crawled in Chromium as guest, user and admin at 1280 and 390 px; a crash on the users/contacts pages (`padding` passed twice to a card) was found and fixed.
 - Unused imports removed (pyflakes clean).
 - Run: `python -m pytest` → 240 passing.
+
+## Phase 10 – done
+- Footer stays at the bottom of short pages (content gets a minimum height from the window height); on phones the footer drops its links because the bottom navigation already has them.
+- Bottom navigation highlights the account tab on favorites, lists and messages.
+- List rows on phones put the reorder/remove buttons on their own line so titles keep the full width.
+- Admin: contact filters sit under the search field, category picker in the video editor fills its panel.
+- Copy: gender-neutral wording without "/la" ("Autor liste: …", "Obrada: …").
+- Checked in dark and light theme at 1280 and 390 px.
 
 ## Verified versions
 Python 3.13 · Flet 1.1.4 (declarative: `@ft.component`, `ft.Router`) · flet-webview 1.1.4 · SQLAlchemy 2.1.9 · Alembic 1.20 · bcrypt 5.1

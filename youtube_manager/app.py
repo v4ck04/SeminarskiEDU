@@ -44,13 +44,15 @@ async def main(page: ft.Page) -> None:
     page.spacing = 0
     page.locale_configuration = ft.LocaleConfiguration(supported_locales=[SERBIAN], current_locale=SERBIAN)
 
-    state = AppState(dark_mode=True, width=page.width or 1280)
+    state = AppState(dark_mode=True, width=page.width or 1280, height=page.height or 900)
     apply_theme(page, ft.ThemeMode.DARK)
 
     def on_resize(e: ft.PageResizeEvent) -> None:
         # Only cross-breakpoint changes matter; avoid re-rendering on every pixel.
         if abs((state.width or 0) - e.width) >= 8:
             state.width = e.width
+        if abs((state.height or 0) - e.height) >= 40:  # ignore small changes such as a phone keyboard bar
+            state.height = e.height
 
     page.on_resize = on_resize
 

@@ -19,6 +19,7 @@ class AppState:
     user: SessionUser | None = None
     dark_mode: bool = True
     width: float = 1280
+    height: float = 900
     unread_messages: int = 0
     new_contacts: int = 0  # administrators only
     favorite_ids: set[int] = field(default_factory=set)
