@@ -6,10 +6,11 @@ import type {Tod} from '../../engine/look/look';
 import {useMats, Set} from '../../engine/kits/grocery/store';
 import {Town, StreetClock} from '../../engine/kits/downtown/town';
 import {Car} from '../../engine/kits/downtown/street';
+import {ServiceCounter} from '../../engine/kits/piggly/props';
 import {SignBoard, signFace, Ladder, Coffee, Bag, FrontPage, PressCamera, NewsroomSet, Snow, XmasLights, Wreath} from '../../engine/kits/sign/props';
 import {SHOT_REAL as R} from './timeline';
 import {type Stage, LEO_SIGN, GRANT_SIGN, HOLLIS_SIGN, BANNER, COUNTER_TOP, NEWS_DESK} from './stage';
-export const AUDIO: {voice: string | null; bed: string | null} = {voice: '10_sign/voice.wav', bed: null};
+export const AUDIO: {voice: string | null; bed: string | null} = {voice: '10_sign/soundtrack.wav', bed: null};
 export const POPUPS: {t: number}[] = [{t: R.cars + 0.1}];
 /** falling snow (2D) in the Christmas shots */
 const SNOW = [[R.hook2, R.town], [R.xmas, 99]];
@@ -34,7 +35,7 @@ export const SetBefore: React.FC<P> = ({d, f, st, tod}) => { const t = f / 30;
       {st.cars.map((c, i) => <Car key={i} c={c} />)}
       {st.winter && <><Snow /><XmasLights x0={-9.5} x1={-4.2} t={t} /><XmasLights x0={-4.0} x1={4.0} t={t} /><XmasLights x0={4.2} x1={9.5} t={t} />
         <Wreath p={[-7.35, 2.6, 4.3]} /><Wreath p={[0, 2.75, 4.42]} /><Wreath p={[7.25, 2.6, 4.3]} /></>}
-      {st.loc === 'store' && <Coffee p={COUNTER_TOP} cups={st.cups} t={t} />}</>}
+      {st.loc === 'store' && <><ServiceCounter c={{p: [0, 0, -0.7], len: 3.6, cans: 3}} /><Coffee p={COUNTER_TOP} cups={st.cups} t={t} /></>}</>}
     {st.loc === 'news' && <><NewsroomSet t={t} /><PressCamera p={[NEWS_DESK[0] - 1.4, 1.3, NEWS_DESK[2] + 1.6]} ry={2.6} flash={st.flash} /></>}
     {st.page && <FrontPage p={st.page.p} r={st.page.r} s={st.page.s} k={st.page.k} />}
     {st.bags.map((b, i) => <Bag key={i} p={b} />)}

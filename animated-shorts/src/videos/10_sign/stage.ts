@@ -30,9 +30,9 @@ export const LEO_SIGN: V3 = [-6.85, 3.62, 4.34];
 export const GRANT_SIGN: V3 = [0, 3.7, 4.32];
 export const HOLLIS_SIGN: V3 = [6.85, 3.62, 4.34];
 export const BANNER: V3 = [0, 5.9, 4.4];
-export const LEO_IN: V3 = [-2.4, 0, 0.85];
-export const COUNTER_TOP: V3 = [-2.4, 1.02, 1.55];
-export const CUST: V3[] = [[-2.9, 0, 2.55], [-2.0, 0, 2.75], [-1.2, 0, 2.5]];
+export const LEO_IN: V3 = [0.2, 0, -1.4];
+export const COUNTER_TOP: V3 = [-1.05, 0.72, -0.65];
+export const CUST: V3[] = [[-1.3, 0, 0.35], [-0.5, 0, 0.6], [1.6, 0, 0.35]];
 export const NEWS_DESK: V3 = [NEWSROOM[0] + 1.8, 0, NEWSROOM[2] - 1.6];
 const hand = (p: V3, dx = 0.22, y = 0.5): V3 => [p[0] + dx, y, p[2] + 0.18];
 const LAUGHERS: [PersonP['who'], number, number][] = [['woman', -9.6, 6.6], ['man', -8.4, 7.2], ['oldman', -6.0, 7.0], ['shopper2', -4.8, 6.5], ['kid', -7.2, 7.6], ['grandma', -10.6, 7.4]];
@@ -90,7 +90,7 @@ export function stage(f: number): Stage {
     }
     case 'coffee': {
       st.loc = 'store'; const cf = w('coffee', 'coffee');
-      st.cups = Math.min(3, Math.max(0, Math.floor((lf - cf + 12) / 6)));
+      st.cups = 3;
       who('leo', LEO_IN, [[0, 'idle', 'smug'], [w('coffee', 'since') - 4, 'present', 'grin']], {talk: lf > w('coffee', 'since') - 2, gaze: CUST[1]});
       (['teacher', 'mayorwife', 'preacher'] as PersonP['who'][]).forEach((wh, i) => who(wh, CUST[i], [[0, 'cross', 'neutral'], [cf + 4 + i * 2, 'idle', 'surprised']], {gaze: LEO_IN}));
       break;
