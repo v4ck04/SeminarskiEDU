@@ -126,7 +126,7 @@ const RECT_GROUP: Record<Size, Rect> = {ECU: [-0.95, 0.95, -0.45, 0.85], CU: [-0
   FS: [-0.8, 0.8, -0.82, 0.72], WS: [-0.48, 0.48, -0.6, 0.3], EWS: [-0.3, 0.3, -0.45, 0.15]};
 function rectFor(size: Size, single: boolean, k: number, sx = 0, sy = 0): Rect {
   let r: Rect;
-  if (single && SINGLE[size]) { const [hw, top] = SINGLE[size]!; r = [-hw, hw, top - 6, top]; }
+  if (single && SINGLE[size]) { const [hw0, top] = SINGLE[size]!, hw = ASPECT > 1 ? hw0 * 0.36 : hw0; r = [-hw, hw, top - 6, top]; }
   else r = (single && RECT_SINGLE_BIG[size]) || RECT_GROUP[size];
   if (single && SINGLE[size]) return [r[0] * k + sx, r[1] * k + sx, r[2] + sy, r[3] + sy];   // push = wider head, headroom stays
   const cx = (r[0] + r[1]) / 2 + sx, cy = (r[2] + r[3]) / 2 + sy, hx = (r[1] - r[0]) / 2 * k, hy = (r[3] - r[2]) / 2 * k;
