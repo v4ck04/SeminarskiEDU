@@ -9,6 +9,9 @@ A = lambda p: p if os.path.isabs(p) else os.path.join(base, p)
 def load(p, ch=2):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', A(p), '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).reshape(-1, ch).copy()
+def movavg(x, w):
+    w = max(1, int(w)); c = np.concatenate([[0.0], np.cumsum(x, dtype=np.float64)]); h = w // 2
+    i = np.arange(len(x)); a = np.clip(i - h, 0, len(x)); b = np.clip(i - h + w, 0, len(x)); return ((c[b] - c[a]) / w).astype(np.float32)
 db = lambda x: 10 ** (x / 20)
 SRC = D.get('video') or D['voice']   # the picture (voice in its audio) or the voice file alone (+ tail)
 dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', A(SRC)])) + (0 if D.get('video') else D.get('tail', 0.1))
@@ -16,8 +19,8 @@ N = int(dur * SR); mix = np.zeros((N, 2), np.float32)
 voice = load(SRC)[:N]; voice = np.pad(voice, ((0, N - len(voice)), (0, 0)))
 vpk = np.abs(voice).max(); vrms = np.sqrt(np.mean(voice[np.abs(voice).max(1) > vpk * 0.05] ** 2))
 # voice activity envelope (for ducking)
-env = np.abs(voice).max(1); w = int(0.05 * SR); env = np.convolve(env, np.ones(w) / w, 'same'); act = (env > vpk * 0.04).astype(np.float32)
-sm = int(0.25 * SR); act = np.convolve(act, np.ones(sm) / sm, 'same')
+env = np.abs(voice).max(1); w = int(0.05 * SR); env = movavg(env, w); act = (env > vpk * 0.04).astype(np.float32)
+sm = int(0.25 * SR); act = movavg(act, sm)
 def fade(x, fi, fo):
     n = len(x); a = min(n, int(fi * SR)); b = min(n, int(fo * SR))
     if a: x[:a] *= np.linspace(0, 1, a)[:, None]
@@ -39,7 +42,7 @@ for s in D['sfx']:
     place(x / pk * vpk, s['t'], s.get('db', -8), s.get('pan', 0))
 # ---- beds (ambience): RMS set relative to the voice RMS
 for b in D['beds']:
-    x = load(b['file']); x = x[int(b.get('start', 0) * SR):]; L = int((b['t1'] - b['t0']) * SR)
+    x = load(b['file']); x = x[int(b.get('start', 0) * SR) % max(1, len(x)):]; L = int((b['t1'] - b['t0']) * SR)
     while len(x) < L: x = np.concatenate([x, x])
     x = fade(x[:L].copy(), b.get('fi', 0.6), b.get('fo', 0.8)); r = np.sqrt(np.mean(x ** 2)) or 1
     place(x / r * vrms, b['t0'], b.get('db', -22))
@@ -52,7 +55,7 @@ while len(out) < N:
 out = out[:N]; r = np.sqrt(np.mean(out ** 2)) or 1; out = out / r * vrms * db(m.get('db', -14))
 duck = 1 - (1 - db(m.get('duck', -3))) * np.clip(act, 0, 1); out *= duck[:, None]
 for a, b2, g in m.get('dips', []):   # [t0, t1, dB]: music dips (e.g. the stamp, the prison door)
-    i0, i1 = int(a * SR), int(b2 * SR); k = np.ones(N); k[i0:i1] = db(g); k = np.convolve(k, np.ones(4800) / 4800, 'same'); out *= k[:, None]
+    i0, i1 = int(a * SR), int(b2 * SR); k = np.ones(N); k[i0:i1] = db(g); k = movavg(k, 4800); out *= k[:, None]
 t0, t1 = m.get('fade_out', [dur - 2, dur]); i0, i1 = int(t0 * SR), min(N, int(t1 * SR)); out[i0:i1] *= np.linspace(1, 0, i1 - i0)[:, None]; out[i1:] = 0
 out[:int(m.get('fade_in', 0.3) * SR)] *= np.linspace(0, 1, int(m.get('fade_in', 0.3) * SR))[:, None]
 mix += out + voice
