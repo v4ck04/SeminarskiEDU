@@ -8,7 +8,9 @@
 //  - Handheld noise ~0 (reference measured 0.15-0.8 px rms @1080); short small kicks only on real hits.
 import * as THREE from 'three';
 
-export const ASPECT = 9 / 16;
+import * as STORY_LOOK_C from '@story/look';
+/** frame aspect: 9:16 Shorts by default; a story can export `WIDE = true` in look.ts for a 16:9 long video */
+export const ASPECT = (STORY_LOOK_C as any).WIDE ? 16 / 9 : 9 / 16;
 const D2R = Math.PI / 180;
 import {shotAt, cl, type V3, TOTAL, oldF, realOf, span, shotEndReal, T, SHOT_REAL, END_REAL} from '../core/clock';
 import {stage, velocities} from '../core/staging';
