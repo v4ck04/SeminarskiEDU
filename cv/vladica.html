@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>CV – Vladica Rizić</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1d2433;
+    --muted: #586174;
+    --accent: #1f6f8b;      /* petrolej plava */
+    --accent-soft: #e3f0f4;
+    --side: #16263a;        /* tamno plava kolona */
+    --side-ink: #e8edf3;
+    --side-muted: #9fb0c4;
+    --line: #e3e7ec;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 210mm; height: 297mm; background: #fff; }
+  body {
+    font-family: "Inter", "DejaVu Sans", sans-serif;
+    color: var(--ink); font-size: 9.8pt; line-height: 1.5;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { display: grid; grid-template-columns: 68mm 1fr; height: 297mm; }
+
+  aside {
+    background: var(--side); color: var(--side-ink);
+    padding: 15mm 8.5mm 12mm; display: flex; flex-direction: column; gap: 7.5mm;
+  }
+  .photo {
+    width: 44mm; height: 44mm; border-radius: 50%; margin: 0 auto;
+    background: url("vladica-foto.jpg") center 30%/cover;
+    border: 1.6mm solid var(--side); box-shadow: 0 0 0 0.7mm #5fb3cf;
+  }
+  aside h2 {
+    font-family: "Nunito", sans-serif; font-weight: 800; font-size: 10pt;
+    letter-spacing: .1em; text-transform: uppercase; color: #7cc6df;
+    margin-bottom: 2.5mm; padding-bottom: 1.5mm; border-bottom: 0.3mm solid #2c405a;
+  }
+  .contact { list-style: none; display: grid; gap: 2.2mm; font-size: 8.9pt; }
+  .contact li { display: grid; grid-template-columns: 6mm 1fr; align-items: center; white-space: nowrap; }
+  .contact svg { width: 3.8mm; height: 3.8mm; fill: none; stroke: #7cc6df; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.6mm; }
+  .chips span { background: #213651; border-radius: 99px; padding: 0.8mm 2.8mm; font-size: 8.4pt; }
+  .lang { display: flex; justify-content: space-between; }
+  .lang + .lang { margin-top: 1.5mm; }
+  .lang b { font-weight: 600; }
+  .lang span { color: var(--side-muted); }
+  aside p { color: var(--side-ink); font-size: 9pt; }
+
+  main { padding: 15mm 13mm 12mm 12mm; display: flex; flex-direction: column; gap: 7mm; }
+  header h1 { font-family: "Nunito", sans-serif; font-weight: 800; font-size: 30pt; line-height: 1.05; }
+  header h1 span { color: var(--accent); }
+  header p.role {
+    margin-top: 2.5mm; display: inline-block; background: var(--accent-soft); color: var(--accent);
+    font-weight: 600; font-size: 9.4pt; padding: 1mm 3.5mm; border-radius: 99px;
+  }
+  section h2 {
+    font-family: "Nunito", sans-serif; font-weight: 800; font-size: 12.5pt;
+    display: flex; align-items: center; gap: 2.5mm; margin-bottom: 3mm;
+  }
+  section h2::before { content: ""; width: 3mm; height: 3mm; border-radius: 50%; background: var(--accent); flex: none; }
+  section h2::after { content: ""; flex: 1; height: 0.3mm; background: var(--line); }
+  .about { color: var(--muted); }
+
+  .item { position: relative; padding-left: 5mm; border-left: 0.4mm solid var(--line); margin-left: 1.3mm; }
+  .item + .item { margin-top: 4.5mm; }
+  .item::before {
+    content: ""; position: absolute; left: -1.5mm; top: 1.2mm; width: 2.6mm; height: 2.6mm;
+    border-radius: 50%; background: #fff; border: 0.5mm solid var(--accent);
+  }
+  .item .top { display: flex; justify-content: space-between; gap: 4mm; align-items: baseline; }
+  .item h3 { font-size: 10.4pt; font-weight: 600; }
+  .item .date { font-size: 8.6pt; font-weight: 600; color: var(--accent); white-space: nowrap; }
+  .item .where { color: var(--muted); font-size: 9pt; margin-bottom: 1.2mm; }
+  .item ul { padding-left: 4mm; }
+  .item li { margin: 0.5mm 0; }
+  .item li::marker { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <div class="photo" role="img" aria-label="Vladica Rizić"></div>
+
+    <div>
+      <h2>Kontakt</h2>
+      <ul class="contact">
+        <li><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>+381 65 401 5104</li>
+        <li><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>vladicarizic04@gmail.com</li>
+        <li><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>7. april 2004.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2>Veštine</h2>
+      <div class="chips">
+        <span>Video za Reels, TikTok i Shorts</span>
+        <span>YouTube sadržaj</span>
+        <span>Nastup pred kamerom</span>
+        <span>Voice-over</span>
+        <span>Montaža videa</span>
+        <span>Scenario i tekst za objave</span>
+        <span>Grafike za društvene mreže</span>
+        <span>Plaćene reklame</span>
+        <span>Praćenje statistike objava</span>
+        <span>Informatika i digitalni alati</span>
+      </div>
+    </div>
+
+    <div>
+      <h2>Jezici</h2>
+      <div class="lang"><b>Srpski</b><span>maternji</span></div>
+      <div class="lang"><b>Engleski</b><span>[nivo, npr. B2]</span></div>
+    </div>
+
+    <div>
+      <h2>Lične osobine</h2>
+      <p>Komunikativan, siguran pred kamerom, kreativan, pouzdan u rokovima.</p>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <h1>Vladica<br><span>Rizić</span></h1>
+      <p class="role">Kreator digitalnog sadržaja</p>
+    </header>
+
+    <section>
+      <h2>O meni</h2>
+      <p class="about">Kreator digitalnog sadržaja sa iskustvom na sopstvenim YouTube kanalima i na komercijalnom Instagram nalogu. Sam osmišljavam, snimam, montiram i objavljujem video sadržaj, a siguran sam i u obraćanju pred kamerom. Diplomirao sam informatiku na PMF-u u Kosovskoj Mitrovici u roku, a sada sam na master studijama. Želim da svoje iskustvo u kreiranju sadržaja i komunikaciji primenim u Odeljenju za društvene mreže KFOR-a.</p>
+    </section>
+
+    <section>
+      <h2>Iskustvo</h2>
+      <div class="item">
+        <div class="top"><h3>Autor i voditelj YouTube kanala</h3><span class="date">lični projekti</span></div>
+        <p class="where">Sopstveni YouTube kanali · linkovi dostupni na zahtev</p>
+        <ul>
+          <li>Osmišljavanje tema, pisanje scenarija i snimanje videa</li>
+          <li>Nastup pred kamerom i voice-over na srpskom jeziku</li>
+          <li>Montaža, naslovi, thumbnail slike i opisi za pretragu</li>
+          <li>Praćenje statistike i prilagođavanje sadržaja publici</li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="top"><h3>Kreator sadržaja, @seminarski_edu</h3><span class="date">komercijalni nalog</span></div>
+        <p class="where">Instagram stranica za pomoć studentima u izradi radova</p>
+        <ul>
+          <li>Edukativni Reels videi, Instagram priče i ankete</li>
+          <li>Kreiranje plaćenih reklama u formatima za priču (9:16) i feed (4:5)</li>
+          <li>Vizuelni identitet naloga, tekst na ekranu, muzika i zvučni efekti</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Obrazovanje</h2>
+      <div class="item">
+        <div class="top"><h3>Master akademske studije, informatika</h3><span class="date">2026 – danas</span></div>
+        <p class="where">Prirodno-matematički fakultet, Kosovska Mitrovica</p>
+      </div>
+      <div class="item">
+        <div class="top"><h3>Osnovne akademske studije, informatika</h3><span class="date">završene 2026.</span></div>
+        <p class="where">Prirodno-matematički fakultet, Kosovska Mitrovica · završene u roku</p>
+      </div>
+      <div class="item">
+        <div class="top"><h3>Srednja medicinska škola</h3><span class="date">završena</span></div>
+        <p class="where">Srednje stručno obrazovanje, oblast zdravstva</p>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
