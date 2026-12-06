@@ -1,0 +1,26 @@
+{
+ "scissors__fs-567933.mp3": {
+  "cat": "scissors",
+  "query": "barber scissors cutting hair",
+  "id": "567933",
+  "user": "mmg67",
+  "page": "https://freesound.org/people/mmg67/sounds/567933/",
+  "licence": "CC0 (search filter)"
+ },
+ "scissors__fs-237502.mp3": {
+  "cat": "scissors",
+  "query": "barber scissors cutting hair",
+  "id": "237502",
+  "user": "Nizerg",
+  "page": "https://freesound.org/people/Nizerg/sounds/237502/",
+  "licence": "CC0 (search filter)"
+ },
+ "chuckle__fs-242231.mp3": {
+  "cat": "chuckle",
+  "query": "soft chuckle crowd",
+  "id": "242231",
+  "user": "ehohnke",
+  "page": "https://freesound.org/people/ehohnke/sounds/242231/",
+  "licence": "CC0 (search filter)"
+ }
+}

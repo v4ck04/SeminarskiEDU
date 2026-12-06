@@ -20,6 +20,8 @@ export type PersonP = {
   basket?: boolean; sweat?: boolean; pointUp?: boolean;
   /** seated on a chair (front: thighs foreshortened; side: thighs forward), hip at ~0.5 m */
   sit?: boolean;
+  /** hip height when sitting (default SEAT_HIP 0.5 = the town's tall chairs); 0.24 = a chair sized to the cast, feet flat on the floor */
+  seat?: number;
   /** background extra (culled far from camera) / sitting inside a car (checker: exempt from person-car overlap) */
   bg?: boolean; inCar?: boolean;
   /** cart held with both hands: world cart centre p, yaw ry (handle at local x=-0.3), scale sc, id = index in carts[], k = grip weight 0..1 */
@@ -309,7 +311,7 @@ export function computePose(c: PersonP, f: number, view: View, dir: number, cam?
   if (c.basket && !c.hold) applyCarry(p, c, view, L.scale ?? 1);
   if (c.sit) { if (view === 'side') { p.lL = [-1.45, 1.4, 0, 0]; p.lR = [-1.4, 1.35, 0, 0]; } else { p.lL = [0.16, 0, 0, 0.82]; p.lR = [0.16, 0, 0, 0.82]; }
     // FACES: hips stay on the chair seat (0.5 m) with the short legs dangling, independent of leg length
-    const dr = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH; p.y += SEAT_HIP - Math.max(dr(p.lL), dr(p.lR)); }
+    const dr = (l: Leg) => SK.T * (1 - l[3]) * Math.cos(l[0]) + SK.S * Math.cos(l[0] + l[1]) + SK.FH; p.y += (c.seat ?? SEAT_HIP) - Math.max(dr(p.lL), dr(p.lR)); }
   // FACES: gaze -> pupils + 3/4 turn + head roll (RC: 7/10 faces look off-lens toward the partner/object, heads tilt 5-15 deg)
   if (view !== 'side') {
     let g: number | null = null;
