@@ -11,13 +11,13 @@ import {PersonP, seq, type ActName} from '../../engine/chars/rig';
 import type {Expr} from '../../engine/chars/charparts';
 import type {CarP, MeterP, Things} from '../../engine/kits/downtown/street';
 import type {CartP} from '../../engine/kits/grocery/store';
-import {GUS_CHAIR, ROYAL_CHAIRS, GUS_SHOP, ROYAL, BARBER_HIP, BARBER_FWD, KITCHEN_HIP} from '../../engine/kits/barber/props';
+import {GUS_CHAIR, ROYAL_CHAIRS, GUS_SHOP, ROYAL, BARBER_HIP, KITCHEN_HIP, barberSit} from '../../engine/kits/barber/props';
 export {TOTAL, shotAt};
 
 export type Loc = 'street' | 'gus' | 'royal';
 export type ChairP = {p: V3; ry: number};
 export type Stage = {people: PersonP[]; carts: CartP[]; extra: string[]; cars: CarP[]; meters: MeterP[]; things: Things; clock: number; nStoryCars: number;
-  loc: Loc; dusk: boolean; capes: {p: V3; k: number; striped?: boolean}[]; snip: {p: V3; s: number} | null; clips: V3 | null; chairs: ChairP[];
+  loc: Loc; dusk: boolean; capes: {p: V3; k: number; striped?: boolean; dir?: number}[]; snip: {p: V3; s: number} | null; clips: V3 | null; chairs: ChairP[];
   checkers: {p: V3; move: number} | null; half: number; signPop: number; laugh: number};
 
 const w = (shot: string, word: string, n = 1) => n === 1 ? W(shot, word) : Math.round((T(shot, word, n) - SHOT_REAL[shot]) * 30);
@@ -34,12 +34,12 @@ export const GUS_SIGN: V3 = [-17.3, 3.62, 4.27];
 export const POLE: V3 = [-16.0, 2.05, 4.42];
 export const ROYAL_SIGN: V3 = [-15.25, 3.62, 21.86];
 export const ROYAL_DOOR: V3 = [-15.25, 0, 20.9];
-export const SITTER: V3 = [GUS_CHAIR[0], 0, GUS_CHAIR[2] + BARBER_FWD];          // front of the seat, shins over the footrest
-export const GUS_AT: V3 = [GUS_CHAIR[0] + 0.66, 0, GUS_CHAIR[2] - 0.05];   // Gus beside the chair (camera-right)
+export const SITTER: V3 = barberSit(GUS_CHAIR);          // in the seat, profile facing screen-left, shins over the footrest
+export const GUS_AT: V3 = [GUS_CHAIR[0] + 0.62, 0, GUS_CHAIR[2] + 0.42];   // Gus behind the backrest (camera-right), working on the head
 export const HEAD: V3 = [SITTER[0], BARBER_HIP + 0.7, SITTER[2]];
-const SCISS: V3 = [SITTER[0] + 0.3, BARBER_HIP + 0.78, SITTER[2] + 0.1];
-const royalSitter = (i: number): V3 => [ROYAL_CHAIRS[i][0], 0, ROYAL_CHAIRS[i][2] + BARBER_FWD];
-const royalBarber = (i: number): V3 => [ROYAL_CHAIRS[i][0] + 0.55, 0, ROYAL_CHAIRS[i][2] - 0.05];
+const SCISS: V3 = [SITTER[0] + 0.26, BARBER_HIP + 0.8, SITTER[2] + 0.12];
+const royalSitter = (i: number): V3 => barberSit(ROYAL_CHAIRS[i]);
+const royalBarber = (i: number): V3 => [ROYAL_CHAIRS[i][0] + 0.58, 0, ROYAL_CHAIRS[i][2] + 0.42];
 /** the sidewalk line: kitchen chairs facing -x (toward Gus's door), people in profile */
 export const LINE_Z = 5.75;
 const LINE_X = (i: number) => -15.4 + i * 1.05;
@@ -51,8 +51,8 @@ export function stage(f: number): Stage {
   const st: Stage = {people: P, carts: [], extra: [], cars: [], meters: [], things: {}, clock: 10.5, nStoryCars: 0,
     loc: 'street', dusk: false, capes: [], snip: null, clips: null, chairs: [], checkers: null, half: 0, signPop: 0, laugh: 0};
   const who = (w0: PersonP['who'], p: V3, still: [number, ActName, Expr?][], o: Partial<PersonP> = {}) => P.push({who: w0, p, ...seq(lf, still), ...o});
-  /** a seated customer in Gus's chair (front view) with the cape */
-  const customer = (w0: PersonP['who'], still: [number, ActName, Expr?][], o: Partial<PersonP> = {}, cape = 1) => { who(w0, SITTER, still, {sit: true, seat: BARBER_HIP, ...o}); st.capes.push({p: SITTER, k: cape}); };
+  /** a seated customer in Gus's chair (profile, facing screen-left) with the cape */
+  const customer = (w0: PersonP['who'], still: [number, ActName, Expr?][], o: Partial<PersonP> = {}, cape = 1) => { who(w0, SITTER, still, {sit: true, seat: BARBER_HIP, view: 'side', dir: -1, ...o}); st.capes.push({p: SITTER, k: cape, dir: -1}); };
   const cutting = (k = 1) => { st.snip = {p: SCISS, s: Math.abs(Math.sin(lf * 0.55))}; if (k) st.clips = HEAD; };
   /** people sitting in the line: n kitchen chairs from the door, profile view facing the door */
   const sitLine = (n: number, from = 0, talkers: number[] = []) => { for (let i = from; i < from + n; i++) { const p: V3 = [LINE_X(i), 0, LINE_Z];
@@ -91,9 +91,9 @@ export function stage(f: number): Stage {
     case 'eight': {
       st.loc = 'royal';
       ROYAL_CHAIRS.forEach((_, i) => { who(i % 2 ? 'barb2' : 'barb1', royalBarber(i), [[0, i % 2 ? 'push' : 'present', 'neutral']], {gaze: [royalSitter(i)[0], 1.4, royalSitter(i)[2]], seed: i * 3.1});
-        who((['man', 'youngman', 'walter', 'farmer', 'mailman', 'oldman', 'butcher', 'shopper'] as PersonP['who'][])[i], royalSitter(i), [[0, 'idle', i % 3 ? 'neutral' : 'tired']], {sit: true, seat: BARBER_HIP, seed: i * 1.7});
-        st.capes.push({p: royalSitter(i), k: 1, striped: true}); });
-      who('royal', [ROYAL[0] + 6.2, 0, ROYAL[2] + 1.6], [[0, 'present', 'proud'], [w('eight', 'Fast') - 2, 'point', 'smug']], {gaze: 'cam', talk: false});
+        who((['man', 'youngman', 'walter', 'farmer', 'mailman', 'oldman', 'butcher', 'shopper'] as PersonP['who'][])[i], royalSitter(i), [[0, 'idle', i % 3 ? 'neutral' : 'tired']], {sit: true, seat: BARBER_HIP, view: 'side', dir: -1, seed: i * 1.7});
+        st.capes.push({p: royalSitter(i), k: 1, striped: true, dir: -1}); });
+      who('royal', [ROYAL[0] + 6.0, 0, ROYAL[2] + 2.3], [[0, 'present', 'proud'], [w('eight', 'Fast') - 2, 'point', 'smug']], {gaze: 'cam', talk: false});
       break;
     }
     case 'gus': { st.loc = 'gus'; who('gus', [GUS_CHAIR[0] + 0.6, 0, GUS_CHAIR[2] + 0.3], [[0, 'present', 'happy']], {gaze: GUS_CHAIR}); break; }
@@ -174,7 +174,7 @@ export function stage(f: number): Stage {
     }
     case 'nobody': {
       st.loc = 'royal'; st.half = 1;
-      [0, 2, 3, 5, 7].forEach((i, k) => who(i % 2 ? 'barb2' : 'barb1', royalSitter(i), [[0, k % 2 ? 'cross' : 'slump', k % 2 ? 'tired' : 'sad']], {sit: true, seat: BARBER_HIP, seed: i}));
+      [0, 2, 3, 5, 7].forEach((i, k) => who(i % 2 ? 'barb2' : 'barb1', royalSitter(i), [[0, k % 2 ? 'cross' : 'slump', k % 2 ? 'tired' : 'sad']], {sit: true, seat: BARBER_HIP, view: 'side', dir: -1, seed: i}));
       who('royal', [ROYAL[0] + 0.7, 0, ROYAL[2] + 1.4], [[0, 'idle', 'worried'], [14, 'slump', 'sad']], {gaze: [ROYAL[0] + 6, 1.5, ROYAL[2] + 3]});
       break;
     }

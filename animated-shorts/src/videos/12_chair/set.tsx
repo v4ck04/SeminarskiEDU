@@ -28,7 +28,7 @@ export const SetBefore: React.FC<P> = ({d, f, st, tod, cam}) => { const t = f / 
     {st.loc === 'royal' && <RoyalSet t={t} />}
     {st.chairs.map((c, i) => <KitchenChair key={i} p={c.p} ry={c.ry} />)}
     {st.checkers && <CheckersTable p={st.checkers.p} t={t} move={st.checkers.move} />}
-    {st.capes.map((c, i) => <Cape key={i} p={c.p} cam={cam} k={c.k} striped={c.striped} />)}
+    {st.capes.map((c, i) => <Cape key={i} p={c.p} cam={cam} k={c.k} striped={c.striped} dir={c.dir} />)}
     {st.snip && <><Scissors p={st.snip.p} snip={st.snip.s} /><Comb p={[st.snip.p[0] - 0.6, st.snip.p[1] - 0.05, st.snip.p[2]]} r={0.3} /></>}
     {st.clips && <Clippings p={st.clips} t={t} />}
   </>); };

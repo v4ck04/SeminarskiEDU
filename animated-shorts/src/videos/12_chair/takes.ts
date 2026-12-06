@@ -28,7 +28,7 @@ export const TAKES: Take[] = [
   {name: 'starve', why: '"one chair? you\'ll starve by Christmas!"', keys: [K(R.starve, 'royal', 'MS', 175, 6, 42, {push: 1.05})]},
   {name: 'talk', why: 'every man in that chair started talking', keys: [K(R.talk, ['youngman', 'gus'], 'MS', 10, 6, 46, {push: 1.04})]},
   {name: 'job', why: 'about his job', keys: [K(R.job, 'mailman', 'MCU', -15, 6, 42)]},
-  {name: 'wife', why: 'his wife', keys: [K(R.wife, 'farmer', 'MCU', 15, 6, 42)]},
+  {name: 'wife', why: 'his wife', keys: [K(R.wife, 'farmer', 'MCU', -25, 6, 42)]},
   {name: 'debts', why: 'his debts', keys: [K(R.debts, 'man', 'MCU', -10, 6, 42)]},
   {name: 'listen', why: 'Gus just listened and kept cutting', keys: [
     K(R.listen, 'gus', 'MCU', 25, 6, 42),

@@ -64,19 +64,27 @@ export const BarberChair: React.FC<{p: V3; ry?: number; style?: 'gus' | 'royal'}
   </group>; };
 /** seat geometry for staging: hip height of a sitter, and how far ahead of the chair centre the hips sit (shins hang in front of the cushion) */
 export const BARBER_HIP = 0.36, BARBER_FWD = 0.28, KITCHEN_HIP = 0.245;
+/** barber chairs stand in PROFILE (facing -x = screen-left) so a seated customer reads in side view: back against the backrest,
+ *  thighs level on the cushion, knees forward, shins down to the footrest. SIT_OFF = hips relative to the chair centre (x back into
+ *  the seat, z toward the camera so the near armrest crosses the waist like a real chair arm, not the legs). */
+export const BARBER_RY = -Math.PI / 2;
+export const barberSit = (c: V3): V3 => [c[0] - 0.06, 0, c[2] + 0.34];
 
 /** the barber's cape over a seated customer: a flat white cloth from the chin to below the knees, turned to the camera so it lies over
  *  the 2D body like a real cape (arms and lap under it, shins + shoes below). p = the sitter's position, hip = hip height. */
 const capeShape = (() => { const sh = new THREE.Shape(); sh.moveTo(-0.08, 0); sh.quadraticCurveTo(-0.17, -0.1, -0.2, -0.4); sh.quadraticCurveTo(0, -0.45, 0.2, -0.4); sh.quadraticCurveTo(0.17, -0.1, 0.08, 0); sh.quadraticCurveTo(0, 0.03, -0.09, 0); return new THREE.ShapeGeometry(sh, 12); })();
+/** profile cape (side-view sitter): neck at the origin, local +x = the way the sitter faces; drapes forward over the knees */
+const capeSide = (() => { const sh = new THREE.Shape(); sh.moveTo(-0.07, 0.01); sh.quadraticCurveTo(-0.12, -0.15, -0.12, -0.34); sh.quadraticCurveTo(0.04, -0.44, 0.2, -0.4);
+  sh.quadraticCurveTo(0.17, -0.16, 0.07, -0.01); sh.quadraticCurveTo(0, 0.03, -0.07, 0.01); return new THREE.ShapeGeometry(sh, 12); })();
 let CM: {plain: THREE.Material; striped: THREE.Material; edge: THREE.Material} | null = null;
 const capeMats = () => CM ??= (() => { const c = cv(64, 64), g = c.getContext('2d')!; g.fillStyle = '#f6f4ee'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#cfe0ea'; for (let x = 0; x < 64; x += 16) g.fillRect(x, 0, 6, 64);
   const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 8);
   return {plain: lookToon({color: '#f6f4ee', side: THREE.DoubleSide}), striped: lookToon({map: t, side: THREE.DoubleSide}), edge: new THREE.MeshBasicMaterial({color: '#241726', side: THREE.DoubleSide})}; })();
-export const Cape: React.FC<{p: V3; cam: THREE.Vector3; hip?: number; k?: number; striped?: boolean}> = ({p, cam, hip = BARBER_HIP, k = 1, striped}) => { if (k <= 0.01) return null;
-  const yaw = Math.atan2(cam.x - p[0], cam.z - p[2]), top = hip + 0.43;
-  return <group position={[p[0] + Math.sin(yaw) * 0.06, top, p[2] + Math.cos(yaw) * 0.06]} rotation={[0, yaw, 0]} scale={[1, k, 1]}>
-    <mesh geometry={capeShape} material={capeMats().edge} position={[0, 0, -0.004]} scale={[1.06, 1.04, 1]} />
-    <mesh geometry={capeShape} material={striped ? capeMats().striped : capeMats().plain} castShadow />
+export const Cape: React.FC<{p: V3; cam: THREE.Vector3; hip?: number; k?: number; striped?: boolean; dir?: number}> = ({p, cam, hip = BARBER_HIP, k = 1, striped, dir}) => { if (k <= 0.01) return null;
+  const yaw = Math.atan2(cam.x - p[0], cam.z - p[2]), top = hip + 0.43, g = dir ? capeSide : capeShape;
+  return <group position={[p[0] + Math.sin(yaw) * 0.06, top, p[2] + Math.cos(yaw) * 0.06]} rotation={[0, yaw, 0]} scale={[dir ?? 1, k, 1]}>
+    <mesh geometry={g} material={capeMats().edge} position={[0, 0, -0.004]} scale={[1.05, 1.03, 1]} />
+    <mesh geometry={g} material={striped ? capeMats().striped : capeMats().plain} castShadow />
   </group>; };
 
 /** scissors (open/close with snip 0..1) + comb, at p */
@@ -141,7 +149,7 @@ export const GusShopSet: React.FC<{t: number; evening?: boolean}> = ({t, evening
     {/* window to the street (right wall, glowing) */}
     {M_([X + 2.53, 1.7, Z + 0.6], [0.02, 1.4, 1.6], evening ? M.lamp : M.mirror, box, [0, 0, 0], false)}{M_([X + 2.52, 1.7, Z + 0.6], [0.04, 0.06, 1.6], M.woodD, box, [0, 0, 0], false)}
     {/* the chair */}
-    <BarberChair p={GUS_CHAIR} />
+    <BarberChair p={GUS_CHAIR} ry={BARBER_RY} />
     {/* hanging lamp */}
     {M_([X, 2.9, Z - 0.6], [0.01, 0.6, 0.01], M.ink, cyl, [0, 0, 0], false)}<mesh geometry={shadeG} material={M.gold} position={[X, 2.55, Z - 0.6]} />{M_([X, 2.47, Z - 0.6], [0.09, 0.09, 0.09], M.lamp, sph, [0, 0, 0], false)}
   </group>; };
@@ -155,7 +163,7 @@ export const RoyalSet: React.FC<{t: number}> = () => { const M = barberMats(), [
     {M_([X, 1.8, Z - 2.62], [11.6, 1.2, 0.04], M.gold)}{M_([X, 1.8, Z - 2.59], [11.4, 1.05, 0.02], M.mirror, box, [0, 0, 0], false)}
     {[-4, -1, 2, 5].map((x) => M_([X + x, 2.0, Z - 2.57], [0.4, 0.7, 0.01], M.mirrorHi, box, [0, 0, 0.5], false))}
     <Shelf p={[X - 3, 1.1, Z - 2.52]} w={4.4} n={14} /><Shelf p={[X + 3, 1.1, Z - 2.52]} w={4.4} n={14} />
-    {ROYAL_CHAIRS.map((c, i) => <BarberChair key={i} p={c} style="royal" />)}
+    {ROYAL_CHAIRS.map((c, i) => <BarberChair key={i} p={c} ry={BARBER_RY} style="royal" />)}
     {[-4.2, -1.4, 1.4, 4.2].map((x) => <group key={x}>{M_([X + x, 3.1, Z - 0.6], [0.01, 0.7, 0.01], M.ink, cyl, [0, 0, 0], false)}{M_([X + x, 2.72, Z - 0.6], [0.1, 0.1, 0.1], M.lamp, sph, [0, 0, 0], false)}
       <mesh geometry={shadeR} material={M.gold} position={[X + x, 2.8, Z - 0.6]} /></group>)}
   </group>; };
