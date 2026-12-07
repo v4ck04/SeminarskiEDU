@@ -1,0 +1,15 @@
+[hook] The manager laughed when he walked in, [bucket] with a bucket of coins.
+[out] We don't count change here old man, get out.
+[laugh] Everyone was laughing,
+[except] everyone except one young intern.
+[floor] He sat on the floor and started counting,
+[hours] 3 hours,
+[coin] every single coin,
+[savings] 20 years of savings.
+[morning] The next morning he came back,
+[suit] in a suit.
+[car] He didn't come to buy a car,
+[dealer] he came to buy the dealership.
+[intern] And the intern who helped him?
+[office] He got the manager's office.
+[part2] But what he did to the old manager? Follow for part 2!

@@ -1,0 +1,296 @@
+{
+ "voice": "../../public/13_coins/voice.wav",
+ "tail": 0.6,
+ "out_wav": "out/soundtrack.wav",
+ "music": {
+  "file": "assets/piano__fs-759641.mp3",
+  "db": -20,
+  "duck": -4,
+  "xfade": 1.0,
+  "fade_in": 0.3,
+  "dips": [
+   [
+    0,
+    8.48,
+    -60
+   ],
+   [
+    8.48,
+    9.58,
+    -8
+   ],
+   [
+    19.14,
+    22.52,
+    -7
+   ],
+   [
+    29.16,
+    33.85,
+    -4
+   ]
+  ],
+  "fade_out": [
+   32.45,
+   33.45
+  ]
+ },
+ "beds": [
+  {
+   "file": "assets/murmur__fs-653920.mp3",
+   "t0": 0,
+   "t1": 8.38,
+   "db": -35,
+   "fi": 0.1,
+   "fo": 0.6,
+   "start": 4
+  },
+  {
+   "file": "assets/clock__fs-42139.mp3",
+   "t0": 15.3,
+   "t1": 19.14,
+   "db": -34,
+   "fi": 0.3,
+   "fo": 0.4,
+   "start": 2
+  },
+  {
+   "file": "assets/murmur__fs-653920.mp3",
+   "t0": 22.2,
+   "t1": 29.16,
+   "db": -37,
+   "fi": 0.4,
+   "fo": 0.6,
+   "start": 11
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.05,
+   "file": "assets/whoosh__fs-464302.mp3",
+   "db": -26,
+   "len": 0.7,
+   "fade": 0.3
+  },
+  {
+   "t": 0.38,
+   "file": "assets/coinsb__fs-561359.mp3",
+   "db": -5,
+   "len": 2.2,
+   "fade": 0.5
+  },
+  {
+   "t": 0.55,
+   "file": "assets/coinsb__fs-842173.mp3",
+   "db": -8,
+   "len": 0.9,
+   "fade": 0.2,
+   "pan": -0.2
+  },
+  {
+   "t": 0.6,
+   "file": "assets/chuckle__fs-242231.mp3",
+   "db": -23,
+   "len": 1.8,
+   "fade": 0.6
+  },
+  {
+   "t": 0.85,
+   "file": "assets/coinsb__fs-842173.mp3",
+   "db": -10,
+   "len": 0.9,
+   "fade": 0.2,
+   "pan": 0.25,
+   "rate": 0.9
+  },
+  {
+   "t": 1.15,
+   "file": "assets/coins__fs-130105.mp3",
+   "db": -11,
+   "len": 1.0,
+   "fade": 0.3,
+   "pan": 0.1
+  },
+  {
+   "t": 1.7,
+   "file": "assets/coin__fs-458399.mp3",
+   "db": -18,
+   "len": 0.6,
+   "fade": 0.2,
+   "pan": 0.4
+  },
+  {
+   "t": 2.6,
+   "file": "assets/chuckle__fs-242231.mp3",
+   "db": -26,
+   "len": 1.3,
+   "fade": 0.5,
+   "pan": 0.3,
+   "rate": 1.1
+  },
+  {
+   "t": 6.82,
+   "file": "assets/laugh__fs-875592.mp3",
+   "db": -28,
+   "len": 1.6,
+   "fade": 0.7
+  },
+  {
+   "t": 6.92,
+   "file": "assets/chuckle__fs-242231.mp3",
+   "db": -24,
+   "len": 1.5,
+   "fade": 0.6,
+   "pan": -0.2
+  },
+  {
+   "t": 10.0,
+   "file": "assets/click__fs-678248.mp3",
+   "db": -26,
+   "len": 0.3,
+   "fade": 0.2
+  },
+  {
+   "t": 12.78,
+   "file": "assets/coin__fs-458399.mp3",
+   "db": -25,
+   "len": 0.4,
+   "fade": 0.15,
+   "pan": 0.15
+  },
+  {
+   "t": 13.33,
+   "file": "assets/coin__fs-458399.mp3",
+   "db": -25,
+   "len": 0.4,
+   "fade": 0.15,
+   "pan": 0.15
+  },
+  {
+   "t": 13.88,
+   "file": "assets/whoosh__fs-464302.mp3",
+   "db": -26,
+   "len": 0.7,
+   "fade": 0.3
+  },
+  {
+   "t": 13.93,
+   "file": "assets/clock__fs-42139.mp3",
+   "db": -15,
+   "len": 1.35,
+   "fade": 0.2,
+   "rate": 2.2
+  },
+  {
+   "t": 15.53,
+   "file": "assets/coin__fs-458399.mp3",
+   "db": -25,
+   "len": 0.4,
+   "fade": 0.15,
+   "pan": 0.15
+  },
+  {
+   "t": 16.08,
+   "file": "assets/coin__fs-458399.mp3",
+   "db": -25,
+   "len": 0.4,
+   "fade": 0.15,
+   "pan": 0.15
+  },
+  {
+   "t": 16.63,
+   "file": "assets/coin__fs-458399.mp3",
+   "db": -25,
+   "len": 0.4,
+   "fade": 0.15,
+   "pan": 0.15
+  },
+  {
+   "t": 19.14,
+   "file": "assets/whoosh__fs-464302.mp3",
+   "db": -26,
+   "len": 0.7,
+   "fade": 0.3
+  },
+  {
+   "t": 19.47,
+   "file": "assets/creak__fs-855584.mp3",
+   "db": -17,
+   "len": 1.6,
+   "fade": 0.5,
+   "start": 0.6
+  },
+  {
+   "t": 19.54,
+   "file": "assets/doorbell__fs-494565.mp3",
+   "db": -21,
+   "len": 1.5,
+   "fade": 0.5
+  },
+  {
+   "t": 21.42,
+   "file": "assets/boom__fs-255111.mp3",
+   "db": -8,
+   "len": 2.5,
+   "fade": 1.2
+  },
+  {
+   "t": 22.02,
+   "file": "assets/break__fs-583310.mp3",
+   "db": -10,
+   "len": 0.74,
+   "fade": 0.1,
+   "pan": 0.2
+  },
+  {
+   "t": 24.05,
+   "file": "assets/click__fs-678248.mp3",
+   "db": -20,
+   "len": 0.3,
+   "fade": 0.2
+  },
+  {
+   "t": 24.18,
+   "file": "assets/click__fs-678248.mp3",
+   "db": -22,
+   "len": 0.3,
+   "fade": 0.2
+  },
+  {
+   "t": 24.96,
+   "file": "assets/boom__fs-770200.mp3",
+   "db": -13,
+   "len": 2.2,
+   "fade": 1.0
+  },
+  {
+   "t": 27.65,
+   "file": "assets/keys__fs-469288.mp3",
+   "db": -16,
+   "len": 1.3,
+   "fade": 0.4,
+   "start": 3.3
+  },
+  {
+   "t": 27.75,
+   "file": "assets/whoosh__fs-464302.mp3",
+   "db": -26,
+   "len": 0.7,
+   "fade": 0.3
+  },
+  {
+   "t": 29.61,
+   "file": "assets/whoosh__fs-464302.mp3",
+   "db": -26,
+   "len": 0.7,
+   "fade": 0.3
+  },
+  {
+   "t": 29.61,
+   "file": "assets/boom__fs-255111.mp3",
+   "db": -15,
+   "len": 2.6,
+   "fade": 1.4
+  }
+ ]
+}
