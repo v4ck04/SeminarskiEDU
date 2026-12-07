@@ -60,6 +60,17 @@ function makeMats() {
     clock: lookToon({map: tex(clock)}), cup: toon('#f8f6f0'), coffee: toon('#5a3420'), puddle: new THREE.MeshBasicMaterial({color: '#5a3420', transparent: true, opacity: 0.85, depthWrite: false}),
     leather: toon('#6a3a22'), leatherD: toon('#3a2014'), paper: lookToon({map: tex(paper), emissive: '#2a2820'}), manila: toon('#e8c880'),
     blob: new THREE.MeshBasicMaterial({color: '#000', transparent: true, opacity: 0.2, depthWrite: false}),
+    internplate: label('INTERN', 256, 64, '#f4f1ea', '#2a4a8a', `900 42px ${SERIF}`, '#2a4a8a'),
+    oakFloor: lookToon({map: tex((() => { const c = cv(128, 128), g = c.getContext('2d')!; g.fillStyle = '#8a5a34'; g.fillRect(0, 0, 128, 128); g.fillStyle = '#7a4e2c'; for (let y = 0; y < 128; y += 16) g.fillRect(0, y, 128, 2); for (let i = 0; i < 8; i++) g.fillRect((i * 37) % 128, i * 16, 2, 16); return c; })(), [4, 4])}),
+    green: toon('#2f4a3a'), greenD: toon('#22362a'), lampG: toon('#2f7a4a', {emissive: '#0a2a14'}), card: toon('#c8a06a'), cardD: toon('#9a7a4a'),
+    jar: new THREE.MeshBasicMaterial({color: '#d8f0ee', transparent: true, opacity: 0.4, depthWrite: false}), lid: toon('#b8b0a0'), broom: toon('#d8b870'), rag: toon('#e8dcc8', {side: THREE.DoubleSide}),
+    tray: toon('#c8ccd4', {emissive: '#202428'}), frame: toon('#5a3a22'),
+    photo: (() => { const c = cv(256, 200), g = c.getContext('2d')!; g.fillStyle = '#e6d2a8'; g.fillRect(0, 0, 256, 200); g.fillStyle = '#c4a878'; g.fillRect(14, 14, 228, 172);
+      g.fillStyle = '#8a6a44'; g.fillRect(14, 120, 228, 66); g.fillStyle = '#6a4e30'; g.fillRect(30, 40, 196, 70); g.fillStyle = '#d8c090'; g.fillRect(48, 52, 160, 16);
+      g.fillStyle = '#4a3420'; g.font = `700 13px ${SERIF}`; g.textAlign = 'center'; g.fillText('STERLING MOTORS', 128, 65);
+      g.fillStyle = '#5a4028'; g.beginPath(); g.arc(128, 104, 15, 0, 7); g.fill(); g.fillRect(114, 118, 28, 44); g.fillRect(116, 160, 9, 22); g.fillRect(131, 160, 9, 22); g.fillStyle = '#7a6040'; g.fillRect(117, 122, 22, 30);
+      g.fillStyle = '#4a3420'; g.fillRect(110, 88, 36, 8); g.font = `italic 13px ${SERIF}`; g.fillText('1894', 220, 178);
+      g.fillStyle = 'rgba(255,248,230,.35)'; g.fillRect(0, 0, 256, 200); g.strokeStyle = '#f4ead0'; g.lineWidth = 6; g.strokeRect(3, 3, 250, 194); return lookToon({map: tex(c), emissive: '#2a2010'}); })(),
   };
 }
 export const dealerMats = () => (MM ??= makeMats());
@@ -67,12 +78,13 @@ const M_ = (p: V3, s: V3, m: THREE.Material, g: THREE.BufferGeometry = box, r: V
 
 export type Sky = 'day' | 'night' | 'morning';
 /** the showroom. hours = clock time (hands), door = street door swing 0..1, sky = what the windows show */
-export const DealerSet: React.FC<{hours: number; door?: number; sky?: Sky}> = ({hours, door = 0, sky = 'day'}) => { const M = dealerMats(), X = DX, Z = DZ, S = M.sky[sky];
+export const DealerSet: React.FC<{hours: number; door?: number; sky?: Sky; office?: boolean; drawer?: number}> = ({hours, door = 0, sky = 'day', office = false, drawer = 0}) => { const M = dealerMats(), X = DX, Z = DZ, S = M.sky[sky];
   const ha = -(hours % 12) / 12 * Math.PI * 2, ma = -(hours % 1) * Math.PI * 2;
   return <group>
     {M_([X, -0.05, Z + 2.2], [12.2, 0.1, 11.8], M.floor)}{M_([X, 3.65, Z + 2.2], [12.2, 0.1, 11.8], M.ceiling, box, [0, 0, 0], false)}
     {/* back wall: wainscot, the gilt sign, the office door with its MANAGER plate, a poster */}
-    {M_([X, 1.8, Z - 3.65], [12.2, 3.6, 0.12], M.wall, box, [0, 0, 0], false)}{M_([X, 0.45, Z - 3.58], [12.2, 0.9, 0.04], M.wains, box, [0, 0, 0], false)}{M_([X, 0.92, Z - 3.56], [12.2, 0.06, 0.05], M.trim, box, [0, 0, 0], false)}
+    {!office && <>{M_([X, 1.8, Z - 3.65], [12.2, 3.6, 0.12], M.wall, box, [0, 0, 0], false)}{M_([X, 0.45, Z - 3.58], [12.2, 0.9, 0.04], M.wains, box, [0, 0, 0], false)}{M_([X, 0.92, Z - 3.56], [12.2, 0.06, 0.05], M.trim, box, [0, 0, 0], false)}</>}
+    {office && <><BackWallWithWindow /><OfficeRoom drawer={drawer} /></>}
     {M_([X - 0.6, 3.0, Z - 3.57], [4.6, 0.72, 0.05], M.sign, box, [0, 0, 0], false)}
     {M_([OFFICE[0], 1.15, Z - 3.56], [1.0, 2.3, 0.06], M.wood, box, [0, 0, 0], false)}{M_([OFFICE[0], 1.55, Z - 3.52], [0.7, 0.8, 0.02], M.glassEdge, box, [0, 0, 0], false)}
     {M_([OFFICE[0], 2.02, Z - 3.51], [0.6, 0.15, 0.02], M.nameplate, box, [0, 0, 0], false)}{M_([OFFICE[0] + 0.36, 1.1, Z - 3.5], [0.05, 0.05, 0.05], M.gold, sph, [0, 0, 0], false)}
@@ -172,5 +184,65 @@ export const Plaque: React.FC<{p: V3; s?: number}> = ({p, s = 1}) => { const M =
     <mesh geometry={ring} material={M.gold} position={[0.2, -0.06, 0.01]} scale={0.035} />{M_([0.23, -0.11, 0.01], [0.015, 0.07, 0.006], M.gold)}{M_([0.19, -0.115, 0.01], [0.015, 0.06, 0.006], M.chrome)}</group>; };
 
 /** the small lapel badge (MANAGER) on a suit, at p (facing the camera yaw) */
-export const Badge: React.FC<{p: V3; cam: THREE.Vector3}> = ({p, cam}) => { const yaw = Math.atan2(cam.x - p[0], cam.z - p[2]);
-  return <group position={p} rotation={[0, yaw, 0]}>{M_([0, 0, 0], [0.13, 0.035, 0.008], dealerMats().nameplate, box, [0, 0, 0], false)}</group>; };
+export const Badge: React.FC<{p: V3; cam: THREE.Vector3; intern?: boolean; s?: number}> = ({p, cam, intern, s = 1}) => { const yaw = Math.atan2(cam.x - p[0], cam.z - p[2]);
+  return <group position={p} rotation={[0, yaw, 0]} scale={s}>{M_([0, 0, 0], [0.13, 0.035, 0.008], intern ? dealerMats().internplate : dealerMats().nameplate, box, [0, 0, 0], false)}</group>; };
+
+// ---------------- part 2: the office behind the showroom's back wall (seen through an interior window), + props
+export const OFF_WIN: [number, number, number, number] = [DX - 0.9, DX + 0.9, 0.5, 2.25];   // x0, x1, y0, y1 of the interior window
+export const OFF_DESK: V3 = [DX + 1.2, 0, DZ - 8.4];      // office desk centre (floor); the owner sits behind it (z - 0.55), facing +z
+export const OFF_DESK_Y = 0.56;
+const BackWallWithWindow: React.FC = () => { const M = dealerMats(), X = DX, Z = DZ, [x0, x1, y0, y1] = OFF_WIN, zw = Z - 3.65, L = x0 - (X - 6.1), Rr = X + 6.1 - x1;
+  return <>
+    {M_([X - 6.1 + L / 2, 1.8, zw], [L, 3.6, 0.12], M.wall, box, [0, 0, 0], false)}{M_([x1 + Rr / 2, 1.8, zw], [Rr, 3.6, 0.12], M.wall, box, [0, 0, 0], false)}
+    {M_([X, (y1 + 3.6) / 2, zw], [x1 - x0, 3.6 - y1, 0.12], M.wall, box, [0, 0, 0], false)}{M_([X, y0 / 2, zw], [x1 - x0, y0, 0.12], M.wall, box, [0, 0, 0], false)}
+    {M_([X - 6.1 + L / 2, 0.45, Z - 3.58], [L, 0.9, 0.04], M.wains, box, [0, 0, 0], false)}{M_([x1 + Rr / 2, 0.45, Z - 3.58], [Rr, 0.9, 0.04], M.wains, box, [0, 0, 0], false)}{M_([X, y0 / 2, Z - 3.58], [x1 - x0, y0, 0.04], M.wains, box, [0, 0, 0], false)}
+    {M_([X - 6.1 + L / 2, 0.92, Z - 3.56], [L, 0.06, 0.05], M.trim, box, [0, 0, 0], false)}{M_([x1 + Rr / 2, 0.92, Z - 3.56], [Rr, 0.06, 0.05], M.trim, box, [0, 0, 0], false)}
+    {/* window frame + glass */}
+    {M_([X, y0, Z - 3.56], [x1 - x0 + 0.1, 0.07, 0.1], M.woodD)}{M_([X, y1, Z - 3.56], [x1 - x0 + 0.1, 0.07, 0.1], M.woodD)}{M_([x0, (y0 + y1) / 2, Z - 3.56], [0.07, y1 - y0, 0.1], M.woodD)}{M_([x1, (y0 + y1) / 2, Z - 3.56], [0.07, y1 - y0, 0.1], M.woodD)}
+    {M_([X, (y0 + y1) / 2, Z - 3.56], [0.035, y1 - y0, 0.06], M.woodD)}
+    <mesh geometry={box} material={M.glass} position={[X, (y0 + y1) / 2, Z - 3.65]} scale={[x1 - x0, y1 - y0, 0.01]} />
+  </>; };
+const OfficeRoom: React.FC<{drawer: number}> = ({drawer}) => { const M = dealerMats(), X = DX, Z = DZ, zc = Z - 7.1;
+  return <group>
+    {M_([X + 1.1, -0.05, zc], [7.4, 0.1, 6.8], M.oakFloor)}{M_([X + 1.1, 3.65, zc], [7.4, 0.1, 6.8], M.ceiling, box, [0, 0, 0], false)}
+    {M_([X + 1.1, 1.8, Z - 10.55], [7.4, 3.6, 0.12], M.green, box, [0, 0, 0], false)}{[X - 2.6, X + 4.8].map((x) => <React.Fragment key={x}>{M_([x, 1.8, zc], [0.12, 3.6, 6.8], M.green, box, [0, 0, 0], false)}</React.Fragment>)}
+    {M_([X + 1.1, 0.45, Z - 10.47], [7.4, 0.9, 0.04], M.greenD, box, [0, 0, 0], false)}
+    {/* back wall: framed sign + clock */}
+    {M_([X + 1.2, 2.45, Z - 10.47], [1.9, 0.42, 0.04], M.sign, box, [0, 0, 0], false)}
+    <mesh geometry={clockG} material={M.clock} position={[X - 1.3, 2.4, Z - 10.47]} scale={0.8} />
+    {/* filing cabinet, plant, coat rack */}
+    <group position={[X + 4.2, 0, Z - 9.9]}>{M_([0, 0.6, 0], [0.55, 1.2, 0.5], M.chromeD)}{[0.3, 0.65, 1.0].map((y) => M_([0, y, 0.26], [0.4, 0.02, 0.02], M.chrome, box, [0, 0, 0], false))}</group>
+    <group position={[X - 2.1, 0, Z - 9.9]}>{M_([0, 0.2, 0], [0.18, 0.4, 0.18], M.wood, cyl)}{M_([0, 0.65, 0], [0.32, 0.45, 0.32], M.lampG, sph)}{M_([0, 0.95, 0.05], [0.22, 0.32, 0.22], M.lampG, sph)}</group>
+    {/* desk + chair */}
+    <group position={OFF_DESK}>
+      {M_([0, OFF_DESK_Y - 0.03, 0], [1.6, 0.06, 0.75], M.woodD)}{M_([0, 0.27, 0.35], [1.56, 0.5, 0.04], M.wood)}{M_([-0.7, 0.27, 0], [0.1, 0.54, 0.7], M.wood)}{M_([0.7, 0.27, 0], [0.1, 0.54, 0.7], M.wood)}
+      {M_([0.25, OFF_DESK_Y + 0.005, 0.05], [0.5, 0.008, 0.32], M.greenD, box, [0, 0, 0], false)}
+      <group position={[-0.55, OFF_DESK_Y, -0.15]}>{M_([0, 0.01, 0], [0.09, 0.02, 0.09], M.gold, cyl)}{M_([0, 0.14, 0], [0.012, 0.26, 0.012], M.gold, cyl)}{M_([0, 0.27, 0.03], [0.16, 0.05, 0.08], M.lampG, cyl, [0, 0, Math.PI / 2])}</group>
+      {/* the drawer slides out to the right (toward +x) */}
+      <group position={[0.62 + drawer * 0.36, OFF_DESK_Y - 0.13, 0.0]}>{M_([0, 0, 0], [0.4, 0.13, 0.5], M.woodD)}{M_([0.2, 0, 0], [0.02, 0.13, 0.5], M.wood)}{M_([0.215, 0, 0], [0.02, 0.025, 0.12], M.gold, box, [0, 0, 0], false)}</group>
+      <group position={[0, 0, -0.62]}>{M_([0, 0.22, 0], [0.5, 0.06, 0.46], M.leatherD)}{M_([0, 0.11, 0], [0.04, 0.2, 0.04], M.chromeD, cyl)}{M_([0, 0.55, -0.22], [0.5, 0.62, 0.07], M.leatherD)}</group>
+    </group>
+    {/* office lamp */}
+    {M_([X + 1.2, 3.35, Z - 7.6], [0.01, 0.6, 0.01], M.ink, cyl, [0, 0, 0], false)}{M_([X + 1.2, 3.02, Z - 7.6], [0.13, 0.13, 0.13], M.lamp, sph, [0, 0, 0], false)}
+  </group>; };
+
+/** a cardboard box of desk things (held at p) */
+export const BoxOfThings: React.FC<{p: V3}> = ({p}) => { const M = dealerMats();
+  return <group position={p}>{M_([0, 0, 0], [0.36, 0.2, 0.24], M.card)}{M_([0, 0.1, 0.121], [0.36, 0.01, 0.004], M.cardD, box, [0, 0, 0], false)}
+    {M_([-0.08, 0.15, 0], [0.12, 0.14, 0.02], M.frame, box, [0.1, 0, 0.15])}{M_([0.08, 0.17, 0], [0.03, 0.18, 0.03], M.green, cyl)}{M_([0.02, 0.12, -0.04], [0.16, 0.04, 0.1], M.manila)}</group>; };
+/** a glass preserving jar half full of coins (held at p) */
+export const Jar: React.FC<{p: V3; s?: number}> = ({p, s = 1}) => { const M = dealerMats();
+  return <group position={p} scale={s}>{M_([0, -0.03, 0], [0.075, 0.1, 0.075], M.gold, cyl, [0, 0, 0], false)}{M_([0, -0.02, 0], [0.07, 0.08, 0.07], M.silver, sph, [0, 0, 0], false)}
+    <mesh geometry={cyl} material={M.jar} position={[0, 0, 0]} scale={[0.085, 0.2, 0.085]} />{M_([0, 0.105, 0], [0.07, 0.025, 0.07], M.lid, cyl)}</group>; };
+/** a tray with three coffee cups */
+export const Tray: React.FC<{p: V3}> = ({p}) => { const M = dealerMats();
+  return <group position={p}>{M_([0, 0, 0], [0.42, 0.015, 0.26], M.tray)}{[-0.12, 0, 0.12].map((x) => <group key={x} position={[x, 0.045, 0]}><mesh geometry={cupG} material={M.cup} castShadow /><mesh geometry={cyl} material={M.coffee} position={[0, 0.03, 0]} scale={[0.04, 0.004, 0.04]} /></group>)}</group>; };
+/** a push broom (handle top at p, sweeping offset sw) */
+export const Broom: React.FC<{p: V3; sw?: number}> = ({p, sw = 0}) => { const M = dealerMats();
+  return <group position={[p[0] + sw, 0, p[2]]}>{M_([0.1, p[1] / 2, 0], [0.018, p[1], 0.018], M.wood, cyl, [0, 0, -0.25])}{M_([0.28, 0.04, 0], [0.42, 0.06, 0.07], M.woodD)}{M_([0.28, 0.01, 0], [0.4, 0.02, 0.06], M.broom)}</group>; };
+/** a wet rag on a window (p), wiping in circles with t */
+export const Rag: React.FC<{p: V3; t: number; ry?: number}> = ({p, t, ry = 0}) => { const M = dealerMats(), a = t * 6;
+  return <group position={[p[0], p[1] + Math.sin(a) * 0.08, p[2] + Math.cos(a) * 0.1]} rotation={[0, ry, 0.3]}>{M_([0, 0, 0], [0.02, 0.14, 0.16], M.rag)}</group>; };
+/** the faded photo (young man in overalls in front of STERLING MOTORS), held at p, facing the camera yaw */
+export const Photo: React.FC<{p: V3; cam: THREE.Vector3; s?: number}> = ({p, cam, s = 1}) => { const M = dealerMats(), yaw = Math.atan2(cam.x - p[0], cam.z - p[2]);
+  return <group position={p} rotation={[0, yaw, 0]} scale={s}>{M_([0, 0, -0.004], [0.3, 0.24, 0.006], M.frame, box, [0, 0, 0], false)}<mesh geometry={plane} material={M.photo} scale={[0.27, 0.21, 1]} /></group>; };

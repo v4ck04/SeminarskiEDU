@@ -29,7 +29,7 @@ export type Who = 'goldman' | 'woman' | 'man' | 'grandma' | 'youngman' | 'youngw
   | 'nurse' | 'teacher' | 'banker' | 'oldman' | 'paperboy' | 'mechanic' | 'baker'
   | 'clerk' | 'grocer1' | 'grocer2' | 'banker2' | 'banker3'
   | 'wallace' | 'hampden' | 'mrswallace'   // + 3 added for 03_flat_earth_bet
-  | 'lizzie' | 'darrow' | 'bankerbare' | 'pat' | 'teller' | 'prez' | 'lawyer1' | 'lawyer2' | 'mailman' | 'nb1' | 'nb2' | 'nb3' | 'walter' | 'auct' | 'mayor' | 'stranger' | 'hotelier' | 'butcher' | 'farmer' | 'feedman' | 'mabel' | 'leo' | 'grant' | 'painter' | 'mayorwife' | 'reporter' | 'maxhost' | 'sam' | 'gus' | 'royal' | 'barb1' | 'barb2' | 'eli' | 'elisuit' | 'mgr' | 'intern';   // + 2 added for 04_monopoly   // + 5 added for 02_piggly_wiggly   // + 7 added for the free kit (20 total)
+  | 'lizzie' | 'darrow' | 'bankerbare' | 'pat' | 'teller' | 'prez' | 'lawyer1' | 'lawyer2' | 'mailman' | 'nb1' | 'nb2' | 'nb3' | 'walter' | 'auct' | 'mayor' | 'stranger' | 'hotelier' | 'butcher' | 'farmer' | 'feedman' | 'mabel' | 'leo' | 'grant' | 'painter' | 'mayorwife' | 'reporter' | 'maxhost' | 'sam' | 'gus' | 'royal' | 'barb1' | 'barb2' | 'eli' | 'elisuit' | 'mgr' | 'intern' | 'mgri' | 'mom';   // + 2 added for 04_monopoly   // + 5 added for 02_piggly_wiggly   // + 7 added for the free kit (20 total)
 export type View = 'front' | 'side' | 'back';
 type HairStyle = 'part' | 'bob' | 'bun' | 'slick' | 'kid' | 'wave';
 type HatKind = 'fedora' | 'cloche' | 'cap' | 'boater';
@@ -67,6 +67,8 @@ export const LOOKS: Record<Who, Look> = {
   elisuit: {skin: '#f2d8c2', hair: '#eeeae4', hairStyle: 'part', hat: 'fedora', hatCol: '#2a2a34', hatBand: '#d9a84a', outfit: 'suit', main: '#26304a', second: '#f8f4ea', accent: '#d9a84a', pants: '#1e2638', mustache: true, glasses: true, scale: 0.95, shoe: '#16161c'},
   mgr: {skin: '#f4dcc6', hair: '#1a161a', hairStyle: 'slick', outfit: 'suit', main: '#3a3a48', second: '#f8f4ea', accent: '#c8202a', pants: '#2a2a36', mustache: true, wide: 1.08, shoe: '#16161c'},
   intern: {skin: '#f0d2b6', hair: '#6a4226', hairStyle: 'kid', outfit: 'vest', main: '#f8f6f0', second: '#f8f6f0', accent: '#3a6ab0', pants: '#4a4a58', wide: 1.12, scale: 0.92, shoe: '#3a2620'},
+  mgri: {skin: '#f4dcc6', hair: '#1a161a', hairStyle: 'slick', outfit: 'vest', main: '#f8f6f0', second: '#f8f6f0', accent: '#8a8a96', pants: '#5a5a66', mustache: true, wide: 1.2, shoe: '#16161c'},
+  mom: {skin: '#f6e2d0', hair: '#6a4a32', hairStyle: 'bun', outfit: 'dress', main: '#7a96a8', second: '#efe6d4', accent: '#5a6a78', scale: 0.96, wide: 0.92, shoe: '#4a3a2a'},
   barb2: {skin: '#d8a888', hair: '#3a2a22', hairStyle: 'part', outfit: 'vest', main: '#f4f2ec', second: '#a02a3a', accent: '#a02a3a', pants: '#2a2a34', mustache: true, shoe: '#16161c'},
   sam: {skin: '#e8c4a4', hair: '#5a3a26', hairStyle: 'part', outfit: 'vest', main: '#8a5ab0', second: '#f4f2ec', accent: '#f2b234', pants: '#3a3a46', shoe: '#e8e8e8'},
   leo: {skin: '#f2d6bd', hair: '#8a4a2a', hairStyle: 'part', outfit: 'vest', main: '#2f6f73', second: '#f4ead6', accent: '#f2b234', pants: '#3a3a46', apron: true, scale: 0.97, shoe: '#3a2620'},
@@ -142,6 +144,8 @@ export const SHAPES: Record<Who, Shape> = {   // FACES: all heads are balls now 
   elisuit: {w: 1.0, h: 0.96, jaw: 0.06, sq: 2.15, sk: -0.03, lean: 0.03, tilt: -0.08},
   mgr: {w: 1.04, h: 1.0, jaw: 0.12, sq: 2.4, sk: 0.02, lean: -0.04, tilt: 0.14},
   intern: {w: 0.98, h: 1.02, jaw: -0.06, sq: 2.1, sk: 0.04, lean: -0.01, tilt: -0.1},
+  mgri: {w: 1.04, h: 1.0, jaw: 0.12, sq: 2.4, sk: 0.02, lean: -0.04, tilt: 0.14},
+  mom: {w: 0.96, h: 1.02, jaw: -0.04, sq: 2.1, sk: 0.02, lean: 0.0, tilt: 0.06},
   barb2: {w: 1.02, h: 0.99, jaw: 0.04, sq: 2.25, sk: 0.03, lean: 0.0, tilt: -0.05},
   sam: {w: 1.0, h: 0.99, jaw: -0.03, sq: 2.15, sk: 0.02, lean: 0.0, tilt: 0.05},
   leo: {w: 1.0, h: 1.0, jaw: -0.03, sq: 2.15, sk: 0.04, lean: -0.02, tilt: -0.12},

@@ -1,0 +1,15 @@
+[hook] He laughed at the man with the bucket of coins,
+[now] now he worked for him.
+[sure] He was sure he'd be fired,
+[smiled] but the old man just smiled and slid something across the desk.
+[bucket] The same bucket.
+[notfired] You're not fired, you start tomorrow, as the new intern.
+[windows] He washed windows,
+[coffee] carried coffee.
+[boss] The same people he used to boss around, now laughed at him.
+[mother] Then one day, a mother walked in, with a glass jar of coins.
+[laughed] Everyone laughed, just like he once did.
+[floor] But this time, he got down on the floor,
+[count] and started counting.
+[why] But why did the old man want this dealership?
+[part3] Follow for part 3.
