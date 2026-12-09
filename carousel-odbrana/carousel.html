@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../literatura-reel/lib/fonts.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; position: relative; font-family: Inter, sans-serif; color: #fff;
+    background: radial-gradient(1000px 1100px at 50% 42%, #16295A 0%, #0A1530 50%, #05070D 100%); }
+  canvas { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+  .grain { opacity: .05; mix-blend-mode: overlay; }
+  .vig { position: absolute; inset: 0; background: radial-gradient(900px 1100px at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }
+  .brand { position: absolute; top: 96px; left: 0; right: 0; text-align: center; font-family: 'Playfair Display'; font-weight: 600; font-size: 32px; color: #D4AF6A; letter-spacing: .04em; }
+  .brand::before, .brand::after { content: ''; display: inline-block; width: 48px; height: 2px; background: #D4AF6A; opacity: .6; vertical-align: .3em; margin: 0 18px; }
+  .foot { position: absolute; bottom: 92px; left: 120px; right: 120px; display: flex; justify-content: space-between; align-items: center;
+    font-family: Montserrat; font-weight: 600; font-size: 30px; letter-spacing: .06em; color: rgba(212,175,106,.85); }
+  .foot .pg { color: rgba(201,207,221,.7); }
+  .stage { position: absolute; top: 190px; bottom: 190px; left: 120px; right: 120px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .kick { display: inline-block; font-family: Montserrat; font-weight: 700; font-size: 28px; letter-spacing: .3em; color: #0A1530; padding: 14px 24px 14px 32px;
+    border-radius: 999px; background: linear-gradient(100deg, #B8924C, #F3DDA4 50%, #C9A25B); margin-bottom: 48px; }
+  h1 { font-family: 'Playfair Display'; font-weight: 700; font-size: 112px; line-height: 1.06; letter-spacing: -0.01em; text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  h2 { font-family: 'Playfair Display'; font-weight: 700; font-size: 84px; line-height: 1.1; text-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .gold { background: linear-gradient(100deg, #A9843F, #E2BC6E 40%, #F7E6B5 52%, #D4AF6A 70%, #A9843F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .num { font-family: 'Playfair Display'; font-style: italic; font-weight: 700; font-size: 170px; line-height: 1; margin-bottom: 18px; }
+  .rule { width: 220px; height: 3px; margin: 44px auto; background: linear-gradient(90deg, rgba(212,175,106,0), #D4AF6A, rgba(212,175,106,0)); }
+  .sub { font-size: 44px; line-height: 1.42; color: #C9CFDD; font-weight: 500; }
+  .sub em { font-family: 'Playfair Display'; font-style: italic; color: #F3DDA4; }
+  .swipe { margin-top: 70px; font-family: Montserrat; font-weight: 700; font-size: 32px; letter-spacing: .24em; color: #D4AF6A; }
+  .card { text-align: left; padding: 40px 50px; border-radius: 28px; background: rgba(255,255,255,.04); border: 2px solid rgba(212,175,106,.35); }
+  .card div { font-size: 42px; font-weight: 500; margin: 14px 0; color: #E7EAF2; white-space: nowrap; }
+  .card div::before { content: ''; display: inline-block; width: 26px; height: 26px; margin-right: 24px; vertical-align: -2px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFF1C9, #D4AF6A 55%, #9C7A3C); }
+  .list { display: flex; flex-direction: column; gap: 26px; text-align: left; }
+  .list div { font-size: 42px; font-weight: 500; color: #E7EAF2; white-space: nowrap; }
+  .list b { display: inline-block; width: 92px; font-family: 'Playfair Display'; font-style: italic; font-weight: 700; color: #D4AF6A; font-size: 46px; }
+  .quote { margin-top: 10px; padding: 36px 44px; border-left: 4px solid #D4AF6A; background: rgba(255,255,255,.04); border-radius: 0 22px 22px 0; text-align: left;
+    font-family: 'Playfair Display'; font-style: italic; font-size: 44px; line-height: 1.4; color: #F1EEE6; }
+  .pill { display: inline-block; padding: 24px 52px; border-radius: 999px; border: 3px solid #D4AF6A; background: rgba(10,21,48,.7);
+    font-family: Montserrat; font-weight: 800; font-size: 42px; box-shadow: 0 20px 60px rgba(0,0,0,.45), 0 0 40px rgba(212,175,106,.18); }
+  .seal { width: 170px; height: 170px; margin-bottom: 40px; }
+</style>
+</head>
+<body>
+<canvas id="dust" width="1080" height="1350"></canvas>
+<div class="vig"></div>
+<canvas class="grain" id="grain" width="540" height="675"></canvas>
+<div class="brand">SeminarskiEdu</div>
+
+<!-- 1 COVER -->
+<section data-n="1"><div class="stage">
+  <span class="kick">ODBRANA SEMINARSKOG</span>
+  <h1>Odbrani<br>seminarski<br><span class="gold">bez treme</span></h1>
+  <div class="rule"></div>
+  <div class="sub">6 koraka do sigurne odbrane</div>
+  <div class="swipe">PREVUCI →</div>
+</div></section>
+
+<!-- 2 STAKE -->
+<section data-n="2"><div class="stage">
+  <h2>Odbrana nije ispit.<br>To je <span class="gold">razgovor</span><br>o tvom radu.</h2>
+  <div class="rule"></div>
+  <div class="sub">Ako znaš šta si napisao/la i zašto,<br>pola posla je već gotovo.</div>
+</div></section>
+
+<!-- 3 -->
+<section data-n="3"><div class="stage">
+  <div class="num gold">01</div>
+  <h2>Znaj svoj rad</h2>
+  <div class="rule"></div>
+  <div class="sub">Pročitaj ga bar dva puta pred odbranu.<br>Profesor odmah primeti ko ne zna<br>šta piše u sopstvenom radu.</div>
+</div></section>
+
+<!-- 4 -->
+<section data-n="4"><div class="stage">
+  <div class="num gold">02</div>
+  <h2>Izlaganje od<br>3 do 5 minuta</h2>
+  <div class="rule"></div>
+  <div class="card">
+    <div>Tema i cilj rada</div>
+    <div>Glavni delovi</div>
+    <div>Zaključak</div>
+  </div>
+  <div class="sub" style="margin-top:40px">Vežbaj naglas, sa štopericom.</div>
+</div></section>
+
+<!-- 5 -->
+<section data-n="5"><div class="stage">
+  <div class="num gold">03</div>
+  <h2>Objasni ključne<br>pojmove</h2>
+  <div class="rule"></div>
+  <div class="sub">Svaki stručni termin iz rada<br>moraš znati da kažeš<br><em>svojim rečima.</em></div>
+</div></section>
+
+<!-- 6 -->
+<section data-n="6"><div class="stage">
+  <div class="num gold">04</div>
+  <h2>Znaj svoju<br>literaturu</h2>
+  <div class="rule"></div>
+  <div class="sub">Često pitanje na odbrani:</div>
+  <div class="quote" style="margin-top:30px">„Koji izvor ti je bio<br>najkorisniji i zašto?“</div>
+</div></section>
+
+<!-- 7 -->
+<section data-n="7"><div class="stage">
+  <div class="num gold">05</div>
+  <h2>Spremi odgovore<br>unapred</h2>
+  <div class="rule"></div>
+  <div class="card">
+    <div>Zašto baš ova tema?</div>
+    <div>Šta je bilo najteže?</div>
+    <div>Šta bi dodao/la u rad?</div>
+  </div>
+</div></section>
+
+<!-- 8 -->
+<section data-n="8"><div class="stage">
+  <div class="num gold">06</div>
+  <h2>Ne znaš odgovor?<br><span class="gold">Ne izmišljaj.</span></h2>
+  <div class="rule"></div>
+  <div class="sub">Reci iskreno:</div>
+  <div class="quote" style="margin-top:30px">„Nisam se time detaljnije<br>bavio/la, ali pretpostavljam da…“</div>
+</div></section>
+
+<!-- 9 RECAP -->
+<section data-n="9"><div class="stage">
+  <span class="kick">PODSETNIK</span>
+  <h2 style="font-size:76px">Pred odbranu proveri:</h2>
+  <div class="rule" style="margin:40px auto"></div>
+  <div class="list">
+    <div><b>01</b>Pročitao/la sam rad dvaput</div>
+    <div><b>02</b>Izlaganje traje 3–5 minuta</div>
+    <div><b>03</b>Znam sve ključne pojmove</div>
+    <div><b>04</b>Znam svoju literaturu</div>
+    <div><b>05</b>Imam spremne odgovore</div>
+    <div><b>06</b>Ne izmišljam odgovore</div>
+  </div>
+</div></section>
+
+<!-- 10 CTA -->
+<section data-n="10"><div class="stage">
+  <svg class="seal" viewBox="0 0 300 300"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9C7A3C"/><stop offset=".45" stop-color="#F7E6B5"/><stop offset="1" stop-color="#A9843F"/></linearGradient></defs>
+    <circle cx="150" cy="150" r="138" fill="none" stroke="url(#gg)" stroke-width="5"/><circle cx="150" cy="150" r="122" fill="none" stroke="#D4AF6A" stroke-opacity=".35" stroke-width="1.5"/>
+    <path d="M78 196 Q114 180 150 196 Q186 180 222 196 V214 Q186 198 150 214 Q114 198 78 214 Z" fill="url(#gg)"/>
+    <text x="150" y="176" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="112" fill="url(#gg)">SE</text></svg>
+  <h2><span class="gold">Sačuvaj</span> za<br>dan odbrane</h2>
+  <div class="rule"></div>
+  <div class="sub">i pošalji kolegi koji uskoro brani rad.</div>
+  <div style="margin-top:60px"><span class="pill">Pitanja? Piši nam u DM 📩</span></div>
+</div></section>
+
+<div class="foot"><span>@seminarski_edu</span><span class="pg" id="pg"></span></div>
+
+<script>
+const n = new URLSearchParams(location.search).get('n') || '1';
+const total = document.querySelectorAll('section').length;
+document.querySelectorAll('section').forEach(s => s.style.display = s.dataset.n === n ? '' : 'none');
+document.getElementById('pg').textContent = n + '/' + total;
+function rng(seed){ return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; }
+const r = rng(+n * 11), c = document.getElementById('dust').getContext('2d'); c.globalCompositeOperation = 'lighter';
+for (let i = 0; i < 70; i++) { const x = r()*1080, y = r()*1350, z = .3 + r()*.7, big = r() < .12, rad = big ? 10 + 24*z : 4 + 7*z;
+  const g = c.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `rgba(247,226,170,${(big ? .1 : .45) * z})`); g.addColorStop(1, 'rgba(212,175,106,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, rad, 0, 6.283); c.fill(); }
+const gc = document.getElementById('grain').getContext('2d'), img = gc.createImageData(540, 675), r2 = rng(3);
+for (let i = 0; i < img.data.length; i += 4) { const v = r2()*255; img.data[i] = img.data[i+1] = img.data[i+2] = v; img.data[i+3] = 255; }
+gc.putImageData(img, 0, 0);
+</script>
+</body>
+</html>
