@@ -1,14 +1,14 @@
 # Seminarski rad: Cirkularno preduzetništvo kao element konkurentnosti preduzeća
 
-BAPUSS, Beograd. Student: Veljko Pavlović, 1B1/0057/25. Tema 3 sa spiska koji je poslala profesorka.
+BAPUSS, Beograd. Predmet: Preduzetništvo. Student: Veljko Pavlović, 1B1/0057/25. Mentor: Prof. dr Tijana Milanović. Tema 3 sa spiska koji je poslala profesorka.
 
 - `Veljko Pavlovic - Cirkularno preduzetnistvo i konkurentnost.docx`: rad u Word formatu.
 - `Veljko Pavlovic - Cirkularno preduzetnistvo i konkurentnost.pdf`: rad u PDF formatu.
 
-## Šta treba dopuniti
+## Naslovna strana
 
-- **Mentor:** na naslovnoj strani piše „[ДОПУНИТИ: име и звање ментора]“, žuto istaknuto. Ime profesorke nije bilo u poruci.
-- **Predmet:** na naslovnoj strani piše „Предузетништво“. To je pretpostavka prema temama u poruci; proveriti tačan naziv predmeta.
+- **Predmet:** Preduzetništvo.
+- **Mentor:** Prof. dr Tijana Milanović. Sajt BPA je navodi kao nastavnicu predmeta Preduzetništvo sa doktoratom (PhD); zvanje „profesor“ upisano je prema podatku od korisnika.
 
 ## Zahtevi profesorke i kako su ispunjeni
 
