@@ -8,3 +8,4 @@
 | nato-1999-posle.jpg | U.S. Department of Defense | javno vlasništvo | https://commons.wikimedia.org/wiki/File:Defense.gov_News_Photo_990503-O-9999M-003.jpg |
 
 CC BY / CC BY-SA traže navođenje autora: potpis je u samom kadru, a treba ga dodati i u opis videa.
+| vatrogasci-bg.jpg | Srđan Popović | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Vatrogasna_brigada_Beograd_vozni_park_01.jpg |

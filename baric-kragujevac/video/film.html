@@ -29,7 +29,7 @@ const PHOTOS = {
   vazduh: ['foto/baric-iz-vazduha.jpg', 'Foto: Bjoertvedt, Wikimedia Commons, CC BY-SA 4.0'],
   nato1: ['foto/nato-1999-pre.jpg', 'Foto: Ministarstvo odbrane SAD, 1999. (javno vlasništvo)'],
   nato2: ['foto/nato-1999-posle.jpg', 'Foto: Ministarstvo odbrane SAD, 1999. (javno vlasništvo)'],
-  vatrogasci: ['foto/vatrogasci.jpg', ''],
+  vatrogasci: ['foto/vatrogasci-bg.jpg', 'Foto: Srđan Popović, Wikimedia Commons, CC BY-SA 4.0'],
   zastava: ['foto/zastava.jpg', '']
 };
 const IMG = {};
@@ -462,8 +462,8 @@ scene(59.5, 'night', t => {
 // 6c — NATO 1999: pre i posle
 scene(75.5, 'night', t => {
   const L = { box: [60, 150, 880, 690] }, R = { box: [980, 150, 880, 690] };
-  photo('nato1', t, 75.5, 79.6, { ...L, s0: 1.3, s1: 1.38, filter: 'grayscale(1) contrast(1.1)', a: E(t, 75.6, .5) });
-  photo('nato2', t, 75.5, 79.6, { ...R, s0: 1.3, s1: 1.38, filter: 'grayscale(1) contrast(1.1)', a: E(t, 77.0, .5) });
+  photo('nato1', t, 75.5, 79.6, { ...L, s0: 1.6, s1: 1.7, filter: 'grayscale(1) contrast(1.1)', a: E(t, 75.6, .5) });
+  photo('nato2', t, 75.5, 79.6, { ...R, s0: 1.6, s1: 1.7, filter: 'grayscale(1) contrast(1.1)', a: E(t, 77.0, .5) });
   TA('PRE NAPADA', 60, 120, 32, { c: C.nInk, ls: 4 }, t, 75.6);
   TA('POSLE NAPADA', 980, 120, 32, { c: C.red, ls: 4 }, t, 77.0);
   TA('NATO bombardovanje, maj 1999.', W / 2, 930, 48, { al: 'center', w: 800, c: C.nInk }, t, 76.2);
@@ -587,8 +587,8 @@ scene(126.2, 'night', t => {
   // ekipe
   const pe = E(t, 132.9, .6);
   if (pe > 0 && IMG.vatrogasci) {
-    photo('vatrogasci', t, 132.9, 139.2, { box: [1100, 240, 760, 470], a: pe, s0: 1.02, s1: 1.1 });
-    TA('arhivska fotografija', 1100, 228, 22, { w: 500, c: C.nMute }, t, 133.1);
+    photo('vatrogasci', t, 132.9, 139.2, { box: [1120, 190, 740, 420], a: pe, s0: 1.02, s1: 1.1 });
+    TA('arhivska fotografija', 1120, 178, 22, { w: 500, c: C.nMute }, t, 133.1);
   }
   if (pe > 0) {
     ctx.save(); ctx.globalAlpha = pe;
@@ -701,7 +701,7 @@ scene(190.3, 'paper', t => {
   chip('03:14', b[0] - 90, b[1] - 50, C.red, 190.6);
   chip('09:45', k[0] + 100, k[1] - 50, C.amber, 195.2);
   const mx = (b[0] + k[0]) / 2, my = (b[1] + k[1]) / 2;
-  TA('+6 h 31 min', mx + 40, my, 36, { f: F.mono, c: C.ink }, t, 195.6);
+  TA('+6 h 31 min', mx - 30, my, 36, { f: F.mono, c: C.ink, al: 'right' }, t, 195.6);
   const pc = E(t, 197.7, .6);
   if (pc > 0 && IMG.zastava) {
     ctx.save(); ctx.globalAlpha = pc; ctx.fillStyle = C.ink; ctx.fillRect(100, 230, 660, 450); ctx.restore();

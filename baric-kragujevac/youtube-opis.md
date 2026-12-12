@@ -47,4 +47,11 @@ Al Jazeera: https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-exp
 Kyiv Post (pomoć EU): https://www.kyivpost.com/post/92794
 NV (veza sa Krušikom i Slobodom): https://english.nv.ua/nation/serbian-plant-rocked-by-blasts-supplies-arms-makers-russia-accused-of-supplying-ukraine-50667542.html
 
+FOTOGRAFIJE
+„Prva iskra", Barič, 2015: Bjoertvedt, Wikimedia Commons, CC BY 4.0
+Barič iz vazduha: Bjoertvedt, Wikimedia Commons, CC BY-SA 4.0
+NATO bombardovanje 1999, pre i posle: Ministarstvo odbrane SAD (javno vlasništvo)
+Vatrogasna brigada Beograd: Srđan Popović, Wikimedia Commons, CC BY-SA 4.0
+Mape i šeme fabrike su ilustracije.
+
 #Barič #PrvaIskra #Kragujevac #Srbija
