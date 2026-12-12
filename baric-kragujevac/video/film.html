@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Barič i Kragujevac — isti dan. Slučajnost?</title>
+<style>
+  html,body{margin:0;background:#111;}
+  canvas{display:block;width:100vw;height:auto;max-width:1920px;margin:0 auto;}
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// ------------------------------------------------------------------
+// Barič i Kragujevac, 12. 12. 2026 — dokumentarni explainer
+// draw(frame) je čista funkcija broja frejma. Vremena su usklađena
+// sa voiceoverom (audio/transcript.json).
+// ------------------------------------------------------------------
+const W = 1920, H = 1080, FPS = 30, DUR = 485.2;
+const FRAMES = Math.round(DUR * FPS);
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+
+const C = {
+  paper: '#ECE6DA', paper2: '#DDD5C5', ink: '#1A1C1F', mute: '#6F6A61', line: '#B3AA99',
+  red: '#C3341D', redDk: '#8E2414', amber: '#C38E12', green: '#3E7A4C',
+  night: '#121315', night2: '#1D1F22', nInk: '#ECE6DA', nMute: '#8C877E', nLine: '#3A3C40'
+};
+const F = { sans: 'Inter', disp: '"Inter Display"', mono: '"JetBrains Mono"', serif: 'Caladea' };
+
+// ---------- math ----------
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const pr = (t, a, b) => clamp((t - a) / (b - a));
+const E = (t, at, d = .6) => eOut(pr(t, at, at + d));
+function rng(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+// ---------- grain (computed once, deterministic) ----------
+const GRAIN = [];
+for (let g = 0; g < 4; g++) {
+  const c = document.createElement('canvas'); c.width = 480; c.height = 270;
+  const x = c.getContext('2d'); const im = x.createImageData(480, 270); const r = rng(77 + g * 991);
+  for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
+  x.putImageData(im, 0, 0); GRAIN.push(c);
+}
+function background(kind, frame) {
+  const dark = kind === 'night';
+  ctx.fillStyle = dark ? C.night : C.paper; ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.globalAlpha = dark ? .05 : .06; ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(GRAIN[Math.floor(frame / 4) % 4], 0, 0, W, H);
+  ctx.restore();
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * 1.05);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, dark ? 'rgba(0,0,0,.55)' : 'rgba(60,45,20,.16)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+// ---------- text ----------
+function font(size, w = 700, f = F.sans) { return `${w} ${size}px ${f}`; }
+function T(str, x, y, size, o = {}) {
+  ctx.save();
+  ctx.font = font(size, o.w ?? 700, o.f ?? F.sans);
+  ctx.fillStyle = o.c ?? C.ink; ctx.globalAlpha *= o.a ?? 1;
+  ctx.textAlign = o.al ?? 'left'; ctx.textBaseline = o.bl ?? 'alphabetic';
+  if (o.ls) ctx.letterSpacing = o.ls + 'px';
+  ctx.fillText(str, x, y);
+  const m = ctx.measureText(str).width;
+  ctx.restore();
+  return m;
+}
+function TW(str, size, w = 700, f = F.sans, ls = 0) { ctx.save(); ctx.font = font(size, w, f); if (ls) ctx.letterSpacing = ls + 'px'; const m = ctx.measureText(str).width; ctx.restore(); return m; }
+// text that rises in at time `at`
+function TA(str, x, y, size, o, t, at, d = .6) {
+  const p = E(t, at, d); if (p <= 0) return 0;
+  return T(str, x, y + (1 - p) * 22, size, { ...o, a: (o.a ?? 1) * p });
+}
+function wrap(str, maxW, size, w = 700, f = F.sans) {
+  ctx.save(); ctx.font = font(size, w, f);
+  const words = str.split(' '); const lines = []; let cur = '';
+  for (const wd of words) { const test = cur ? cur + ' ' + wd : wd; if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = wd; } else cur = test; }
+  if (cur) lines.push(cur); ctx.restore(); return lines;
+}
+function para(str, x, y, maxW, size, lh, o, t, at) {
+  const lines = wrap(str, maxW, size, o.w ?? 700, o.f ?? F.sans);
+  lines.forEach((l, i) => TA(l, x, y + i * lh, size, o, t, at + i * .12));
+  return lines.length;
+}
+// small caps label with a colored rule
+function kicker(str, x, y, col, t, at, o = {}) {
+  const p = E(t, at, .5); if (p <= 0) return;
+  ctx.save(); ctx.globalAlpha *= p;
+  ctx.fillStyle = col; ctx.fillRect(x, y - 15, 44 * p, 4);
+  T(str, x + 58, y, o.size ?? 24, { w: 700, c: o.c ?? col, ls: 3, f: F.sans });
+  ctx.restore();
+}
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function line(x1, y1, x2, y2, col, lw = 2, p = 1, dash) {
+  if (p <= 0) return; ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  if (dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(lerp(x1, x2, p), lerp(y1, y2, p)); ctx.stroke(); ctx.restore();
+}
+function arrowHead(x, y, ang, col, s = 16) {
+  ctx.save(); ctx.fillStyle = col; ctx.translate(x, y); ctx.rotate(ang);
+  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s, -s * .55); ctx.lineTo(-s, s * .55); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+// strike-through drawn over a text span
+function strike(x, y, w, col, p, lw = 6) { line(x - 6, y, x + w + 6, y - 4, col, lw, p); }
+
+// lower third: name + role, slides in at `at`, out at `at+dur`
+function lowerThird(t, at, name, role, dark, dur = 6.5) {
+  const pin = E(t, at, .55), pout = E(t, at + dur, .45);
+  const p = pin * (1 - pout); if (p <= 0) return;
+  const x = 110, y = 880;
+  const nw = TW(name, 44, 700), rw = TW(role, 26, 500);
+  const w = Math.max(nw, rw) + 70;
+  ctx.save(); ctx.globalAlpha *= p; ctx.translate((1 - pin) * -60, 0);
+  ctx.fillStyle = dark ? 'rgba(236,230,218,.96)' : C.ink; ctx.fillRect(x, y, w, 118);
+  ctx.fillStyle = C.red; ctx.fillRect(x, y, 10, 118);
+  T(name, x + 36, y + 56, 44, { c: dark ? C.ink : C.paper });
+  T(role, x + 36, y + 96, 26, { w: 500, c: dark ? '#55524b' : '#C9C2B4' });
+  ctx.restore();
+}
+function sourceTag(str, t, at, dark, x = W - 80, y = H - 50) {
+  TA(str, x, y, 22, { w: 500, c: dark ? C.nMute : C.mute, al: 'right' }, t, at);
+}
+
+// ---------- map ----------
+const SRB = [[18.845,45.816],[18.855,45.857],[18.906,45.868],[18.873,45.895],[18.906,45.916],[18.901,45.931],[18.987,45.924],[18.982,45.951],[19.048,45.963],[19.05,45.993],[19.088,46.019],[19.148,45.984],[19.263,45.981],[19.307,46.027],[19.379,46.034],[19.454,46.078],[19.499,46.109],[19.488,46.134],[19.55,46.164],[19.669,46.173],[19.79,46.129],[19.929,46.164],[20.035,46.143],[20.098,46.155],[20.138,46.137],[20.188,46.14],[20.306,46.054],[20.354,45.977],[20.482,45.913],[20.572,45.888],[20.637,45.827],[20.646,45.789],[20.7,45.736],[20.778,45.762],[20.78,45.672],[20.755,45.605],[20.8,45.531],[20.762,45.494],[20.767,45.479],[20.816,45.463],[20.981,45.333],[21.092,45.288],[21.139,45.304],[21.239,45.229],[21.406,45.2],[21.493,45.145],[21.494,45.119],[21.443,45.094],[21.422,45.031],[21.364,45.017],[21.352,44.998],[21.408,44.958],[21.516,44.934],[21.539,44.909],[21.536,44.889],[21.356,44.857],[21.343,44.832],[21.396,44.79],[21.578,44.778],[21.62,44.714],[21.657,44.688],[21.757,44.677],[21.855,44.698],[21.994,44.659],[22.045,44.569],[22.076,44.551],[22.087,44.522],[22.127,44.503],[22.185,44.515],[22.305,44.677],[22.38,44.7],[22.426,44.734],[22.484,44.724],[22.588,44.649],[22.7,44.631],[22.765,44.583],[22.742,44.552],[22.7,44.542],[22.621,44.569],[22.581,44.566],[22.548,44.512],[22.484,44.499],[22.477,44.464],[22.505,44.435],[22.523,44.375],[22.583,44.328],[22.682,44.305],[22.692,44.228],[22.649,44.214],[22.606,44.174],[22.593,44.064],[22.535,44.057],[22.504,44.02],[22.434,44.014],[22.4,43.994],[22.35,43.808],[22.389,43.758],[22.405,43.687],[22.466,43.649],[22.478,43.559],[22.519,43.474],[22.596,43.429],[22.638,43.426],[22.665,43.397],[22.733,43.382],[22.805,43.329],[22.827,43.281],[22.884,43.231],[22.981,43.199],[22.985,43.175],[22.956,43.108],[22.902,43.07],[22.884,43.037],[22.829,42.993],[22.776,42.979],[22.727,42.887],[22.666,42.872],[22.564,42.884],[22.506,42.87],[22.427,42.814],[22.483,42.734],[22.443,42.682],[22.426,42.574],[22.532,42.494],[22.509,42.405],[22.47,42.392],[22.438,42.34],[22.406,42.322],[22.308,42.319],[22.277,42.341],[22.268,42.37],[22.061,42.301],[21.929,42.335],[21.884,42.31],[21.817,42.305],[21.677,42.235],[21.482,42.247],[21.468,42.235],[21.436,42.247],[21.42,42.239],[21.43,42.216],[21.354,42.216],[21.295,42.149],[21.301,42.101],[21.289,42.09],[21.238,42.097],[21.165,42.167],[21.098,42.196],[21.004,42.142],[20.785,42.082],[20.743,41.993],[20.75,41.907],[20.703,41.85],[20.681,41.844],[20.644,41.873],[20.602,41.85],[20.567,41.873],[20.563,41.9],[20.599,41.961],[20.552,42.074],[20.549,42.124],[20.501,42.211],[20.334,42.318],[20.23,42.327],[20.219,42.371],[20.193,42.394],[20.204,42.42],[20.153,42.493],[20.065,42.547],[20.104,42.653],[20.025,42.723],[20.035,42.751],[20.076,42.773],[20.184,42.743],[20.208,42.763],[20.218,42.803],[20.345,42.828],[20.353,42.891],[20.223,42.958],[20.117,42.977],[19.96,43.079],[19.929,43.114],[19.872,43.09],[19.805,43.09],[19.761,43.109],[19.713,43.166],[19.663,43.158],[19.598,43.176],[19.512,43.241],[19.372,43.384],[19.218,43.438],[19.176,43.481],[19.175,43.51],[19.195,43.533],[19.218,43.533],[19.253,43.589],[19.301,43.588],[19.347,43.609],[19.411,43.542],[19.432,43.571],[19.489,43.564],[19.478,43.617],[19.507,43.648],[19.462,43.762],[19.359,43.842],[19.275,43.933],[19.229,43.958],[19.244,44.002],[19.287,44.013],[19.365,43.973],[19.528,43.977],[19.593,44.006],[19.619,44.036],[19.599,44.062],[19.58,44.052],[19.522,44.085],[19.466,44.152],[19.443,44.143],[19.362,44.191],[19.324,44.264],[19.157,44.294],[19.117,44.344],[19.107,44.383],[19.141,44.431],[19.13,44.518],[19.18,44.538],[19.188,44.576],[19.318,44.715],[19.377,44.864],[19.354,44.898],[19.31,44.912],[19.202,44.908],[19.186,44.927],[19.085,44.879],[19.016,44.866],[18.991,44.915],[19.018,44.926],[19.067,44.906],[19.131,44.954],[19.119,44.975],[19.087,44.977],[19.095,45.021],[19.082,45.085],[19.045,45.137],[19.137,45.146],[19.122,45.196],[19.144,45.199],[19.185,45.168],[19.226,45.162],[19.287,45.18],[19.305,45.167],[19.39,45.169],[19.408,45.203],[19.378,45.23],[19.29,45.236],[19.158,45.276],[19.104,45.299],[19.083,45.339],[18.977,45.371],[18.976,45.391],[19.031,45.415],[18.997,45.456],[19.01,45.499],[19.077,45.492],[19.105,45.513],[19.018,45.567],[18.942,45.539],[18.904,45.573],[18.912,45.619],[18.968,45.669],[18.917,45.707],[18.9,45.765],[18.845,45.816]];
+const PL = {
+  beograd: [20.457, 44.817], obrenovac: [20.200, 44.655], baric: [20.257, 44.650],
+  umka: [20.305, 44.680], kragujevac: [20.911, 44.012]
+};
+const COSL = Math.cos(44.2 * Math.PI / 180);
+function proj(ll, v) { return [W / 2 + (ll[0] - v.lon) * v.k * COSL + (v.dx || 0), H / 2 - (ll[1] - v.lat) * v.k + (v.dy || 0)]; }
+const VIEW_SRB = { lon: 20.9, lat: 44.0, k: 205 };
+const VIEW_BG = { lon: 20.34, lat: 44.735, k: 2600 };
+function viewLerp(a, b, p) { // zoom in log space
+  const k = Math.exp(lerp(Math.log(a.k), Math.log(b.k), p));
+  const q = (k - a.k) / (b.k - a.k || 1);
+  return { lon: lerp(a.lon, b.lon, clamp(q)), lat: lerp(a.lat, b.lat, clamp(q)), k, dx: lerp(a.dx || 0, b.dx || 0, p), dy: lerp(a.dy || 0, b.dy || 0, p) };
+}
+function drawSerbia(v, p = 1, dark = false) {
+  const pts = SRB.map(ll => proj(ll, v));
+  ctx.save();
+  ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath();
+  ctx.globalAlpha *= clamp(p * 1.4 - .4);
+  ctx.fillStyle = dark ? C.night2 : C.paper2; ctx.fill();
+  ctx.globalAlpha = 1;
+  let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  ctx.setLineDash([L * p, L + 10]);
+  ctx.strokeStyle = dark ? '#6d6a64' : C.ink; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+  ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
+  ctx.restore();
+}
+function grid(v, dark, a = 1) {
+  ctx.save(); ctx.globalAlpha *= .35 * a; ctx.strokeStyle = dark ? C.nLine : C.line; ctx.lineWidth = 1;
+  const step = v.k > 1000 ? .05 : .5;
+  for (let lon = 18; lon <= 24; lon += step) { const a1 = proj([lon, 40], v), b1 = proj([lon, 48], v); ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke(); }
+  for (let lat = 40; lat <= 48; lat += step) { const a1 = proj([16, lat], v), b1 = proj([25, lat], v); ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(b1[0], b1[1]); ctx.stroke(); }
+  ctx.restore();
+}
+function dot(x, y, r, col, p = 1, ring) {
+  if (p <= 0) return; ctx.save(); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r * eOut(p), 0, Math.PI * 2); ctx.fill();
+  if (ring) { ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.globalAlpha *= .5; ctx.beginPath(); ctx.arc(x, y, r * 2.1 * eOut(p), 0, Math.PI * 2); ctx.stroke(); }
+  ctx.restore();
+}
+function place(name, ll, v, t, at, o = {}) {
+  const [x, y] = proj(ll, v); const p = E(t, at, .5);
+  dot(x, y, o.r ?? 9, o.col ?? C.ink, p, o.ring);
+  if (o.label !== false) TA(name, x + (o.lx ?? 20), y + (o.ly ?? 9), o.size ?? 30, { w: o.w ?? 700, c: o.tc ?? o.col ?? C.ink, al: o.al ?? 'left' }, t, at + .1);
+  return [x, y];
+}
+
+// ---------- plant schematic (šematski prikaz, nije stvarni plan) ----------
+const PLANT = (() => {
+  const A = { x: 520, y: 300, w: 560, h: 520, label: 'BLOK A' };
+  const B = { x: 1180, y: 300, w: 480, h: 520, label: 'BLOK B' };
+  const r = rng(5);
+  const bld = [];
+  const mk = (blk, id, x, y, w, h) => bld.push({ blk, id, x: blk.x + x, y: blk.y + y, w, h });
+  mk(A, 'T3', 210, 200, 150, 110); mk(A, 'a1', 50, 60, 120, 90); mk(A, 'a2', 230, 50, 160, 80);
+  mk(A, 'a3', 420, 90, 100, 140); mk(A, 'a4', 60, 330, 170, 120); mk(A, 'a5', 400, 330, 120, 140); mk(A, 'a6', 50, 190, 110, 100);
+  mk(B, 'b1', 50, 60, 160, 110); mk(B, 'b2', 260, 70, 170, 100); mk(B, 'b3', 60, 240, 140, 160); mk(B, 'b4', 260, 230, 170, 120); mk(B, 'b5', 260, 390, 170, 90);
+  // chain order in block A, outward from T3
+  const order = ['T3', 'a2', 'a6', 'a5', 'a1', 'a3', 'a4'];
+  return { A, B, bld, order };
+})();
+function drawPlant(t, o) {
+  const { A, B, bld, order } = PLANT;
+  const ink = C.nInk, dim = '#4a4c50';
+  ctx.save();
+  // blocks
+  for (const blk of [A, B]) {
+    const isA = blk === A;
+    const alarm = isA ? o.alarmA : o.alarmB;
+    ctx.setLineDash([14, 10]); ctx.lineWidth = 3;
+    ctx.strokeStyle = alarm > 0 ? (isA ? C.red : C.amber) : dim;
+    ctx.strokeRect(blk.x, blk.y, blk.w, blk.h); ctx.setLineDash([]);
+    T(blk.label, blk.x, blk.y - 22, 34, { c: alarm > 0 ? (isA ? C.red : C.amber) : C.nMute, ls: 4 });
+  }
+  // buildings
+  for (const b of bld) {
+    const idx = order.indexOf(b.id);
+    let hot = 0;
+    if (b.blk === A) {
+      if (b.id === 'T3') hot = o.t3 ?? 0;
+      if (idx > 0 && o.chainAt != null) hot = Math.max(hot, E(t, o.chainAt + idx * .55, .25));
+    }
+    ctx.fillStyle = hot > 0 ? `rgba(195,52,29,${.25 + .6 * hot})` : 'rgba(236,230,218,.06)';
+    ctx.fillRect(b.x, b.y, b.w, b.h);
+    ctx.strokeStyle = hot > 0 ? C.red : '#77736c'; ctx.lineWidth = 2.5; ctx.strokeRect(b.x, b.y, b.w, b.h);
+    if (b.blk === B && o.alarmB > 0) {
+      const pulse = .5 + .5 * Math.sin(t * 5);
+      ctx.fillStyle = `rgba(195,142,18,${.12 + .25 * pulse * o.alarmB})`; ctx.fillRect(b.x, b.y, b.w, b.h);
+    }
+    if (b.id === 'T3') T('T3', b.x + b.w / 2, b.y + b.h / 2 + 14, 40, { al: 'center', c: hot > 0 ? '#fff' : ink, f: F.mono });
+  }
+  // shock rings from each detonation
+  if (o.chainAt != null) {
+    order.forEach((id, i) => {
+      const b = bld.find(q => q.id === id); const at = o.chainAt + i * .55 - (i === 0 ? .55 : 0);
+      const p = pr(t, at, at + 1.6); if (p <= 0 || p >= 1) return;
+      ctx.strokeStyle = `rgba(195,52,29,${1 - p})`; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(b.x + b.w / 2, b.y + b.h / 2, 30 + p * 260, 0, Math.PI * 2); ctx.stroke();
+    });
+  }
+  ctx.restore();
+}
+
+// tally marks (one stroke per person)
+function tally(x, y, n, h, col, t, at, gap = 26, step = .06) {
+  for (let i = 0; i < n; i++) {
+    const p = E(t, at + i * step, .3); if (p <= 0) continue;
+    const xx = x + i * gap + Math.floor(i / 5) * 18;
+    line(xx, y, xx, y - h * p, col, 9, 1);
+  }
+  return n * gap + Math.floor((n - 1) / 5) * 18;
+}
+
+// ---------- timeline (scene 6/7) ----------
+const TL = { x0: 170, x1: 1750, y0: 560, a: 1935, b: 2030 };
+const tlx = yr => lerp(TL.x0, TL.x1, (yr - TL.a) / (TL.b - TL.a));
+
+// ------------------------------------------------------------------
+// SCENES  (a, b = sekunde u voiceoveru)
+// ------------------------------------------------------------------
+const S = [];
+const scene = (a, bg, fn) => S.push({ a, bg, fn });
+
+// 1 — HOOK: 1996 / 2006 / 2026
+scene(0, 'night', t => {
+  const dim = 1 - .6 * E(t, 9.5, .6);
+  const rows = [
+    { yr: '1996', n: 2, word: '2 poginula', at: 0, nAt: 2.2, y: 290, col: C.nInk },
+    { yr: '2006', n: 3, word: '3 poginula', at: 3.7, nAt: 5.3, y: 490, col: C.nInk },
+    { yr: '2026', n: 11, word: '11 poginulih', at: 6.6, nAt: 8.2, y: 690, col: C.red }
+  ];
+  ctx.save(); ctx.globalAlpha = dim;
+  for (const r of rows) {
+    TA(r.yr, 260, r.y, 150, { f: F.disp, w: 800, c: r.col }, t, r.at, .5);
+    const tw = tally(760, r.y, r.n, 112, r.col, t, r.nAt, 30, .05);
+    TA(r.word, 760 + tw + 40, r.y - 34, 46, { w: 600, c: r.col }, t, r.nAt + .25);
+  }
+  ctx.restore();
+  TA('Ista fabrika.', W / 2, 900, 76, { al: 'center', w: 800, f: F.disp, c: C.nInk }, t, 9.6);
+  TA('Zašto se ovo stalno ponavlja?', W / 2, 990, 50, { al: 'center', w: 500, c: '#d9a090' }, t, 11.1);
+});
+
+// 2 — BARIČ 03:14 / KRAGUJEVAC 09:45
+scene(13.3, 'night', t => {
+  line(W / 2, 170, W / 2, 900, C.nLine, 2, E(t, 13.4, 1));
+  // left
+  TA('BARIČ', W / 4, 300, 40, { al: 'center', c: C.nMute, ls: 8 }, t, 13.4);
+  TA('03:14', W / 4, 520, 210, { al: 'center', f: F.mono, w: 700, c: C.red }, t, 13.5);
+  TA('serija eksplozija', W / 4, 610, 38, { al: 'center', w: 500, c: C.nInk }, t, 13.8);
+  // gap
+  const pg = E(t, 14.4, .8);
+  if (pg > 0) {
+    ctx.save(); ctx.globalAlpha = pg;
+    rrect(W / 2 - 150, 700, 300, 74, 37); ctx.fillStyle = C.nInk; ctx.fill();
+    T('+6 h 31 min', W / 2, 750, 38, { al: 'center', f: F.mono, c: C.night });
+    ctx.restore();
+  }
+  // right
+  TA('KRAGUJEVAC', 3 * W / 4, 300, 40, { al: 'center', c: C.nMute, ls: 8 }, t, 20.0);
+  TA('09:45', 3 * W / 4, 520, 210, { al: 'center', f: F.mono, w: 700, c: C.amber }, t, 16.0);
+  TA('požar u još jednoj državnoj fabrici', 3 * W / 4, 610, 38, { al: 'center', w: 500, c: C.nInk }, t, 16.7);
+});
+
+// 3 — dve izjave
+scene(20.7, 'paper', t => {
+  const fade = 1 - .7 * E(t, 30.4, .6);
+  const card = (x, at, head, body, acc) => {
+    const p = E(t, at, .6); if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = p * fade; ctx.translate(0, (1 - p) * 30);
+    ctx.fillStyle = '#F6F2EA'; ctx.fillRect(x, 190, 760, 340);
+    ctx.fillStyle = acc; ctx.fillRect(x, 190, 760, 12);
+    T(head, x + 50, 280, 28, { c: acc, ls: 3 });
+    wrap(body, 660, 62, 700, F.serif).forEach((l, i) => T(l, x + 50, 390 + i * 76, 62, { f: F.serif, w: 700 }));
+    ctx.restore();
+  };
+  card(160, 20.8, 'MINISTAR ODBRANE', '„Diverzija se ne isključuje."', C.red);
+  card(1000, 24.6, 'VOJNOBEZBEDNOSNA AGENCIJA', '„Nema pokazatelja da su događaji povezani."', C.ink);
+  // činjenice / nagađanja
+  const p = E(t, 30.4, .6);
+  if (p > 0) {
+    TA('Sve što se zna,', W / 2, 760, 54, { al: 'center', w: 600 }, t, 30.6);
+    TA('sat po sat.', W / 2, 830, 54, { al: 'center', w: 800 }, t, 33.0);
+    TA('Činjenice', W / 2 - 40, 960, 64, { al: 'right', w: 800, c: C.green }, t, 34.6);
+    TA('nagađanja', W / 2 + 40, 960, 64, { al: 'left', w: 800, c: C.mute }, t, 35.4);
+    line(W / 2 + 18, 905, W / 2 - 18, 985, C.ink, 5, E(t, 34.9, .4));
+  }
+});
+
+// 4 — pravila: potvrđeno / tvrdnje / nepoznato
+scene(36.4, 'paper', t => {
+  TA('Pravilo ovog videa', 160, 190, 40, { w: 600, c: C.mute }, t, 36.6);
+  const cards = [
+    { h: 'POTVRĐENO', s: 'iznosimo kao činjenicu', c: C.green, at: 38.3, icon: 'check' },
+    { h: 'TVRDNJE', s: 'uvek sa imenom izvora', c: C.amber, at: 41.4, icon: 'quote' },
+    { h: 'NEPOZNATO', s: 'ostaje otvoreno pitanje', c: C.mute, at: 44.8, icon: 'q' }
+  ];
+  const dim = 1 - .75 * E(t, 48.8, .6);
+  cards.forEach((k, i) => {
+    const x = 160 + i * 540, p = E(t, k.at, .6); if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = p * dim; ctx.translate(0, (1 - p) * 40);
+    ctx.fillStyle = '#F6F2EA'; ctx.fillRect(x, 250, 500, 420);
+    ctx.fillStyle = k.c; ctx.fillRect(x, 250, 500, 14);
+    // icon
+    ctx.strokeStyle = k.c; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const cx = x + 90, cy = 380;
+    if (k.icon === 'check') { ctx.beginPath(); ctx.moveTo(cx - 34, cy); ctx.lineTo(cx - 8, cy + 28); ctx.lineTo(cx + 40, cy - 32); ctx.stroke(); }
+    if (k.icon === 'quote') T('„', cx - 30, cy + 70, 170, { f: F.serif, c: k.c });
+    if (k.icon === 'q') T('?', cx, cy + 34, 110, { al: 'center', c: k.c, w: 800 });
+    T(k.h, x + 50, 530, 54, { c: k.c, w: 800 });
+    T(k.s, x + 50, 600, 34, { w: 500, c: C.ink });
+    ctx.restore();
+  });
+  const p2 = E(t, 48.8, .6);
+  if (p2 > 0) {
+    const w1 = TW('Posle tragedije, najlakše je ', 64, 700);
+    const w2 = TW('izmisliti krivca.', 64, 800);
+    const x0 = W / 2 - (w1 + w2) / 2;
+    TA('Posle tragedije, najlakše je ', x0, 850, 64, { w: 700 }, t, 48.9);
+    TA('izmisliti krivca.', x0 + w1, 850, 64, { w: 800, c: C.red }, t, 50.3);
+    strike(x0 + w1, 830, w2, C.ink, E(t, 52.6, .45), 7);
+    TA('Mi to nećemo da radimo.', W / 2, 960, 46, { al: 'center', w: 600, c: C.mute }, t, 52.8);
+  }
+});
+
+// 5 — mapa: Barič
+scene(54.5, 'paper', t => {
+  const z = eIO(pr(t, 55.2, 57.6));
+  const v = viewLerp({ ...VIEW_SRB }, { ...VIEW_BG }, z);
+  grid(v, false, 1);
+  drawSerbia(v, E(t, 54.5, 1.4));
+  const pinA = 1 - E(t, 55.6, .4);
+  if (pinA > 0) { ctx.save(); ctx.globalAlpha = pinA; const q = proj(PL.baric, v); dot(q[0], q[1], 12, C.red, E(t, 54.8, .4), true); T('Barič', q[0] + 24, q[1] + 10, 36, { c: C.red }); ctx.restore(); }
+  if (z > .98) {
+    const b = place('Beograd', PL.beograd, v, t, 57.0, { r: 12, size: 40 });
+    place('Obrenovac', PL.obrenovac, v, t, 56.2, { r: 9, size: 32, al: 'right', lx: -22, col: C.mute });
+    const q = place('Barič', PL.baric, v, t, 55.6, { r: 14, col: C.red, size: 44, ly: 52, lx: -10, ring: true });
+    // 27 km
+    const pd = E(t, 57.2, 1);
+    line(q[0], q[1], b[0], b[1], C.ink, 3, pd, [10, 10]);
+    if (pd > .6) { const mx = (q[0] + b[0]) / 2, my = (q[1] + b[1]) / 2; ctx.save(); ctx.globalAlpha = E(t, 57.8, .4); rrect(mx - 100, my - 70, 200, 64, 32); ctx.fillStyle = C.ink; ctx.fill(); T('~27 km', mx, my - 26, 34, { al: 'center', c: C.paper, f: F.mono }); ctx.restore(); }
+    // plant card
+    const pc = E(t, 59.9, .6);
+    if (pc > 0) {
+      ctx.save(); ctx.globalAlpha = pc; ctx.translate(0, (1 - pc) * 30);
+      const x = 1060, y = 680;
+      ctx.fillStyle = C.ink; ctx.fillRect(x, y, 720, 250);
+      ctx.fillStyle = C.red; ctx.fillRect(x, y, 12, 250);
+      T('„PRVA ISKRA – NAMENSKA"', x + 48, y + 80, 44, { c: C.paper, w: 800 });
+      T('Barič, opština Obrenovac', x + 48, y + 135, 30, { c: '#C9C2B4', w: 500 });
+      ctx.restore();
+      TA('deo državne namenske industrije', x + 48, y + 200, 30, { c: '#F0B5A8', w: 600 }, t, 62.8);
+    }
+    // mala mapa Srbije
+    const pi = E(t, 57.6, .6);
+    if (pi > 0) {
+      ctx.save(); ctx.globalAlpha = pi;
+      const iv = { lon: 20.9, lat: 44.0, k: 62, dx: 1700 - W / 2, dy: 230 - H / 2 };
+      drawSerbia(iv, 1); const m = proj(PL.baric, iv); dot(m[0], m[1], 7, C.red, 1);
+      ctx.restore();
+    }
+  }
+  sourceTag('šematski prikaz', t, 54.6, false);
+});
+
+// 6/7 — vremenska linija fabrike i nesreće
+scene(64.7, 'paper', t => {
+  const { x0, x1, y0 } = TL;
+  line(x0, y0, x1, y0, C.ink, 4, E(t, 64.8, 1.4));
+  // decade ticks
+  for (let yr = 1940; yr <= 2020; yr += 10) {
+    const x = tlx(yr), p = E(t, 64.9 + (yr - 1940) / 120, .4);
+    line(x, y0 - 10, x, y0 + 10, C.ink, 2, p);
+    TA(String(yr), x, y0 + 52, 24, { al: 'center', w: 500, c: C.mute, f: F.mono }, t, 64.9 + (yr - 1940) / 120);
+  }
+  const shift = E(t, 79.4, .8); // gornje oznake se povlače kada krenu nesreće
+  const up = (yr, at, title, sub, row) => {
+    const x = tlx(yr), p = E(t, at, .5); if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = 1 - .55 * shift;
+    const yy = y0 - 120 - row * 150;
+    line(x, y0, x, yy + 18, C.ink, 2, p);
+    dot(x, y0, 11, C.ink, p);
+    TA(title, x - 6, yy - 30, 48, { w: 800, f: F.disp }, t, at);
+    TA(sub, x - 6, yy + 6, 26, { w: 500, c: C.mute }, t, at + .2);
+    ctx.restore();
+  };
+  up(1939, 65.8, '1939', 'osnovana', 1);
+  up(1946, 69.2, '1946', 'počinje proizvodnja eksploziva', 0);
+  up(1999, 76.7, '1999', 'teško oštećena u NATO bombardovanju', 1);
+  // šta proizvodi
+  const pv = E(t, 70.4, .6) * (1 - E(t, 79.4, .5));
+  if (pv > 0) {
+    ctx.save(); ctx.globalAlpha = pv;
+    T('vojni i civilni eksplozivi', 300, 760, 40, { w: 700 });
+    line(830, 746, 940, 746, C.ink, 4, 1); arrowHead(950, 746, 0, C.ink);
+    T('druge državne fabrike municije', 980, 760, 40, { w: 700, c: C.red });
+    ctx.restore();
+  }
+  // nesreće
+  TA('NESREĆE', x0, 180, 30, { c: C.red, ls: 6 }, t, 79.8);
+  const acc = [
+    { yr: 1952, at: 83.9 }, { yr: 1976, at: 85.1 }, { yr: 1978, at: 86.5 }, { yr: 1987, at: 88.1, span: true }
+  ];
+  acc.forEach(a => {
+    const x = tlx(a.yr), p = E(t, a.at, .4);
+    if (a.span) { ctx.save(); ctx.globalAlpha = p * .45; ctx.fillStyle = C.red; ctx.fillRect(tlx(1985), y0 - 14, tlx(1989) - tlx(1985), 28); ctx.restore(); TA('kraj 80-ih', x, y0 + 100, 26, { al: 'center', c: C.red, w: 600 }, t, a.at); }
+    else { dot(x, y0, 14, C.red, p); TA(String(a.yr), x + (a.yr === 1976 ? -14 : a.yr === 1978 ? 14 : 0), y0 + 100, 26, { al: a.yr === 1976 ? 'right' : a.yr === 1978 ? 'left' : 'center', c: C.red, w: 700, f: F.mono }, t, a.at); }
+  });
+  const big = (yr, at, date, txt, n, side) => {
+    const x = tlx(yr), p = E(t, at, .5); if (p <= 0) return;
+    dot(x, y0, 22, C.red, p, true);
+    line(x, y0 + 30, x, y0 + 250, C.red, 3, p);
+    const al = side < 0 ? 'right' : 'left', tx = x + side * 22;
+    TA(date, tx, y0 + 200, 34, { al, w: 800, c: C.red }, t, at + .1);
+    TA(txt, tx, y0 + 245, 28, { al, w: 600 }, t, at + .3);
+    tally(side < 0 ? tx - n * 26 + 8 : tx + 8, y0 + 320, n, 44, C.red, t, at + 2.1, 26, .1);
+  };
+  big(1996, 89.3, '21. jun 1996.', '2 poginula radnika', 2, -1);
+  big(2006, 93.3, '29. maj 2006.', '3 poginula radnika', 3, 1);
+  // 2026
+  const p26 = E(t, 102.8, .5);
+  if (p26 > 0) {
+    const x = tlx(2026), pulse = .5 + .5 * Math.sin((t - 102.8) * 6);
+    dot(x, y0, 22 + 6 * pulse, C.red, p26, true);
+    TA('2026', x, y0 - 60, 46, { al: 'center', w: 800, c: C.red, f: F.disp }, t, 102.8);
+    TA('uzrok?', x - 20, y0 + 120, 34, { al: 'center', w: 700, c: C.red }, t, 104.6);
+  }
+  TA('Ovo nije fabrika u kojoj se nikada ništa nije desilo.', W / 2, 1000, 44, { al: 'center', w: 600, c: C.ink }, t, 98.7);
+});
+
+// 8 — 03:14, Blok A, T3, lančana reakcija
+scene(105.9, 'night', t => {
+  // datum + sat
+  const mv = eIO(pr(t, 112.3, 113.1));
+  const cx = lerp(W / 2, 330, mv), cy = lerp(560, 150, mv), cs = lerp(260, 72, mv);
+  TA('SUBOTA, 12. DECEMBAR 2026.', lerp(W / 2, 330, mv), lerp(330, 84, mv), lerp(40, 22, mv), { al: 'center', c: C.nMute, ls: 5 }, t, 106.2);
+  const pc = E(t, 108.6, .4);
+  if (pc > 0) {
+    const sec = Math.max(0, Math.floor(t - 108.6));
+    const mm = 14 + Math.floor(sec / 60), ss = sec % 60;
+    ctx.save(); ctx.globalAlpha = pc;
+    T(`03:${String(mm).padStart(2, '0')}`, cx, cy + cs * .35, cs, { al: 'center', f: F.mono, c: C.red });
+    T(`:${String(ss).padStart(2, '0')}`, cx + TW('03:14', cs, 700, F.mono) / 2 + 6, cy + cs * .35, cs * .38, { f: F.mono, c: '#7d4135' });
+    ctx.restore();
+  }
+  TA('dojava o eksploziji', W / 2, 760, 40, { al: 'center', w: 500, c: C.nInk, a: 1 - mv }, t, 111.1);
+  // plant
+  const pp = E(t, 112.6, .7);
+  if (pp > 0) {
+    ctx.save(); ctx.globalAlpha = pp; ctx.translate(-60, 90);
+    drawPlant(t, { alarmA: E(t, 112.9, .3), alarmB: 0, t3: E(t, 119.2, .4), chainAt: 122.4 });
+    ctx.restore();
+    // T3 label
+    const pl = E(t, 119.4, .5);
+    if (pl > 0) { const b = PLANT.bld[0]; ctx.save(); ctx.globalAlpha = pl; const by = b.y + 90 + b.h / 2; line(b.x - 60, by, 430, by, C.nInk, 2, 1); T('objekat T3', 410, by - 8, 36, { al: 'right', c: C.nInk, w: 800 }); T('sušenje eksploziva', 410, by + 34, 30, { al: 'right', c: C.nMute, w: 500 }); ctx.restore(); }
+    TA('lančana reakcija', 460, 980, 44, { w: 800, c: C.red }, t, 123.6);
+  }
+  lowerThird(t, 114.8, 'Stanoje Biočanin', 'direktor fabrike „Prva iskra"', true, 4.4);
+  sourceTag('šematski prikaz, nije stvarni plan fabrike', t, 113, true, W - 60, H - 36);
+});
+
+// 9 — čulo se u Beogradu; 60+ ekipa
+scene(126.2, 'night', t => {
+  const v = { ...VIEW_BG, lon: 20.36, lat: 44.74, k: 2300 };
+  grid(v, true, 1);
+  const q = proj(PL.baric, v);
+  // zvučni talasi
+  for (let i = 0; i < 6; i++) {
+    const ph = ((t - 126.3) * .45 + i / 6) % 1; if (t < 126.3) break;
+    ctx.save(); ctx.strokeStyle = `rgba(195,52,29,${.55 * (1 - ph)})`; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(q[0], q[1], 40 + ph * 900, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+  }
+  place('Barič', PL.baric, v, t, 126.3, { r: 16, col: C.red, size: 46, lx: -14, ly: 60 });
+  place('Beograd', PL.beograd, v, t, 127.6, { r: 11, col: C.nInk, size: 40 });
+  place('Obrenovac', PL.obrenovac, v, t, 130.2, { r: 9, col: C.nInk, size: 34, al: 'right', lx: -22 });
+  place('Umka', PL.umka, v, t, 131.8, { r: 9, col: C.nInk, size: 34, ly: -18 });
+  TA('Detonacije su se čule u velikom delu Beograda', 120, 140, 44, { w: 700, c: C.nInk }, t, 126.4);
+  // ekipe
+  const pe = E(t, 132.9, .6);
+  if (pe > 0) {
+    ctx.save(); ctx.globalAlpha = pe;
+    ctx.fillStyle = 'rgba(18,19,21,.9)'; ctx.fillRect(1180, 640, 640, 340);
+    const n = Math.round(60 * eOut(pr(t, 133.0, 134.6)));
+    T(`${n}+`, 1230, 800, 140, { f: F.disp, w: 800, c: C.nInk });
+    T('ekipa na terenu', 1520, 790, 36, { w: 600, c: C.nInk });
+    ctx.restore();
+    ['vatrogasci', 'spasioci', 'policija', 'hitna pomoć'].forEach((s, i) => TA(s, 1230 + (i % 2) * 280, 880 + Math.floor(i / 2) * 50, 32, { w: 500, c: '#d9a090' }, t, 135.8 + i * .7));
+  }
+  sourceTag('šematski prikaz', t, 126.3, true);
+});
+
+// 10a — Blok B
+scene(139.1, 'night', t => {
+  ctx.save(); ctx.translate(-60, 60);
+  drawPlant(t, { alarmA: 1, alarmB: E(t, 141.5, .5), t3: 1, chainAt: -100 });
+  ctx.restore();
+  TA('Problem nije bio samo Blok A.', 120, 140, 48, { w: 700, c: C.nInk }, t, 139.2);
+  const pb = E(t, 144.2, .6);
+  if (pb > 0) {
+    ctx.save(); ctx.globalAlpha = pb;
+    const x = 1180 - 60 + 20, y = 920;
+    ctx.fillStyle = C.amber; ctx.fillRect(x, y, 620, 96);
+    T('BLOK B: velike količine eksploziva', x + 28, y + 60, 32, { c: C.night, w: 800 });
+    ctx.restore();
+  }
+  lowerThird(t, 141.5, 'Luka Čaušić', 'načelnik Sektora za vanredne situacije MUP-a', true, 5.5);
+  sourceTag('šematski prikaz', t, 139.2, true);
+});
+
+// 10b — evakuacija
+scene(148.0, 'paper', t => {
+  const v = { ...VIEW_BG, lon: 20.31, lat: 44.72, k: 3400 };
+  grid(v, false, 1);
+  const q = proj(PL.baric, v);
+  // evakuacione strelice
+  for (let i = 0; i < 10; i++) {
+    const ang = i / 10 * Math.PI * 2 + .2, p = E(t, 151.6 + i * .08, .9);
+    if (p <= 0) continue;
+    const r0 = 70, r1 = 70 + 230 * p;
+    const x1 = q[0] + Math.cos(ang) * r0, y1 = q[1] + Math.sin(ang) * r0, x2 = q[0] + Math.cos(ang) * r1, y2 = q[1] + Math.sin(ang) * r1;
+    line(x1, y1, x2, y2, C.ink, 5, 1); arrowHead(x2, y2, ang, C.ink, 20);
+  }
+  ctx.save(); ctx.globalAlpha = E(t, 148.2, .5); ctx.fillStyle = 'rgba(195,52,29,.18)'; ctx.beginPath(); ctx.arc(q[0], q[1], 70, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  place('Barič', PL.baric, v, t, 148.2, { r: 14, col: C.red, size: 46, lx: -60, ly: 120 });
+  TA('EVAKUACIJA CELOG BARIČA', 120, 150, 54, { w: 800, c: C.red }, t, 151.6);
+  const tag = (txt, sub, x, y, at) => {
+    const p = E(t, at, .6); if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = p; ctx.translate(0, (1 - p) * 20);
+    ctx.fillStyle = C.ink; ctx.fillRect(x, y, 580, 120);
+    T(txt, x + 30, y + 52, 34, { c: C.paper, w: 800 }); T(sub, x + 30, y + 94, 28, { c: '#C9C2B4', w: 500 });
+    ctx.restore();
+  };
+  tag('Obrenovac', 'proglašena vanredna situacija', 1220, 640, 153.8);
+  tag('Grad Beograd', 'smeštaj za evakuisane', 1220, 790, 156.7);
+  lowerThird(t, 148.1, 'Ivica Dačić', 'potpredsednik Vlade u tehničkom mandatu', false, 5.2);
+  sourceTag('šematski prikaz', t, 148.2, false);
+});
+
+// 11a — žrtve
+scene(159.6, 'night', t => {
+  const out = 1 - E(t, 166.4, .6) * .0;
+  TA('11', 520, 560, 380, { al: 'center', f: F.disp, w: 800, c: C.nInk }, t, 159.8, 1.2);
+  TA('poginulih', 520, 650, 52, { al: 'center', w: 600, c: C.nInk }, t, 160.4);
+  TA('među njima i jedan vatrogasac', 520, 720, 34, { al: 'center', w: 500, c: C.nMute }, t, 162.2);
+  TA('1.600+', 1350, 560, 260, { al: 'center', f: F.disp, w: 800, c: C.nInk }, t, 164.0, 1.2);
+  TA('povređenih', 1350, 650, 52, { al: 'center', w: 600, c: C.nInk }, t, 164.4);
+  // raspon izvora
+  const pr1 = E(t, 166.6, .6);
+  if (pr1 > 0) {
+    ctx.save(); ctx.globalAlpha = pr1;
+    const x0 = 360, x1 = 1560, y = 880;
+    const X = v => lerp(x0, x1, (v - 1300) / (1850 - 1300));
+    line(x0, y, x1, y, C.nLine, 6, 1);
+    T('brojke povređenih se razlikuju po izvorima', W / 2, 820, 30, { al: 'center', w: 500, c: C.nMute });
+    ctx.restore();
+    const m = (v, lab, sub, at) => { const p = E(t, at, .5); if (p <= 0) return; dot(X(v), 880, 14, C.amber, p); TA(lab, X(v), 950, 34, { al: 'center', f: F.mono, c: C.nInk }, t, at); TA(sub, X(v), 995, 24, { al: 'center', w: 500, c: C.nMute }, t, at + .2); };
+    m(1400, '~1.400', 'Ministarstvo zdravlja, podne', 172.2);
+    m(1642, '1.642', 'do 14 h', 174.0);
+    m(1770, '1.700+', 'kasniji izveštaji', 176.0);
+    if (t > 176.4) { ctx.save(); ctx.globalAlpha = E(t, 176.4, .6) * .5; ctx.fillStyle = C.amber; ctx.fillRect(X(1400), y - 3, X(1770) - X(1400), 6); ctx.restore(); }
+  }
+});
+// 11b — deca
+scene(179.2, 'night', t => {
+  TA('~60', W / 2, 560, 300, { al: 'center', f: F.disp, w: 800, c: C.nInk }, t, 179.4, 1);
+  TA('dece zbrinuto u Dečjoj klinici u Tiršovoj', W / 2, 670, 48, { al: 'center', w: 600, c: C.nInk }, t, 180.3);
+});
+// 11c — dani žalosti
+scene(183.0, 'night', t => {
+  const p = E(t, 183.2, 1.2);
+  line(W / 2 - 300, 420, W / 2 + 300, 420, C.nInk, 3, p);
+  TA('DANI ŽALOSTI', W / 2, 540, 90, { al: 'center', w: 800, f: F.disp, c: C.nInk, ls: 6 }, t, 184.0, 1);
+  TA('13 — 15. decembar 2026.', W / 2, 630, 46, { al: 'center', w: 500, c: C.nMute, f: F.mono }, t, 187.6, 1);
+  line(W / 2 - 300, 700, W / 2 + 300, 700, C.nInk, 3, p);
+});
+
+// 12a — Kragujevac na mapi
+scene(190.3, 'paper', t => {
+  const v = { ...VIEW_SRB, lon: 20.55, lat: 44.0, k: 250 };
+  grid(v, false, 1);
+  drawSerbia(v, 1);
+  const b = place('Barič', PL.baric, v, t, 190.4, { r: 13, col: C.red, size: 40, al: 'right', lx: -24 });
+  const k = proj(PL.kragujevac, v);
+  const pl = E(t, 194.0, 1.2);
+  line(b[0], b[1], k[0], k[1], C.ink, 4, pl, [12, 10]);
+  place('Kragujevac', PL.kragujevac, v, t, 195.0, { r: 13, col: C.amber, tc: C.ink, size: 40 });
+  const chip = (txt, x, y, col, at) => { const p = E(t, at, .5); if (p <= 0) return; ctx.save(); ctx.globalAlpha = p; const w = TW(txt, 40, 700, F.mono) + 50; rrect(x - w / 2, y - 48, w, 70, 35); ctx.fillStyle = col; ctx.fill(); T(txt, x, y, 40, { al: 'center', f: F.mono, c: '#fff' }); ctx.restore(); };
+  chip('03:14', b[0] - 90, b[1] - 50, C.red, 190.6);
+  chip('09:45', k[0] + 100, k[1] - 50, C.amber, 195.2);
+  const mx = (b[0] + k[0]) / 2, my = (b[1] + k[1]) / 2;
+  TA('+6 h 31 min', mx + 40, my, 36, { f: F.mono, c: C.ink }, t, 195.6);
+  const pc = E(t, 197.7, .6);
+  if (pc > 0) {
+    ctx.save(); ctx.globalAlpha = pc; ctx.translate(0, (1 - pc) * 30);
+    ctx.fillStyle = C.ink; ctx.fillRect(1180, 700, 640, 200); ctx.fillStyle = C.amber; ctx.fillRect(1180, 700, 12, 200);
+    T('„ZASTAVA TERVO"', 1220, 780, 46, { c: C.paper, w: 800 }); T('POŽAR', 1220, 850, 40, { c: C.amber, w: 800, ls: 4 });
+    ctx.restore();
+  }
+  sourceTag('šematski prikaz', t, 190.4, false);
+});
+
+// 12b — ispravka
+scene(200.4, 'paper', t => {
+  const p = E(t, 200.5, .5);
+  ctx.save(); ctx.globalAlpha = p;
+  ctx.fillStyle = C.red; ctx.fillRect(160, 150, 420, 84);
+  T('ISPRAVKA', 190, 210, 50, { c: '#fff', w: 800, ls: 6 });
+  ctx.restore();
+  TA('Jutros je kružilo mnogo pogrešnih informacija.', 160, 320, 40, { w: 500, c: C.mute }, t, 202.4);
+  const s1 = 'Eksplozija u „Zastava oružju"';
+  const w1 = TA(s1, 160, 460, 80, { w: 800 }, t, 205.7);
+  if (w1) strike(160, 432, w1, C.red, E(t, 207.4, .5), 9);
+  TA('Ministarstvo odbrane: izričito demantovano', 160, 550, 40, { w: 600, c: C.red }, t, 209.7);
+  const items = [
+    ['„Zastava oružje" radi normalno', 212.5],
+    ['direktor najavio akciju davanja krvi za Barič', 215.1]
+  ];
+  items.forEach(([s, at], i) => {
+    const pp = E(t, at, .5); if (pp <= 0) return;
+    ctx.save(); ctx.globalAlpha = pp; ctx.strokeStyle = C.green; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    const y = 700 + i * 110; ctx.beginPath(); ctx.moveTo(168, y - 18); ctx.lineTo(186, y); ctx.lineTo(220, y - 40); ctx.stroke(); ctx.restore();
+    TA(s, 260, 700 + i * 110, 50, { w: 700 }, t, at);
+  });
+});
+
+// 13 — požar u brojkama
+scene(219.1, 'paper', t => {
+  TA('„Zastava Tervo", Kragujevac', 120, 140, 48, { w: 800 }, t, 219.2);
+  TA('stara lakirnica, u rekonstrukciji', 120, 200, 36, { w: 500, c: C.mute }, t, 220.4);
+  // površina
+  const S0 = 500, x = 140, y = 290;
+  const pa = E(t, 222.3, .8);
+  if (pa > 0) {
+    ctx.save(); ctx.globalAlpha = pa; ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.setLineDash([S0 * 4 * pa, 9999]);
+    ctx.strokeRect(x, y, S0, S0); ctx.restore();
+    TA('~2.000 m²  objekat', x, y + S0 + 60, 36, { f: F.mono, w: 700 }, t, 222.8);
+  }
+  const s3 = S0 * Math.sqrt(300 / 2000) * E(t, 226.3, .8);
+  if (s3 > 0) { ctx.fillStyle = 'rgba(195,52,29,.85)'; ctx.fillRect(x, y + S0 - s3, s3, s3); TA('~300 m² zahvaćeno', x + S0 + 24, y + S0 - 24, 30, { f: F.mono, c: C.red }, t, 226.6); }
+  // činjenice
+  const rows = [
+    ['8 vozila · 20 vatrogasaca', C.ink, 228.7],
+    ['0 povređenih', C.green, 232.7],
+    ['0 eksplozija', C.green, 234.2],
+    ['pogon nije u proizvodnji (Ministarstvo odbrane)', C.ink, 235.9],
+    ['ugašen oko 16:00', C.ink, 239.8],
+    ['uzrok: nepoznat', C.red, 242.7]
+  ];
+  rows.forEach(([s, col, at], i) => {
+    const yy = 340 + i * 105;
+    const pp = E(t, at, .5); if (pp > 0) line(800, yy + 30, 1800, yy + 30, C.line, 2, pp);
+    TA(s, 800, yy, i === 1 || i === 2 ? 56 : 42, { w: i === 1 || i === 2 ? 800 : 600, c: col }, t, at);
+  });
+});
+
+// 14 — poređenje
+scene(245.8, 'paper', t => {
+  TA('Jedno pored drugog', 120, 140, 54, { w: 800 }, t, 245.9);
+  // zajedničko
+  const up = eIO(pr(t, 259.2, 260.0));
+  const cy = lerp(430, 250, up), cs = lerp(1, .72, up);
+  TA('ZAJEDNIČKO', 120, cy - 60 * cs, 28 * cs + 2, { c: C.green, ls: 4 }, t, 248.2);
+  const chips = [['isti dan', 249.9], ['razmak 6 h 31 min', 250.5], ['državna odbrambena industrija', 253.0], ['uzrok nepoznat', 255.9]];
+  let cx = 120;
+  chips.forEach(([s, at]) => {
+    const size = 40 * cs, w = TW(s, size, 700) + 56 * cs, p = E(t, at, .5);
+    if (p > 0) { ctx.save(); ctx.globalAlpha = p; rrect(cx, cy, w, 76 * cs, 38 * cs); ctx.strokeStyle = C.green; ctx.lineWidth = 3; ctx.stroke(); T(s, cx + 28 * cs, cy + 51 * cs, size, { w: 700 }); ctx.restore(); }
+    cx += w + 22;
+  });
+  // razlike: tabela
+  const pt = E(t, 259.4, .6);
+  if (pt > 0) {
+    const x0 = 120, c1 = 560, c2 = 1200, y0 = 470, rh = 130;
+    ctx.save(); ctx.globalAlpha = pt;
+    T('RAZLIKE', x0, y0 - 40, 28, { c: C.red, ls: 4 });
+    T('BARIČ', c1, y0 + 40, 40, { w: 800, c: C.red }); T('KRAGUJEVAC', c2, y0 + 40, 40, { w: 800, c: C.amber });
+    line(x0, y0 + 70, 1800, y0 + 70, C.ink, 3, 1);
+    ctx.restore();
+    const rows = [
+      ['Šta', 'serija eksplozija', 'požar'],
+      ['Poginuli / povređeni', '11 / 1.600+', '0 / 0'],
+      ['Pogon', 'aktivna proizvodnja eksploziva', 'stara lakirnica, ne radi']
+    ];
+    rows.forEach((r, i) => {
+      const y = y0 + 150 + i * rh;
+      TA(r[0], x0, y, 32, { w: 500, c: C.mute }, t, 259.6 + i * .2);
+      TA(r[1], c1, y, 40, { w: 700 }, t, 261.0 + i * 1.6);
+      TA(r[2], c2, y, 40, { w: 700 }, t, 268.8 + i * 1.6);
+      line(x0, y + 44, 1800, y + 44, C.line, 2, E(t, 259.6 + i * .2, .5));
+    });
+  }
+});
+
+// 15 — citat VBA
+scene(275.0, 'paper', t => {
+  const q = '„Posmatramo oba događaja, ali nemamo pokazatelja da postoji veza između njih."';
+  const lines = wrap(q, 1500, 74, 700, F.serif);
+  const words = q.split(' '); const t0 = 278.9, t1 = 283.8;
+  // karaoke: reči svetle redom
+  let wi = 0; const totalCh = q.length; let chAcc = 0;
+  const fadeQ = 1 - .45 * E(t, 287.1, .6);
+  ctx.save(); ctx.globalAlpha = E(t, 275.3, .6) * fadeQ;
+  lines.forEach((l, li) => {
+    let x = 210; const y = 330 + li * 96;
+    l.split(' ').forEach(w => {
+      const at = lerp(t0, t1, chAcc / totalCh); chAcc += w.length + 1; wi++;
+      const on = E(t, at, .25);
+      ctx.save(); ctx.font = font(74, 700, F.serif); ctx.fillStyle = on > .5 ? C.ink : '#B6AE9F'; ctx.fillText(w, x, y); x += ctx.measureText(w + ' ').width; ctx.restore();
+    });
+  });
+  ctx.restore();
+  // ≠
+  const pn = E(t, 287.3, .5);
+  if (pn > 0) {
+    const a = '„nemamo pokazatelja"', b = '„nema veze"';
+    const wa = TW(a, 58, 800), wb = TW(b, 58, 800); const gap = 160; const x0 = W / 2 - (wa + wb + gap) / 2;
+    TA(a, x0, 760, 58, { w: 800 }, t, 287.3);
+    TA('≠', x0 + wa + gap / 2, 770, 90, { al: 'center', w: 800, c: C.red }, t, 288.6);
+    TA(b, x0 + wa + gap, 760, 58, { w: 800 }, t, 289.4);
+    TA('→ istraga još traje', W / 2, 880, 44, { al: 'center', w: 600, c: C.mute }, t, 291.6);
+  }
+  lowerThird(t, 275.1, 'Nenad Nešović', 'direktor Vojnobezbednosne agencije (VBA)', false, 5.8);
+});
+
+// 16 — tri hipoteze
+scene(293.7, 'paper', t => {
+  const up = eIO(pr(t, 296.9, 297.6));
+  TA('Šta se desilo u Bariču?', W / 2, lerp(560, 170, up), lerp(110, 60, up), { al: 'center', w: 800, f: F.disp }, t, 293.8);
+  const pq = E(t, 297.4, .5) * (1 - E(t, 305.8, .4));
+  if (pq > 0) { ctx.save(); ctx.globalAlpha = pq; T('VBA: „Niko ne može sa sigurnošću da tvrdi…"', W / 2, 260, 36, { al: 'center', w: 500, f: F.serif, c: C.mute }); ctx.restore(); }
+  const cards = [['DIVERZIJA?', 302.4], ['LJUDSKI FAKTOR?', 303.3], ['AKCIDENT?', 304.3]];
+  cards.forEach(([s, at], i) => {
+    const x = 170 + i * 540, p = E(t, at, .5); if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = p; ctx.translate(0, (1 - p) * 40);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 4; ctx.strokeRect(x, 360, 500, 300);
+    T(s, x + 250, 530, 52, { al: 'center', w: 800 });
+    ctx.restore();
+  });
+  // pečat na DIVERZIJA
+  const ps = E(t, 309.4, .35);
+  if (ps > 0) {
+    ctx.save(); ctx.translate(420, 640); ctx.rotate(-.08); ctx.scale(1 + (1 - ps) * .6, 1 + (1 - ps) * .6); ctx.globalAlpha = ps;
+    ctx.strokeStyle = C.red; ctx.lineWidth = 5; ctx.strokeRect(-230, -50, 460, 92);
+    T('NE ISKLJUČUJE SE', 0, 12, 44, { al: 'center', c: C.red, w: 800, ls: 3 });
+    ctx.restore();
+  }
+  lowerThird(t, 306.0, 'Bratislav Gašić', 'ministar odbrane u tehničkom mandatu', false, 5.4);
+});
+
+// 17a — višak eksploziva
+scene(311.7, 'paper', t => {
+  TA('Druga mogućnost', 120, 150, 54, { w: 800 }, t, 311.8);
+  // skladište + sanduci
+  const x0 = 220, yb = 820, cw = 110, ch = 80;
+  line(x0 - 40, yb, x0 + 6 * cw + 40, yb, C.ink, 5, E(t, 312, .6));
+  const limY = yb - 3 * ch - 10;
+  const pl = E(t, 315.5, .6);
+  line(x0 - 60, limY, x0 + 6 * cw + 60, limY, C.ink, 3, pl, [14, 10]);
+  TA('dozvoljeno?', x0 + 6 * cw + 80, limY + 10, 30, { w: 600, c: C.mute }, t, 315.9);
+  let n = 0;
+  for (let row = 0; row < 5; row++) for (let col = 0; col < 6; col++) {
+    if (row >= 3 && (col === 0 || col === 5)) continue;
+    const at = 315.6 + n * .09; n++;
+    const p = E(t, at, .3); if (p <= 0) continue;
+    const over = row >= 3;
+    const x = x0 + col * cw, y = yb - (row + 1) * ch - (1 - p) * 60;
+    ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = over ? 'rgba(195,52,29,.85)' : '#CFC6B4'; ctx.fillRect(x + 4, y + 4, cw - 8, ch - 8);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.strokeRect(x + 4, y + 4, cw - 8, ch - 8); ctx.restore();
+  }
+  para('Procene: u fabrici je možda bilo uskladišteno previše eksploziva.', 1080, 340, 720, 44, 60, { w: 700 }, t, 315.4);
+  TA('količina: nije saopštena', 1080, 540, 38, { w: 600, c: C.red, f: F.mono }, t, 320.7);
+  const p2 = E(t, 322.3, .5);
+  if (p2 > 0) {
+    TA('ko?', 1080, 740, 76, { w: 800, f: F.disp }, t, 324.2);
+    TA('ko je dozvolio?', 1260, 740, 76, { w: 800, f: F.disp, c: C.red }, t, 325.6);
+  }
+  lowerThird(t, 315.4, 'Nenad Nešović', 'direktor VBA', false, 4.2);
+});
+// 17b — JTOK
+scene(327.5, 'paper', t => {
+  const p = E(t, 327.6, .6);
+  ctx.save(); ctx.globalAlpha = p;
+  ctx.fillStyle = C.ink; ctx.fillRect(160, 190, 1600, 200);
+  T('ISTRAGU VODI', 210, 260, 28, { c: '#C9C2B4', ls: 4 });
+  T('Tužilaštvo za organizovani kriminal (JTOK)', 210, 340, 60, { c: C.paper, w: 800 });
+  ctx.restore();
+  TA('Ispituju se dve stvari:', 160, 520, 44, { w: 600, c: C.mute }, t, 330.8);
+  const it = [['1', 'tehnički uzrok eksplozije', 332.6], ['2', 'krivična odgovornost rukovodilaca i odgovornih lica', 335.2]];
+  it.forEach(([n, s, at], i) => {
+    const y = 660 + i * 150, pp = E(t, at, .5); if (pp <= 0) return;
+    ctx.save(); ctx.globalAlpha = pp; ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(210, y - 18, 44, 0, Math.PI * 2); ctx.fill(); T(n, 210, y, 52, { al: 'center', c: '#fff', w: 800 }); ctx.restore();
+    TA(s, 290, y, 54, { w: 700 }, t, at);
+  });
+});
+
+// 18 — kontekst: tvrdnje (sve žuto označeno)
+function claimBanner(t, at) {
+  const p = E(t, at, .5); if (p <= 0) return;
+  ctx.save(); ctx.globalAlpha = p; ctx.fillStyle = C.amber; ctx.fillRect(0, 0, W, 64);
+  T('TVRDNJE — NISU POTVRĐENE', W / 2, 44, 30, { al: 'center', c: C.night, w: 800, ls: 6 });
+  ctx.restore();
+}
+scene(339.8, 'paper', t => {
+  claimBanner(t, 339.9);
+  TA('Deo o kome se najviše spekuliše', W / 2, 500, 80, { al: 'center', w: 800, f: F.disp }, t, 340.0);
+  TA('zato ga radimo pažljivo', W / 2, 600, 48, { al: 'center', w: 500, c: C.mute }, t, 343.8);
+});
+scene(346.1, 'paper', t => {
+  claimBanner(t, 0);
+  const node = (txt, x, y, col, at, w = 360) => {
+    const p = E(t, at, .5); if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = p; rrect(x - w / 2, y - 55, w, 110, 18); ctx.fillStyle = col; ctx.fill();
+    T(txt, x, y + 16, 44, { al: 'center', c: col === C.paper2 ? C.ink : '#fff', w: 800 }); ctx.restore();
+  };
+  const PI_ = [330, 420], KR = [900, 300], SL = [900, 560], TZ = [1340, 430], UA = [1680, 430];
+  // strane medije: PI -> KR/SL
+  const a1 = E(t, 350.7, .6);
+  line(PI_[0] + 180, PI_[1] - 10, KR[0] - 180, KR[1], C.ink, 4, a1); line(PI_[0] + 180, PI_[1] + 10, SL[0] - 180, SL[1], C.ink, 4, a1);
+  if (a1 >= 1) { arrowHead(KR[0] - 180, KR[1], Math.atan2(KR[1] - PI_[1] + 10, KR[0] - PI_[0] - 360), C.ink); arrowHead(SL[0] - 180, SL[1], Math.atan2(SL[1] - PI_[1] - 10, SL[0] - PI_[0] - 360), C.ink); }
+  node('Prva iskra', ...PI_, C.ink, 346.2);
+  node('Krušik', ...KR, C.ink, 353.5, 300); node('Sloboda', ...SL, C.ink, 354.3, 300);
+  TA('snabdeva eksplozivom', PI_[0], 330, 28, { al: 'center', w: 600, c: C.mute }, t, 351.6);
+  TA('prema stranim medijima', 140, 540, 28, { w: 600, c: C.mute }, t, 346.4); TA('(ukrajinski i ruski opozicioni portali)', 140, 578, 24, { w: 500, c: C.mute }, t, 346.6);
+  // SVR tvrdnja
+  const a2 = E(t, 359.4, .9);
+  line(KR[0] + 150, KR[1], TZ[0] - 120, TZ[1] - 20, C.amber, 5, a2, [14, 12]); line(SL[0] + 150, SL[1], TZ[0] - 120, TZ[1] + 20, C.amber, 5, a2, [14, 12]);
+  line(TZ[0] + 120, TZ[1], UA[0] - 120, UA[1], C.amber, 5, E(t, 362.6, .6), [14, 12]);
+  node('treće zemlje', ...TZ, C.paper2, 362.0, 240);
+  node('Ukrajina', ...UA, C.amber, 361.0, 240);
+  const ps = E(t, 355.7, .5);
+  if (ps > 0) { ctx.save(); ctx.globalAlpha = ps; ctx.fillStyle = C.amber; ctx.fillRect(1060, 680, 740, 110); T('tvrdnja ruske SVR, 2025.', 1090, 750, 40, { c: C.night, w: 800 }); ctx.restore(); }
+  const pst = E(t, 365.3, .35);
+  if (pst > 0) {
+    ctx.save(); ctx.translate(1430, 880); ctx.rotate(-.05); ctx.scale(1 + (1 - pst) * .5, 1 + (1 - pst) * .5); ctx.globalAlpha = pst;
+    ctx.strokeStyle = C.red; ctx.lineWidth = 5; ctx.strokeRect(-370, -48, 740, 88);
+    T('NIJE NEZAVISNO POTVRĐENO', 0, 13, 42, { al: 'center', c: C.red, w: 800, ls: 2 }); ctx.restore();
+  }
+});
+scene(368.2, 'paper', t => {
+  claimBanner(t, 0);
+  TA('Financial Times, 2024. — procena', W / 2, 300, 44, { al: 'center', w: 600, c: C.mute }, t, 368.4);
+  const n = Math.round(800 * eOut(pr(t, 370.5, 373.0)));
+  if (t > 370.4) T(`~${n} mil. €`, W / 2, 560, 200, { al: 'center', f: F.disp, w: 800, a: E(t, 370.4, .4) });
+  TA('srpske municije stiglo do Ukrajine preko trećih zemalja', W / 2, 680, 46, { al: 'center', w: 600 }, t, 373.4);
+});
+scene(378.0, 'night', t => {
+  TA('Nijedan zvaničnik nije nikoga optužio.', W / 2, 420, 72, { al: 'center', w: 800, c: C.nInk }, t, 378.1);
+  TA('Nema javnog dokaza o diverziji.', W / 2, 540, 72, { al: 'center', w: 800, c: C.nInk }, t, 383.6);
+  TA('Ovo je kontekst, a ne odgovor.', W / 2, 720, 50, { al: 'center', w: 600, c: C.amber }, t, 387.1);
+});
+
+// 19a — reakcije: Rusija, EU
+scene(389.6, 'paper', t => {
+  TA('Reakcije', 120, 150, 54, { w: 800 }, t, 389.7);
+  const card = (x, at, head, who, body, acc) => {
+    const p = E(t, at, .6); if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = p; ctx.translate(0, (1 - p) * 30);
+    ctx.fillStyle = '#F6F2EA'; ctx.fillRect(x, 230, 780, 600); ctx.fillStyle = acc; ctx.fillRect(x, 230, 780, 12);
+    T(head, x + 50, 320, 30, { c: acc, ls: 4 }); T(who, x + 50, 375, 32, { w: 600, c: C.mute });
+    wrap(body, 680, 54, 700, F.serif).forEach((l, i) => T(l, x + 50, 490 + i * 70, 54, { f: F.serif }));
+    ctx.restore();
+  };
+  card(140, 389.8, 'RUSIJA', 'Marija Zaharova, portparolka MSP', '„Spremni smo da srpskim prijateljima pružimo neophodnu pomoć i podršku."', C.ink);
+  card(1000, 396.4, 'EVROPSKA UNIJA', 'Ursula fon der Lajen', 'ponudila pomoć Srbiji', C.ink);
+});
+// 19b — Vučić
+scene(400.9, 'paper', t => {
+  const fadeA = 1 - .55 * E(t, 408.2, .5);
+  ctx.save(); ctx.globalAlpha = fadeA;
+  para('„Da sve strada odjednom, matematičkom preciznošću, to je mnogo sumnjivo."', 200, 300, 1520, 70, 92, { f: F.serif }, t, 401.0);
+  ctx.restore();
+  para('„U ovakvim tragedijama ne smemo da tražimo razloge za političke svađe."', 200, 620, 1520, 56, 76, { f: F.serif, c: C.ink }, t, 408.4);
+  TA('— i veruje da će nadležni organi utvrditi šta se zaista dogodilo', 200, 820, 34, { w: 500, c: C.mute }, t, 414.7);
+  lowerThird(t, 401.0, 'Aleksandar Vučić', 'izjava, 12. decembar 2026.', false, 6.5);
+});
+
+// 20 — znamo / ne znamo
+scene(419.4, 'paper', t => {
+  TA('Da sumiramo', W / 2, 140, 54, { al: 'center', w: 800 }, t, 419.5);
+  const colA = 140, colB = 1000, y0 = 300;
+  TA('ZNAMO', colA, y0 - 40, 40, { c: C.green, w: 800, ls: 4 }, t, 420.8);
+  TA('NE ZNAMO', colB, y0 - 40, 40, { c: C.mute, w: 800, ls: 4 }, t, 437.8);
+  line(colA, y0 - 20, colA + 760, y0 - 20, C.green, 4, E(t, 420.8, .6));
+  line(colB, y0 - 20, colB + 780, y0 - 20, C.mute, 4, E(t, 437.8, .6));
+  const A = [['11 poginulih, 1.600+ povređenih', 420.9], ['prva detonacija: objekat za sušenje (T3)', 425.5], ['lančana reakcija', 429.8], ['Kragujevac: požar, ne eksplozija, bez povređenih', 432.4]];
+  const B = [['šta je izazvalo prvu detonaciju', 437.9], ['da li je bilo previše eksploziva', 440.9], ['šta je zapalilo lakirnicu', 445.1], ['da li su događaji povezani', 448.2]];
+  A.forEach(([s, at], i) => { const y = y0 + 60 + i * 120; const n = para(s, colA + 60, y, 700, 36, 46, { w: 600 }, t, at); dot(colA + 18, y - 12, 10, C.green, E(t, at, .4)); });
+  B.forEach(([s, at], i) => { const y = y0 + 60 + i * 120; para(s, colB + 60, y, 720, 36, 46, { w: 600 }, t, at); TA('?', colB + 18, y + 2, 40, { al: 'center', w: 800, c: C.red }, t, at); });
+  TA('Zvanično, za sada: nema pokazatelja veze.', W / 2, 1000, 44, { al: 'center', w: 700, c: C.ink }, t, 451.3);
+});
+
+// 21a — 30 godina, 16 ljudi
+scene(454.7, 'night', t => {
+  TA('30 godina. Najmanje 16 poginulih.', W / 2, 220, 66, { al: 'center', w: 800, c: C.nInk }, t, 454.8);
+  const groups = [['1996', 2], ['2006', 3], ['2026', 11]];
+  let x = 470;
+  groups.forEach(([yr, n], i) => {
+    const at = 456.0 + i * .6, col = i === 2 ? C.red : C.nInk;
+    const w = tally(x, 430, n, 100, col, t, at, 30, .04);
+    TA(yr, x + w / 2 - 15, 490, 30, { al: 'center', f: F.mono, c: C.nMute }, t, at);
+    x += w + 120;
+  });
+  const br = (lab, arrow, y, at, col) => {
+    TA(lab, 560, y, 54, { al: 'right', w: 800, c: col }, t, at);
+    line(600, y - 18, 740, y - 18, C.nInk, 4, E(t, at + .3, .4)); if (t > at + .7) arrowHead(752, y - 18, 0, C.nInk);
+    TA(arrow, 790, y, 46, { w: 500, c: C.nInk }, t, at + .5);
+  };
+  br('DIVERZIJA', 'napad na zemlju', 680, 459.8, C.red);
+  br('NESREĆA', 'zašto se ponavlja 30 godina?', 820, 463.4, C.amber);
+});
+scene(469.5, 'night', t => {
+  TA('Ljudi iz Bariča', W / 2, 500, 96, { al: 'center', w: 800, f: F.disp, c: C.nInk }, t, 469.6, 1);
+  TA('zaslužuju odgovor.', W / 2, 620, 96, { al: 'center', w: 800, f: F.disp, c: C.nInk }, t, 470.8, 1);
+});
+scene(473.5, 'night', t => {
+  TA('Pratimo istragu.', W / 2, 300, 54, { al: 'center', w: 600, c: C.nMute }, t, 473.6);
+  const ps = E(t, 477.9, .5);
+  if (ps > 0) { ctx.save(); ctx.globalAlpha = ps; rrect(W / 2 - 230, 360, 460, 96, 48); ctx.fillStyle = C.red; ctx.fill(); T('PRETPLATI SE', W / 2, 423, 40, { al: 'center', c: '#fff', w: 800, ls: 3 }); ctx.restore(); }
+  TA('Slučajnost ili nešto više?', W / 2, 650, 104, { al: 'center', w: 800, f: F.disp, c: C.nInk }, t, 480.5, .8);
+  TA('Pišite u komentarima.', W / 2, 760, 46, { al: 'center', w: 500, c: C.nMute }, t, 482.2);
+  TA('Izvori: u opisu videa', W / 2, 1010, 26, { al: 'center', w: 500, c: C.nMute }, t, 482.6);
+});
+
+// ------------------------------------------------------------------
+S.sort((a, b) => a.a - b.a);
+for (let i = 0; i < S.length; i++) S[i].b = i + 1 < S.length ? S[i + 1].a : DUR;
+window.CUES = S.map(s => s.a);
+window.FRAMES = FRAMES; window.FPS = FPS;
+
+function draw(frame) {
+  const t = frame / FPS;
+  let s = S[0]; for (const q of S) if (t >= q.a) s = q;
+  background(s.bg, frame);
+  ctx.save();
+  // spor push-in kroz scenu
+  const d = s.b - s.a, k = 1 + .03 * clamp((t - s.a) / d);
+  ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-W / 2, -H / 2);
+  s.fn(t);
+  ctx.restore();
+  // meki prelaz: fade iz pozadine na početku scene
+  const fin = 1 - pr(t, s.a, s.a + .28);
+  if (fin > 0 && s.a > 0) { ctx.fillStyle = s.bg === 'night' ? C.night : C.paper; ctx.globalAlpha = fin; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  // početak i kraj filma
+  const fb = Math.max(1 - pr(t, 0, .4), pr(t, DUR - 1.2, DUR));
+  if (fb > 0) { ctx.fillStyle = '#000'; ctx.globalAlpha = fb; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+}
+window.draw = draw;
+
+// fontovi pre crtanja
+window.READY = Promise.all([
+  '800 40px "Inter Display"', '700 40px Inter', '600 40px Inter', '500 40px Inter', '700 40px "JetBrains Mono"', '700 40px Caladea'
+].map(f => document.fonts.load(f, 'ČĆŠŽĐčćšžđ„"'))).then(() => true);
+
+// live pregled (klik = zvuk)
+if (!location.search.includes('render')) {
+  const au = new Audio('../audio/voiceover.mp3');
+  let start = null;
+  cv.addEventListener('click', () => { au.currentTime = 0; au.play(); start = performance.now(); });
+  window.READY.then(() => {
+    const loop = () => { const t = start ? (performance.now() - start) / 1000 : 0; draw(Math.min(FRAMES - 1, Math.floor(t * FPS))); requestAnimationFrame(loop); };
+    loop();
+  });
+}
+</script>
+</body>
+</html>

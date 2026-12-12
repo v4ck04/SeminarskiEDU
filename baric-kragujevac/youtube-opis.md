@@ -1,0 +1,50 @@
+# YouTube: naslov i opis
+
+## Predlozi naslova
+1. Barič i Kragujevac isti dan: slučajnost ili nešto više?
+2. Eksplozija u Bariču i požar u Kragujevcu: šta znamo, a šta ne
+3. 11 mrtvih u Bariču, požar u Kragujevcu 6 sati kasnije. Da li je povezano?
+
+## Opis (za kopiranje)
+
+12. decembra 2026. u 03:14 serija eksplozija pogodila je fabriku „Prva iskra – Namenska" u Bariču kod Obrenovca. Najmanje 11 ljudi je poginulo, a više od 1.600 je povređeno. Oko 6 i po sati kasnije izbio je požar u fabrici „Zastava Tervo" u Kragujevcu.
+
+U ovom videu slažemo sve što se zna, sat po sat, i odvajamo potvrđene činjenice od tvrdnji i nagađanja.
+
+Napomena: u Kragujevcu nije bilo eksplozije u fabrici „Zastava oružje". Gorela je stara lakirnica u „Zastava Tervu", bez povređenih (Ministarstvo odbrane).
+
+Svi prikazi fabrike i mape su šematski. Brojke su sa dana snimanja i mogu se promeniti kako istraga bude napredovala.
+
+POGLAVLJA
+0:00 Uvod
+0:36 Pravilo ovog videa
+0:54 Šta je „Prva iskra"
+1:19 Istorija nesreća
+1:45 Barič, sat po sat
+2:39 Žrtve
+3:10 Kragujevac, 09:45
+3:39 Požar u brojkama
+4:05 Jedno pored drugog
+4:35 Šta kaže VBA
+4:53 Diverzija ili nesreća?
+5:39 Kontekst: municija i Ukrajina
+6:29 Reakcije
+6:59 Šta znamo, a šta ne
+7:34 Zaključak
+
+IZVORI
+BBC News na srpskom (Danas): https://www.danas.rs/bbc-news-serbian/eksplozije-u-baricu-kod-beograda-sta-znamo-do-sada/
+Novosti: https://www.novosti.rs/drustvo/vesti/1680116/poginulo-jedanaest-osoba-tragedija-eksplozija-namenskoj-prva-iskra-baric
+Novosti (direktor fabrike, objekat T3): https://www.novosti.rs/drustvo/vesti/1680022/otkriveno-kako-poceo-pakao-baricu-oglasio-direktor-fabrike-eksplodirao-objekat-t3-delovi-opreme-izazvali-nove-detonacije
+Novosti (reakcija Rusije): https://www.novosti.rs/drustvo/vesti/1680152/oglasila-rusija-zbog-eksplozije-baricu
+B92 (požar u Zastava Tervo): https://www.b92.net/info/hronika/292900/nezvanicno-pozar-buknuo-i-u-fabrici-zastava-tervo-u-kragujevcu-video/vest
+Istinomer: https://www.istinomer.rs/analize/sta-sve-do-sada-znamo-o-eksploziji-u-fabrici-municije-prva-iskra-u-baricu/
+Vreme (istorija fabrike): https://vreme.com/drustvo/prva-iskra-baric-istorija-fabrike-ranije-nesrece-i-obecanja/
+Slobodna Evropa: https://www.slobodnaevropa.org/a/srbija-fabrika-namenska-baric-eksplozije/33918382.html
+K1 (istragu preuzima JTOK): https://www.k1info.rs/vesti/hronika/144765/tuzilastvo-ispituje-uzrok-eksplozije/vest
+Informer (izjava A. Vučića): https://informer.rs/politika/vesti/1178041/aleksandar-vucic-baric-eksplozija-obracanje
+Al Jazeera: https://www.aljazeera.com/news/2026/12/12/huge-blasts-at-serbian-explosives-factory-force-evacuation-of-residents
+Kyiv Post (pomoć EU): https://www.kyivpost.com/post/92794
+NV (veza sa Krušikom i Slobodom): https://english.nv.ua/nation/serbian-plant-rocked-by-blasts-supplies-arms-makers-russia-accused-of-supplying-ukraine-50667542.html
+
+#Barič #PrvaIskra #Kragujevac #Srbija
