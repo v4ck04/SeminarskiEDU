@@ -19,7 +19,23 @@
 const W = 1920, H = 1080, FPS = 30, DUR = 485.2;
 const FRAMES = Math.round(DUR * FPS);
 const cv = document.getElementById('c');
-const ctx = cv.getContext('2d');
+let ctx = cv.getContext('2d');
+const MAIN = ctx;
+const BUF = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d'); });
+
+// ---------- fotografije (slobodne licence, vidi foto/IZVORI.md) ----------
+const PHOTOS = {
+  iskra: ['foto/prva-iskra-2015.jpg', 'Foto: Bjoertvedt, Wikimedia Commons, CC BY 4.0'],
+  vazduh: ['foto/baric-iz-vazduha.jpg', 'Foto: Bjoertvedt, Wikimedia Commons, CC BY-SA 4.0'],
+  nato1: ['foto/nato-1999-pre.jpg', 'Foto: Ministarstvo odbrane SAD, 1999. (javno vlasništvo)'],
+  nato2: ['foto/nato-1999-posle.jpg', 'Foto: Ministarstvo odbrane SAD, 1999. (javno vlasništvo)'],
+  vatrogasci: ['foto/vatrogasci.jpg', ''],
+  zastava: ['foto/zastava.jpg', '']
+};
+const IMG = {};
+const loadImg = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IMG[k] = i; r(); }; i.onerror = () => r(); i.src = src; });
+const CREDITS = {};
+fetch('foto/credits.json').then(r => r.json()).then(j => Object.assign(CREDITS, j)).catch(() => {});
 
 const C = {
   paper: '#ECE6DA', paper2: '#DDD5C5', ink: '#1A1C1F', mute: '#6F6A61', line: '#B3AA99',
@@ -125,6 +141,40 @@ function lowerThird(t, at, name, role, dark, dur = 6.5) {
 }
 function sourceTag(str, t, at, dark, x = W - 80, y = H - 50) {
   TA(str, x, y, 22, { w: 500, c: dark ? C.nMute : C.mute, al: 'right' }, t, at);
+}
+
+// fotografija preko celog kadra, spor zum (Ken Burns), kolor korekcija
+function photo(k, t, a, b, o = {}) {
+  const im = IMG[k]; if (!im) return false;
+  const p = clamp((t - a) / (b - a));
+  const s0 = o.s0 ?? 1.04, s1 = o.s1 ?? 1.14;
+  const s = lerp(s0, s1, eIO(p)) * Math.max(W / im.width, H / im.height);
+  const w = im.width * s, h = im.height * s;
+  const x = (W - w) / 2 + lerp(o.px0 ?? 0, o.px1 ?? 0, p) * W, y = (H - h) / 2 + lerp(o.py0 ?? 0, o.py1 ?? 0, p) * H;
+  ctx.save();
+  ctx.globalAlpha *= o.a ?? 1;
+  if (o.box) { ctx.beginPath(); ctx.rect(o.box[0], o.box[1], o.box[2], o.box[3]); ctx.clip(); }
+  ctx.filter = o.filter ?? 'contrast(1.05) saturate(.85)';
+  if (o.box) { const bs = lerp(s0, s1, eIO(p)) * Math.max(o.box[2] / im.width, o.box[3] / im.height); const bw = im.width * bs, bh = im.height * bs; ctx.drawImage(im, o.box[0] + (o.box[2] - bw) / 2, o.box[1] + (o.box[3] - bh) / 2, bw, bh); }
+  else ctx.drawImage(im, x, y, w, h);
+  ctx.filter = 'none';
+  ctx.restore();
+  // potpis i licenca
+  const cr = CREDITS[k] || PHOTOS[k][1];
+  if (cr && o.credit !== false) {
+    ctx.save(); ctx.globalAlpha *= (o.a ?? 1);
+    const bx = o.box ? o.box[0] + o.box[2] - 14 : W - 40, by = o.box ? o.box[1] + o.box[3] - 14 : H - 30;
+    ctx.font = font(20, 500); const tw = ctx.measureText(cr).width;
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(bx - tw - 20, by - 26, tw + 28, 36);
+    T(cr, bx - 6, by, 20, { w: 500, c: '#eee', al: 'right' });
+    ctx.restore();
+  }
+  return true;
+}
+function shade(a, top = .0, bottom = .75) {
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, `rgba(10,10,12,${top * a})`); g.addColorStop(1, `rgba(10,10,12,${bottom * a})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
 
 // ---------- map ----------
@@ -265,6 +315,8 @@ scene(0, 'night', t => {
     TA(r.word, 760 + tw + 40, r.y - 34, 46, { w: 600, c: r.col }, t, r.nAt + .25);
   }
   ctx.restore();
+  const ph = E(t, 9.3, 1.0);
+  if (ph > 0) { photo('iskra', t, 9.3, 13.4, { a: ph * .55, filter: 'grayscale(1) contrast(1.2) brightness(.55)', s0: 1.15, s1: 1.25, credit: false }); shade(ph, .5, .9); }
   TA('Ista fabrika.', W / 2, 900, 76, { al: 'center', w: 800, f: F.disp, c: C.nInk }, t, 9.6);
   TA('Zašto se ovo stalno ponavlja?', W / 2, 990, 50, { al: 'center', w: 500, c: '#d9a090' }, t, 11.1);
 });
@@ -353,7 +405,7 @@ scene(36.4, 'paper', t => {
 
 // 5 — mapa: Barič
 scene(54.5, 'paper', t => {
-  const z = eIO(pr(t, 55.2, 57.6));
+  const z = eIO(pr(t, 54.9, 56.8));
   const v = viewLerp({ ...VIEW_SRB }, { ...VIEW_BG }, z);
   grid(v, false, 1);
   drawSerbia(v, E(t, 54.5, 1.4));
@@ -368,7 +420,7 @@ scene(54.5, 'paper', t => {
     line(q[0], q[1], b[0], b[1], C.ink, 3, pd, [10, 10]);
     if (pd > .6) { const mx = (q[0] + b[0]) / 2, my = (q[1] + b[1]) / 2; ctx.save(); ctx.globalAlpha = E(t, 57.8, .4); rrect(mx - 100, my - 70, 200, 64, 32); ctx.fillStyle = C.ink; ctx.fill(); T('~27 km', mx, my - 26, 34, { al: 'center', c: C.paper, f: F.mono }); ctx.restore(); }
     // plant card
-    const pc = E(t, 59.9, .6);
+    const pc = 0;
     if (pc > 0) {
       ctx.save(); ctx.globalAlpha = pc; ctx.translate(0, (1 - pc) * 30);
       const x = 1060, y = 680;
@@ -380,7 +432,7 @@ scene(54.5, 'paper', t => {
       TA('deo državne namenske industrije', x + 48, y + 200, 30, { c: '#F0B5A8', w: 600 }, t, 62.8);
     }
     // mala mapa Srbije
-    const pi = E(t, 57.6, .6);
+    const pi = E(t, 57.0, .6);
     if (pi > 0) {
       ctx.save(); ctx.globalAlpha = pi;
       const iv = { lon: 20.9, lat: 44.0, k: 62, dx: 1700 - W / 2, dy: 230 - H / 2 };
@@ -391,8 +443,35 @@ scene(54.5, 'paper', t => {
   sourceTag('šematski prikaz', t, 54.6, false);
 });
 
+// 5b — fotografija fabrike
+scene(59.5, 'night', t => {
+  photo('iskra', t, 59.5, 64.9, { s0: 1.02, s1: 1.16, px0: .02, px1: -.02 });
+  shade(1, .1, .8);
+  const pc = E(t, 59.9, .6);
+  if (pc > 0) {
+    ctx.save(); ctx.globalAlpha = pc; ctx.translate((1 - pc) * -40, 0);
+    const x = 110, y = 760;
+    ctx.fillStyle = C.red; ctx.fillRect(x, y, 12, 200);
+    T('„PRVA ISKRA – NAMENSKA"', x + 40, y + 70, 64, { c: '#fff', w: 800 });
+    T('Barič, opština Obrenovac', x + 40, y + 125, 34, { c: '#ddd', w: 500 });
+    ctx.restore();
+    TA('deo državne namenske industrije', x + 40 + 0, y + 180, 34, { c: '#F0B5A8', w: 600 }, t, 62.8);
+  }
+});
+
+// 6c — NATO 1999: pre i posle
+scene(75.5, 'night', t => {
+  const L = { box: [60, 150, 880, 690] }, R = { box: [980, 150, 880, 690] };
+  photo('nato1', t, 75.5, 79.6, { ...L, s0: 1.3, s1: 1.38, filter: 'grayscale(1) contrast(1.1)', a: E(t, 75.6, .5) });
+  photo('nato2', t, 75.5, 79.6, { ...R, s0: 1.3, s1: 1.38, filter: 'grayscale(1) contrast(1.1)', a: E(t, 77.0, .5) });
+  TA('PRE NAPADA', 60, 120, 32, { c: C.nInk, ls: 4 }, t, 75.6);
+  TA('POSLE NAPADA', 980, 120, 32, { c: C.red, ls: 4 }, t, 77.0);
+  TA('NATO bombardovanje, maj 1999.', W / 2, 930, 48, { al: 'center', w: 800, c: C.nInk }, t, 76.2);
+  TA('snimci iz vazduha koje je objavilo Ministarstvo odbrane SAD', W / 2, 985, 28, { al: 'center', w: 500, c: C.nMute }, t, 76.6);
+});
+
 // 6/7 — vremenska linija fabrike i nesreće
-scene(64.7, 'paper', t => {
+function timelineFn(t) {
   const { x0, x1, y0 } = TL;
   line(x0, y0, x1, y0, C.ink, 4, E(t, 64.8, 1.4));
   // decade ticks
@@ -416,7 +495,7 @@ scene(64.7, 'paper', t => {
   up(1946, 69.2, '1946', 'počinje proizvodnja eksploziva', 0);
   up(1999, 76.7, '1999', 'teško oštećena u NATO bombardovanju', 1);
   // šta proizvodi
-  const pv = E(t, 70.4, .6) * (1 - E(t, 79.4, .5));
+  const pv = E(t, 70.4, .6) * (1 - E(t, 78.6, .5));
   if (pv > 0) {
     ctx.save(); ctx.globalAlpha = pv;
     T('vojni i civilni eksplozivi', 300, 760, 40, { w: 700 });
@@ -454,7 +533,9 @@ scene(64.7, 'paper', t => {
     TA('uzrok?', x - 20, y0 + 120, 34, { al: 'center', w: 700, c: C.red }, t, 104.6);
   }
   TA('Ovo nije fabrika u kojoj se nikada ništa nije desilo.', W / 2, 1000, 44, { al: 'center', w: 600, c: C.ink }, t, 98.7);
-});
+}
+scene(64.9, 'paper', timelineFn);
+scene(79.6, 'paper', timelineFn);
 
 // 8 — 03:14, Blok A, T3, lančana reakcija
 scene(105.9, 'night', t => {
@@ -505,6 +586,10 @@ scene(126.2, 'night', t => {
   TA('Detonacije su se čule u velikom delu Beograda', 120, 140, 44, { w: 700, c: C.nInk }, t, 126.4);
   // ekipe
   const pe = E(t, 132.9, .6);
+  if (pe > 0 && IMG.vatrogasci) {
+    photo('vatrogasci', t, 132.9, 139.2, { box: [1100, 240, 760, 470], a: pe, s0: 1.02, s1: 1.1 });
+    TA('arhivska fotografija', 1100, 228, 22, { w: 500, c: C.nMute }, t, 133.1);
+  }
   if (pe > 0) {
     ctx.save(); ctx.globalAlpha = pe;
     ctx.fillStyle = 'rgba(18,19,21,.9)'; ctx.fillRect(1180, 640, 640, 340);
@@ -618,6 +703,11 @@ scene(190.3, 'paper', t => {
   const mx = (b[0] + k[0]) / 2, my = (b[1] + k[1]) / 2;
   TA('+6 h 31 min', mx + 40, my, 36, { f: F.mono, c: C.ink }, t, 195.6);
   const pc = E(t, 197.7, .6);
+  if (pc > 0 && IMG.zastava) {
+    ctx.save(); ctx.globalAlpha = pc; ctx.fillStyle = C.ink; ctx.fillRect(100, 230, 660, 450); ctx.restore();
+    photo('zastava', t, 197.7, 200.6, { box: [110, 240, 640, 430], a: pc, s0: 1.02, s1: 1.08 });
+    TA('arhivska fotografija', 110, 215, 22, { w: 500, c: C.mute }, t, 197.9);
+  }
   if (pc > 0) {
     ctx.save(); ctx.globalAlpha = pc; ctx.translate(0, (1 - pc) * 30);
     ctx.fillStyle = C.ink; ctx.fillRect(1180, 700, 640, 200); ctx.fillStyle = C.amber; ctx.fillRect(1180, 700, 12, 200);
@@ -937,6 +1027,7 @@ scene(454.7, 'night', t => {
   br('NESREĆA', 'zašto se ponavlja 30 godina?', 820, 463.4, C.amber);
 });
 scene(469.5, 'night', t => {
+  if (photo('vazduh', t, 469.5, 473.6, { s0: 1.05, s1: 1.15, filter: 'grayscale(1) contrast(1.1) brightness(.6)', a: E(t, 469.5, 1.0) })) shade(1, .3, .85);
   TA('Ljudi iz Bariča', W / 2, 500, 96, { al: 'center', w: 800, f: F.disp, c: C.nInk }, t, 469.6, 1);
   TA('zaslužuju odgovor.', W / 2, 620, 96, { al: 'center', w: 800, f: F.disp, c: C.nInk }, t, 470.8, 1);
 });
@@ -951,33 +1042,75 @@ scene(473.5, 'night', t => {
 
 // ------------------------------------------------------------------
 S.sort((a, b) => a.a - b.a);
+const TR = { 13.3: 'flash', 20.7: 'wipe', 36.4: 'push', 54.5: 'zoom', 59.5: 'zoom', 64.9: 'wipe', 75.5: 'flash', 79.6: 'wipe', 105.9: 'flash', 126.2: 'zoom',
+  139.1: 'push', 148.0: 'wipe', 159.6: 'dip', 179.2: 'dip', 183.0: 'dip', 190.3: 'wipe', 200.4: 'push', 219.1: 'push', 245.8: 'push', 275.0: 'push',
+  293.7: 'zoom', 311.7: 'push', 327.5: 'push', 339.8: 'wipe', 346.1: 'push', 368.2: 'push', 378.0: 'wipe', 389.6: 'wipe', 400.9: 'push',
+  419.4: 'zoom', 454.7: 'dip', 469.5: 'dip', 473.5: 'dip' };
+const TD = { push: .7, wipe: .8, zoom: .8, flash: .6, dip: 1.2 };
+S.forEach(s => { s.tr = TR[s.a] || (s.a > 0 ? 'push' : 'cut'); s.td = TD[s.tr] || 0; });
 for (let i = 0; i < S.length; i++) S[i].b = i + 1 < S.length ? S[i + 1].a : DUR;
 window.CUES = S.map(s => s.a);
 window.FRAMES = FRAMES; window.FPS = FPS;
 
-function draw(frame) {
-  const t = frame / FPS;
-  let s = S[0]; for (const q of S) if (t >= q.a) s = q;
+function renderScene(s, t, frame, target) {
+  const prev = ctx; ctx = target;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none';
   background(s.bg, frame);
   ctx.save();
-  // spor push-in kroz scenu
   const d = s.b - s.a, k = 1 + .03 * clamp((t - s.a) / d);
   ctx.translate(W / 2, H / 2); ctx.scale(k, k); ctx.translate(-W / 2, -H / 2);
   s.fn(t);
   ctx.restore();
-  // meki prelaz: fade iz pozadine na početku scene
-  const fin = 1 - pr(t, s.a, s.a + .28);
-  if (fin > 0 && s.a > 0) { ctx.fillStyle = s.bg === 'night' ? C.night : C.paper; ctx.globalAlpha = fin; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  ctx = prev;
+}
+function draw(frame) {
+  const t = frame / FPS;
+  let i = 0; for (let j = 0; j < S.length; j++) if (t >= S[j].a) i = j;
+  // prelaz: prozor oko reza [a - td/2, a + td/2]
+  let tr = null;
+  const nx = S[i + 1];
+  if (nx && nx.td && t >= nx.a - nx.td / 2) tr = { A: S[i], B: nx, p: (t - (nx.a - nx.td / 2)) / nx.td };
+  else if (S[i].td && i > 0 && t < S[i].a + S[i].td / 2) tr = { A: S[i - 1], B: S[i], p: (t - (S[i].a - S[i].td / 2)) / S[i].td };
+  const c = MAIN; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = 'none';
+  if (!tr) { renderScene(S[i], t, frame, MAIN); }
+  else {
+    const { A, B } = tr, p = clamp(tr.p), q = eIO(p), kind = B.tr;
+    renderScene(A, t, frame, BUF[0]); renderScene(B, t, frame, BUF[1]);
+    const a = BUF[0].canvas, b = BUF[1].canvas;
+    c.fillStyle = '#000'; c.fillRect(0, 0, W, H);
+    if (kind === 'push') {
+      c.drawImage(a, -q * W, 0);
+      c.drawImage(b, (1 - q) * W, 0);
+      const blur = Math.sin(p * Math.PI);
+    } else if (kind === 'wipe') {
+      const ex = lerp(-260, W + 260, q), sk = 220;
+      c.drawImage(a, 0, 0);
+      c.save(); c.beginPath(); c.moveTo(-400, 0); c.lineTo(ex + sk, 0); c.lineTo(ex - sk, H); c.lineTo(-400, H); c.closePath(); c.clip(); c.drawImage(b, 0, 0); c.restore();
+      c.save(); c.fillStyle = C.red; c.beginPath(); c.moveTo(ex + sk, 0); c.lineTo(ex + sk + 46, 0); c.lineTo(ex - sk + 46, H); c.lineTo(ex - sk, H); c.closePath(); c.fill(); c.restore();
+    } else if (kind === 'zoom') {
+      c.save(); c.globalAlpha = 1 - q; c.translate(W / 2, H / 2); c.scale(1 + .35 * q, 1 + .35 * q); c.drawImage(a, -W / 2, -H / 2); c.restore();
+      c.save(); c.globalAlpha = q; c.translate(W / 2, H / 2); const s = lerp(.9, 1, q); c.scale(s, s); c.drawImage(b, -W / 2, -H / 2); c.restore();
+    } else if (kind === 'flash') {
+      if (p < .5) c.drawImage(a, 0, 0);
+      else { c.save(); c.translate(W / 2, H / 2); const s = lerp(1.08, 1, eOut((p - .5) * 2)); c.scale(s, s); c.drawImage(b, -W / 2, -H / 2); c.restore(); }
+      const f = Math.pow(1 - Math.abs(p - .5) * 2, 1.6);
+      c.fillStyle = `rgba(255,236,214,${.95 * f})`; c.fillRect(0, 0, W, H);
+    } else { // dip
+      if (p < .5) { c.drawImage(a, 0, 0); c.fillStyle = `rgba(0,0,0,${eIO(p * 2)})`; }
+      else { c.drawImage(b, 0, 0); c.fillStyle = `rgba(0,0,0,${1 - eIO((p - .5) * 2)})`; }
+      c.fillRect(0, 0, W, H);
+    }
+  }
   // početak i kraj filma
   const fb = Math.max(1 - pr(t, 0, .4), pr(t, DUR - 1.2, DUR));
-  if (fb > 0) { ctx.fillStyle = '#000'; ctx.globalAlpha = fb; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  if (fb > 0) { c.fillStyle = '#000'; c.globalAlpha = fb; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
 }
 window.draw = draw;
 
 // fontovi pre crtanja
 window.READY = Promise.all([
   '800 40px "Inter Display"', '700 40px Inter', '600 40px Inter', '500 40px Inter', '700 40px "JetBrains Mono"', '700 40px Caladea'
-].map(f => document.fonts.load(f, 'ČĆŠŽĐčćšžđ„"'))).then(() => true);
+].map(f => document.fonts.load(f, 'ČĆŠŽĐčćšžđ„"')).concat(Object.entries(PHOTOS).map(([k, v]) => loadImg(k, v[0])))).then(() => true);
 
 // live pregled (klik = zvuk)
 if (!location.search.includes('render')) {

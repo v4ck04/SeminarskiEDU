@@ -17,7 +17,7 @@ async function open(browser) {
   return page;
 }
 const grab = (page, f, q = .9) => page.evaluate(([f, q]) => { window.draw(f); return document.querySelector('canvas').toDataURL('image/jpeg', q).split(',')[1]; }, [f, q]);
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: ['--allow-file-access-from-files', '--disable-web-security'] });
 const p0 = await open(browser);
 const { FRAMES, FPS, CUES } = await p0.evaluate(() => ({ FRAMES: window.FRAMES, FPS: window.FPS, CUES: window.CUES }));
 if (opt('--stills')) {
