@@ -1,5 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
+<script src="tajming.js"></script>
 <script>
 const K=+new URLSearchParams(location.search).get('k')||1;
 const W=1080,H=1920,FPS=30;
@@ -31,7 +32,7 @@ const CLIPS={
  [[ 'chip','POGINULO','#fff','#111'],['big','14','#fff',260]],
  [[ 'txt','Ko su ostali stradali?','#fff',80],['txt','Gde su bili?','#fff',80],['big','NIJE OBJAŠNJENO.',C.or,104]]]}
 };
-const CL=CLIPS[K];const BEAT=4.2,END=6.5;const DUR=CL.beats.length*BEAT+END+.3;window.FPS=FPS;window.FRAMES=Math.round(DUR*FPS);
+const CL=CLIPS[K];const TMK=window.TM[K];const BS=TMK.b;const DUR=TMK.dur;window.FPS=FPS;window.FRAMES=Math.round(DUR*FPS);
 const ctx=document.getElementById('c').getContext('2d');
 const ld=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s;});
 const IM={};
@@ -44,14 +45,15 @@ async function draw(f){const t=f/FPS;ctx.fillStyle='#0d0e10';ctx.fillRect(0,0,W,
  const B=CL.bg;if(B[0]=='v'){const n=(f%B[2])+1;const i=await ld('frames/'+B[1]+'_'+String(n).padStart(4,'0')+'.jpg');if(i){ctx.save();ctx.filter='brightness(.45) saturate(.8)';ctx.drawImage(i,0,0,W,H);ctx.restore();}}
  else cover(IM[B[1]],t,'brightness(.42) saturate(.8)');
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(.5,'rgba(0,0,0,.15)');g.addColorStop(1,'rgba(0,0,0,.75)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- const nb=CL.beats.length,te=nb*BEAT;
- if(t<te){const bi=Math.min(nb-1,Math.floor(t/BEAT+1e-6)),bt=t-bi*BEAT,beat=CL.beats[bi];
-   const out=1-E((bt-(BEAT-.3))/.3);
+ const nb=CL.beats.length,te=TMK.end;
+ if(t<te){let bi=0;for(let j=0;j<nb;j++)if(t>=BS[j])bi=j;const bt=t-BS[bi],BL=(bi<nb-1?BS[bi+1]:te)-BS[bi],beat=CL.beats[bi];
+   const out=1-E((bt-(BL-.25))/.25);
    let hs=beat.map(e=>e[0]=='chip'?(e[4]||42)*1.7+30:(e[0]=='big'?e[3]*1.1:e[3]*1.2)),tot=hs.reduce((a,b)=>a+b,0);let y=820-tot/2;
    beat.forEach((e,j)=>{const a=E((bt-.15-j*.35)/.3)*out;const sc=Bk((bt-.15-j*.35)/.4);const hh=hs[j];const cy=y+hh/2;
      if(e[0]=='chip')chip(e[1],cy,e[2],e[3],a,e[4]||42);else txt(e[1],cy,e[2],e[3],a,e[0]=='big'?sc:1);y+=hh;});
-   ctx.save();ctx.globalAlpha=.75;ctx.font='600 30px Inter';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('Izvor: '+CL.src,W/2,1440);ctx.restore();
+   ctx.save();ctx.globalAlpha=.75;ctx.font='600 30px Inter';ctx.fillStyle='#fff';ctx.textAlign='center';ctx.fillText('Izvor: '+CL.src,W/2,1400);ctx.restore();
    ctx.save();ctx.font='800 30px "JetBrains Mono"';ctx.fillStyle='rgba(255,255,255,.7)';ctx.textAlign='center';ctx.fillText((bi+1)+' / '+nb,W/2,200);ctx.restore();
+   const cp=TMK.cap.find(c=>t>=c[1]-.05&&t<c[2]+.25);if(cp){ctx.save();ctx.font='800 54px Inter';ctx.textAlign='center';ctx.textBaseline='middle';const m=ctx.measureText(cp[0]).width+50;ctx.fillStyle='rgba(0,0,0,.62)';ctx.beginPath();ctx.roundRect(W/2-m/2,1300-46,m,92,16);ctx.fill();ctx.fillStyle='#FFD34D';ctx.fillText(cp[0],W/2,1302);ctx.restore();}
    const fx=bt/.22;if(fx<1&&bi>0){ctx.fillStyle='rgba(255,255,255,'+(1-fx)*.7+')';ctx.fillRect(0,0,W,H);}
  } else {const et=t-te;ctx.fillStyle='rgba(13,14,16,'+E(et/.4)*.82+')';ctx.fillRect(0,0,W,H);
    const i=IM.yt;if(i){const w=820,h=i.height*w/i.width;ctx.save();ctx.globalAlpha=E((et-.1)/.4);ctx.shadowColor='#000';ctx.shadowBlur=50;ctx.beginPath();ctx.roundRect((W-w)/2,250,w,h,24);ctx.clip();ctx.drawImage(i,(W-w)/2,250,w,h);ctx.restore();}
