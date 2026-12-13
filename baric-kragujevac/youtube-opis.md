@@ -1,11 +1,31 @@
-# YouTube: naslov i opis
+# YouTube: naslov, opis i tagovi
 
-## Predlozi naslova
-1. Barič i Kragujevac isti dan: slučajnost ili nešto više?
-2. Eksplozija u Bariču i požar u Kragujevcu: šta znamo, a šta ne
-3. 11 mrtvih u Bariču, požar u Kragujevcu 6 sati kasnije. Da li je povezano?
+## Naslov (preporuka)
+Barič i Kragujevac isti dan: slučajnost ili nešto više?
+
+Rezerve:
+- Eksplozija u Bariču i požar u Kragujevcu: šta znamo, a šta ne
+- 11 mrtvih u Bariču, požar u Kragujevcu 6 sati kasnije. Da li je povezano?
 
 ## Opis (za kopiranje)
+
+POMOZITE BARIČU: humanitarna organizacija „Srbi za Srbe" prikuplja novac za porodice čiji su domovi oštećeni u eksplozijama. Novac ide pre svega na obnovu kuća.
+Sve informacije: https://www.srbizasrbe.org/za-baric-srbi-za-srbe-pokrecu-akciju-pomoci/
+
+KAKO DA POMOGNETE (obavezno napišite namenu „Za Barič")
+Srbija:
+• SMS na 7763 (200 dinara)
+• Račun: 160-0000000279491-71, namena: Za Barič
+• PayPal: https://www.srbizasrbe.org/paypal-srbija/
+Republika Srpska: poziv na 17763 (3 KM) ili račun 56201281300241-58 (NLB Razvojna banka)
+Crna Gora: račun 510-91548-03 (OTP banka)
+Nemačka: IBAN DE87 7605 0101 0015 8913 36 (Serben für Serben e. V.)
+Austrija: IBAN AT97 3200 0000 1036 4339, BIC RLNWATWW, ili poziv na 0901 300 201 (3 EUR)
+Švajcarska: IBAN CH57 0900 0000 6133 5679 5, SWIFT POFICHBEXXX
+Ostale zemlje (SAD, Kanada, Švedska, Norveška, Australija, Slovenija): https://www.srbizasrbe.org/za-baric-srbi-za-srbe-pokrecu-akciju-pomoci/
+Organizacija ne prima robu, samo novčane donacije.
+
+———
 
 12. decembra 2026. u 03:14 serija eksplozija pogodila je fabriku „Prva iskra – Namenska" u Bariču kod Obrenovca. Najmanje 11 ljudi je poginulo, a više od 1.600 je povređeno. Oko 6 i po sati kasnije izbio je požar u fabrici „Zastava Tervo" u Kragujevcu.
 
@@ -55,3 +75,7 @@ Vatrogasna brigada Beograd: Srđan Popović, Wikimedia Commons, CC BY-SA 4.0
 Mape i šeme fabrike su ilustracije.
 
 #Barič #PrvaIskra #Kragujevac #Srbija
+
+## Tagovi (za kopiranje)
+
+Barič, eksplozija Barič, Prva iskra, Prva iskra Barič, Obrenovac, eksplozija Obrenovac, Kragujevac, požar Kragujevac, Zastava Tervo, Zastava Kragujevac, namenska industrija, eksplozija Srbija, Barič eksplozija uzrok, diverzija, VBA, JTOK, Srbi za Srbe, pomoć Barič, Za Barič, vesti Srbija
