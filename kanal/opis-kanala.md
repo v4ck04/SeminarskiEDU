@@ -17,3 +17,7 @@ Ako mislite da smo nešto propustili ili pogrešili, napišite u komentarima. Gr
 Pretplatite se i uključite zvonce, pa da zajedno gledamo kroz špijunku.
 
 Saradnja i dojave: [vaš e-mail]
+
+## Ključne reči kanala (YouTube Studio → Podešavanja → Kanal)
+
+ŠPIJUNKA špijunka "vesti Srbija" "vesti iz Srbije" "istraživačko novinarstvo" "šta se desilo" "šta znamo" analiza "analiza vesti" "Srbija danas" "aktuelno Srbija" "afere Srbija" "istraga Srbija" hronologija "provera činjenica" činjenice dokumentarac "dokumentarac Srbija" Balkan region "Republika Srpska" "Crna Gora" "nesreća Srbija" "eksplozija Srbija" Barič "Prva iskra" Kragujevac politika "srpske vesti" "objašnjeno" "bez cenzure"
