@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+.ink{background:#15171A}
+.grid{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px}
+#logo{width:800px;height:800px;position:relative;display:none;overflow:hidden}
+#banner{width:2560px;height:1440px;position:relative;display:none;overflow:hidden}
+svg{display:block}
+</style></head><body>
+<div id="logo" class="ink">
+ <svg viewBox="0 0 800 800" width="800" height="800" style="position:absolute;inset:0">
+  <rect x="0" y="0" width="800" height="800" fill="#15171A"/>
+  <path d="M265 300 C265 205 330 150 405 150 C485 150 545 205 545 285 C545 345 510 375 465 405 C430 428 420 445 420 490 L420 470" fill="none" stroke="#F2EDE3" stroke-width="92" stroke-linecap="square"/>
+  <rect x="374" y="575" width="92" height="92" fill="#D63B22"/>
+ </svg>
+</div>
+<div id="banner" class="ink grid">
+ <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 30%,#15171A 75%)"></div>
+ <div style="position:absolute;left:0;right:0;top:50%;height:6px;background:linear-gradient(90deg,transparent,#D63B22 30%,#D63B22 70%,transparent);opacity:.35;transform:translateY(260px)"></div>
+ <div style="position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;align-items:center;justify-content:center;gap:56px">
+  <svg viewBox="150 120 500 580" width="250" height="290"><path d="M265 300 C265 205 330 150 405 150 C485 150 545 205 545 285 C545 345 510 375 465 405 C430 428 420 445 420 490 L420 470" fill="none" stroke="#F2EDE3" stroke-width="92" stroke-linecap="square"/><rect x="374" y="575" width="92" height="92" fill="#D63B22"/></svg>
+  <div>
+   <div style="font:900 190px/0.9 'Inter Display';color:#F2EDE3;letter-spacing:-6px">ŠTA ZNAMO<span style="color:#D63B22">.</span></div>
+   <div style="font:600 54px Inter;color:#A9A49A;margin-top:26px;letter-spacing:.5px">Činjenice odvojene od nagađanja.</div>
+  </div>
+ </div>
+</div>
+</body></html>
