@@ -15,7 +15,7 @@ const meta = {
 
 // Извори (у изворном писму): пун облик при првом навођењу, кратак касније, „Исто“ за узастопна навођења.
 const izvori = {
-  udz: { full: "Senić, R., Milojević, S. ([ДОПУНИТИ: година]). *Ponašanje potrošača*. [ДОПУНИТИ: место издања: издавач], стр. {p}.", short: "Senić, R., Milojević, S. ([ДОПУНИТИ: година]), стр. {p}." },
+  udz: { full: "Senić, R., Milojević, S. (б. г.). *Ponašanje potrošača*, стр. {p}.", short: "Senić, R., Milojević, S. (б. г.), стр. {p}." },
   mat: { full: "Matanović, J. (2026). *Osnove psihologije marketinga*. Novi Sad: Filozofski fakultet, стр. {p}.", short: "Matanović, J. (2026), стр. {p}." },
   kat: { full: "Katz, D. (1960). The Functional Approach to the Study of Attitudes. *Public Opinion Quarterly*, 24(2), стр. {p}.", short: "Katz, D. (1960), стр. {p}." },
   fis: { full: "Fishbein, M. (1963). An Investigation of the Relationships between Beliefs about an Object and the Attitude toward that Object. *Human Relations*, 16(3), стр. {p}.", short: "Fishbein, M. (1963), стр. {p}." },
@@ -25,11 +25,11 @@ const izvori = {
   etn: { full: "Marinković, V., Stanišić, N., Kostić, M. (2011). Potrošački etnocentrizam građana Srbije. *Sociologija*, 53(1), стр. {p}.", short: "Marinković, V. et al. (2011), стр. {p}." },
   pel: { full: "Nikolić Ristić, D., Đokić, N. (2020). Stavovi potrošača prema korišćenju peleta u funkciji energetske efikasnosti. *Marketing*, 51(1), стр. {p}.", short: "Nikolić Ristić, D., Đokić, N. (2020), стр. {p}." },
   // извори слика и табела (у фусноти, према Упутству)
-  s1: { full: "Приказ аутора на основу: Senić, R., Milojević, S. ([ДОПУНИТИ: година]), стр. 120–122; Matanović, J. (2026), стр. 94.", short: "", nopage: true },
-  t1: { full: "Приказ аутора на основу: Senić, R., Milojević, S. ([ДОПУНИТИ: година]), стр. 120; Matanović, J. (2026), стр. 96; Katz, D. (1960), стр. 163–204.", short: "", nopage: true },
+  s1: { full: "Приказ аутора на основу: Senić, R., Milojević, S. (б. г.), стр. 120–122; Matanović, J. (2026), стр. 94.", short: "", nopage: true },
+  t1: { full: "Приказ аутора на основу: Senić, R., Milojević, S. (б. г.), стр. 120; Matanović, J. (2026), стр. 96; Katz, D. (1960), стр. 163–204.", short: "", nopage: true },
   s2: { full: "Приказ аутора на основу: Ajzen, I. (1991), стр. 182 и 188.", short: "", nopage: true },
-  t2: { full: "Приказ аутора на основу: Senić, R., Milojević, S. ([ДОПУНИТИ: година]), стр. 124.", short: "", nopage: true },
-  t3: { full: "Приказ аутора на основу: Senić, R., Milojević, S. ([ДОПУНИТИ: година]), стр. 126.", short: "", nopage: true },
+  t2: { full: "Приказ аутора на основу: Senić, R., Milojević, S. (б. г.), стр. 124.", short: "", nopage: true },
+  t3: { full: "Приказ аутора на основу: Senić, R., Milojević, S. (б. г.), стр. 126.", short: "", nopage: true },
   s3: { full: "Приказ аутора на основу података из: Marinković, V. et al. (2011), стр. 53–54.", short: "", nopage: true },
 };
 
@@ -168,7 +168,7 @@ const literatura = [
   "Matanović, J. (2026). *Osnove psihologije marketinga*. Novi Sad: Filozofski fakultet.",
   "Nikolić Ristić, D., Đokić, N. (2020). Stavovi potrošača prema korišćenju peleta u funkciji energetske efikasnosti. *Marketing*, 51(1), стр. 23–33.",
   "Petty, R. E., Cacioppo, J. T. (1986). The Elaboration Likelihood Model of Persuasion. *Advances in Experimental Social Psychology*, 19, стр. 123–205.",
-  "Senić, R., Milojević, S. ([ДОПУНИТИ: година]). *Ponašanje potrošača*. [ДОПУНИТИ: место издања: издавач].",
+  "Senić, R., Milojević, S. (б. г.). *Ponašanje potrošača*.",
   "Shimp, T. A., Sharma, S. (1987). Consumer Ethnocentrism: Construction and Validation of the CETSCALE. *Journal of Marketing Research*, 24(3), стр. 280–289.",
 ];
 const dopuna = null;
