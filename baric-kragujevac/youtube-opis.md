@@ -26,24 +26,25 @@ Ostale zemlje (SAD, Kanada, Švedska, Norveška, Australija, Slovenija): https:/
 Organizacija ne prima robu, samo novčane donacije.
 
 POGLAVLJA
-00:00 Ista fabrika, treći put
-00:36 Pravilo: činjenice, tvrdnje, nepoznato
-00:54 Šta je „Prva iskra"
-01:19 Crna istorija: 1952–2006
-01:46 03:14, prva detonacija
-02:19 Blok B i evakuacija Bariča
-02:39 11 mrtvih, 1.600 povređenih
-03:10 09:45, požar u Kragujevcu
-03:20 Ispravka: nije bila eksplozija
-04:05 Barič i Kragujevac, jedno pored drugog
-04:35 VBA: „Nemamo pokazatelja veze"
-04:53 Diverzija, nesreća ili ljudski faktor?
-05:11 Previše eksploziva u fabrici?
-05:27 Istraga tužilaštva
-05:39 Municija i Ukrajina: tvrdnje bez dokaza
-06:29 Reakcije: Rusija, EU, Vučić
-06:59 Šta znamo, a šta ne
-07:34 Zaključak
+00:00 Noć u Bariču: prvi snimci
+00:42 Ista fabrika, treći put
+01:18 Pravilo: činjenice, tvrdnje, nepoznato
+01:36 Šta je „Prva iskra"
+02:01 Crna istorija: 1952–2006
+02:28 03:14, prva detonacija
+03:09 Blok B i evakuacija Bariča
+03:45 11 mrtvih, 1.600 povređenih
+04:16 09:45, požar u Kragujevcu
+04:26 Ispravka: nije bila eksplozija
+05:11 Barič i Kragujevac, jedno pored drugog
+05:41 VBA: „Nemamo pokazatelja veze"
+05:59 Diverzija, nesreća ili ljudski faktor?
+06:17 Previše eksploziva u fabrici?
+06:33 Istraga tužilaštva
+06:45 Municija i Ukrajina: tvrdnje bez dokaza
+07:35 Reakcije: Rusija, EU, Vučić
+08:05 Šta znamo, a šta ne
+08:40 Zaključak
 
 ———
 
