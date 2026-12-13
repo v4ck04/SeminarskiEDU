@@ -9,7 +9,7 @@ Rezerve:
 
 ## Opis (za kopiranje)
 
-POMOZITE BARIČU: humanitarna organizacija „Srbi za Srbe" prikuplja novac za porodice čiji su domovi oštećeni u eksplozijama. Novac ide pre svega na obnovu kuća.
+POMOZITE BARIČU: posle eksplozije u fabrici „Prva iskra" u Bariču kod Obrenovca, „Srbi za Srbe" prikupljaju novac za porodice čije su kuće oštećene. Novac ide pre svega na obnovu domova.
 Sve informacije: https://www.srbizasrbe.org/za-baric-srbi-za-srbe-pokrecu-akciju-pomoci/
 
 KAKO DA POMOGNETE (obavezno napišite namenu „Za Barič")
@@ -25,7 +25,26 @@ Austrija: IBAN AT97 3200 0000 1036 4339, BIC RLNWATWW, ili poziv na 0901 300 201
 Ostale zemlje (SAD, Kanada, Švedska, Norveška, Australija, Slovenija): https://www.srbizasrbe.org/za-baric-srbi-za-srbe-pokrecu-akciju-pomoci/
 Organizacija ne prima robu, samo novčane donacije.
 
+POGLAVLJA
+00:00 Uvod
+00:36 Pravilo ovog videa
+00:54 Šta je „Prva iskra"
+01:19 Istorija nesreća
+01:45 Barič, sat po sat
+02:39 Žrtve
+03:10 Kragujevac, 09:45
+03:39 Požar u brojkama
+04:05 Jedno pored drugog
+04:35 Šta kaže VBA
+04:53 Diverzija ili nesreća?
+05:39 Kontekst: municija i Ukrajina
+06:29 Reakcije
+06:59 Šta znamo, a šta ne
+07:34 Zaključak
+
 ———
+
+Eksplozija u Bariču i požar u Kragujevcu isti dan: da li su povezani? Šta znamo, a šta ne.
 
 12. decembra 2026. u 03:14 serija eksplozija pogodila je fabriku „Prva iskra – Namenska" u Bariču kod Obrenovca. Najmanje 11 ljudi je poginulo, a više od 1.600 je povređeno. Oko 6 i po sati kasnije izbio je požar u fabrici „Zastava Tervo" u Kragujevcu.
 
@@ -35,22 +54,6 @@ Napomena: u Kragujevcu nije bilo eksplozije u fabrici „Zastava oružje". Gorel
 
 Svi prikazi fabrike i mape su šematski. Brojke su sa dana snimanja i mogu se promeniti kako istraga bude napredovala.
 
-POGLAVLJA
-0:00 Uvod
-0:36 Pravilo ovog videa
-0:54 Šta je „Prva iskra"
-1:19 Istorija nesreća
-1:45 Barič, sat po sat
-2:39 Žrtve
-3:10 Kragujevac, 09:45
-3:39 Požar u brojkama
-4:05 Jedno pored drugog
-4:35 Šta kaže VBA
-4:53 Diverzija ili nesreća?
-5:39 Kontekst: municija i Ukrajina
-6:29 Reakcije
-6:59 Šta znamo, a šta ne
-7:34 Zaključak
 
 IZVORI
 BBC News na srpskom (Danas): https://www.danas.rs/bbc-news-serbian/eksplozije-u-baricu-kod-beograda-sta-znamo-do-sada/
