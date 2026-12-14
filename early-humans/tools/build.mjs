@@ -322,8 +322,8 @@ function overlays() {
     const word_ = 'Australopithecus', k = 7, st = [];
     for (let i = 1; i <= k; i++) st.push({ t: w.s + (w.e - w.s) * ((i - 1) / k), text: word_.slice(0, Math.ceil((word_.length * i) / k)), big: true });
     typer(w.s, e, 'left:30px;top:540px', '#f7f21a', 140, st, 'blurR'); }
-  // 13. social lower thirds (host WL)
-  { const tw = W('Twitter', 211).s, fb = W('Facebook,', 212).s, e = END0;
+  // 13. social lower thirds (host WL; v1 only, the v2 voiceover names no social handles)
+  if (MODE === 'host') { const tw = W('Twitter', 211).s, fb = W('Facebook,', 212).s, e = END0;
     const box = (t) => `<div class="lt">${t}</div>`;
     const a = add(tw, e, 'right:34px;top:458px', box('TWITTER.COM/CURIOLAB')); anim(a, tw, e, 'flyR', null, 'swipe');
     const b = add(fb, e, 'right:34px;top:540px', box('FACEBOOK.COM/CURIOLAB')); anim(b, fb, e, 'flyR', null, 'swipe'); }
@@ -484,13 +484,13 @@ ${FONTS}
   font-family:'Lobster',cursive;font-size:30px;color:#3fdc2a;text-align:center;line-height:66px}
 </style>
 <div id="root" data-composition-id="endcard" data-width="1280" data-height="720" data-layout-allow-overlap>
-  <div id="e-sub">SUBSCRIBE TO CURIO LAB</div>
-  <div class="e-lab" style="left:110px;top:170px">MORE CURIO LAB!</div>
+  <div id="e-sub">SUBSCRIBE TO UNDERDOODLE</div>
+  <div class="e-lab" style="left:110px;top:170px">MORE UNDERDOODLE!</div>
   <div class="e-lab" style="left:1045px;top:170px">AND MORE!</div>
   <div class="e-th" id="e-th1">${thumbHost}<div class="e-cap">THE SEX LIVES OF EARLY HUMANS</div></div>
   <div class="e-th" id="e-th2"><img src="assets/img/globe-africa.svg" style="position:absolute;left:100px;top:10px;width:160px"><div class="e-cap">WHERE DID WE COME FROM?</div></div>
   <svg id="e-curl" viewBox="0 0 260 200"><path d="M260,0 L260,200 L60,200 Z" fill="#2fbf3c"/><path d="M260,0 L60,200 Q150,170 200,120 Q240,70 260,0Z" fill="#7be57a"/></svg>
-  <div id="e-logo">C</div>
+  <div id="e-logo">U</div>
 </div>
 <script>
 const tl = gsap.timeline({ paused: true });
@@ -525,7 +525,7 @@ const index = `<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1280, height=720" />
-    <title>The Sex Lives of Early Humans (Curio Lab)</title>
+    <title>The Sex Lives of Early Humans (Underdoodle)</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       * { margin: 0; padding: 0; box-sizing: border-box; }

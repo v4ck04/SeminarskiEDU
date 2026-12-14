@@ -46,7 +46,7 @@ To preview and edit live, run `node ../.agents/skills/hyperframes/scripts/plugin
 
 ## Placeholders to change
 
-- The show name "Curio Lab" and the handles `TWITTER.COM/CURIOLAB` and `FACEBOOK.COM/CURIOLAB` are placeholders. Search for them in `tools/build.mjs` and `voiceover/script.json`, rebuild, and regenerate the voiceover if you change the spoken name.
+- v2 is branded **Underdoodle**: intro logo, end card, thumbnail and the spoken outro ("an episode of Underdoodle"). The outro was re-voiced on its own (`voiceover/outro.mp3`, spliced into `voiceover/body.mp3`; the previous body is kept as `voiceover/body_v1.mp3`) and no longer mentions Twitter or Facebook. The finished v1 file (`final/early-humans-recreation.mp4`) still says "Curio Lab"; to rebuild v1 exactly, restore `body_v1.*` as `body.*` first.
 
 ## Thumbnail
 

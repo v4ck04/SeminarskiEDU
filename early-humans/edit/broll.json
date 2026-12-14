@@ -1,89 +1,623 @@
 {
-  "_doc": "B-roll edit list. p = object-position (which part of a tall photo fills the frame). Each cut: t = start on the film timeline (s), a = asset key in broll/sources.tsv (null = nothing: bumper/card cover it), src = seconds into the source clip, m = camera move (in, out, L, R, up, down, hold), z = extra zoom (punch-in), o = zoom focus 'x% y%', note = the line it illustrates. A cut lasts until the next one. Run tools/prep_broll.py after editing, then tools/build.mjs.",
-  "cuts": [
-    { "t": 0.0,    "a": "sci_chemist",    "src": 2,   "m": "in",   "note": "Scientists might seem like the only group" },
-    { "t": 2.8,    "a": "sci_chemist",    "src": 4.8, "m": "hold", "z": 1.35, "o": "55% 35%", "note": "aren't really into" },
-    { "t": 3.7,    "a": "gossip",         "src": 8,   "m": "L",    "note": "a good gossipy sex scandal" },
-    { "t": 5.7,    "a": "sci_team",       "src": 2,   "m": "in",   "note": "But that, in fact, is not true" },
-    { "t": 8.4,    "a": "couple_kiss",    "src": 4,   "m": "in",   "note": "They love to talk about sex!" },
-    { "t": 10.5,   "a": "cave_paint",     "src": 0,   "m": "up",   "note": "sex lives of our prehistoric ancestors" },
-    { "t": 13.75,  "a": null,             "note": "bumper" },
-    { "t": 17.6,   "a": "sci_team",       "src": 7,   "m": "R",    "note": "So, scientists are currently gossiping" },
-    { "t": 20.7,   "a": "diorama",        "src": 0,   "m": "in",   "o": "45% 55%", "note": "our early ancestors" },
-    { "t": 22.5,   "a": "crowd",          "src": 3,   "m": "in",   "note": "the first Homo sapiens" },
-    { "t": 24.3,   "a": "neander_museum2","src": 0,   "m": "out",  "o": "60% 40%", "note": "interbred with some other species" },
-    { "t": 26.8,   "a": "chimp",          "src": 5,   "m": "in",   "note": "Which is weird" },
-    { "t": 28.45,  "a": "sci_chemist",    "src": 14,  "m": "in",   "note": "accepted by the scientific community" },
-    { "t": 30.82,  "a": "crowd",          "src": 8,   "m": "L",    "note": "Homo sapiens, like me and probably you" },
-    { "t": 33.45,  "a": "savanna",        "src": 10,  "m": "in",   "note": "originated in Africa, 200,000 years ago" },
-    { "t": 37.42,  "a": "elephants",      "src": 1,   "m": "R",    "note": "they stayed there" },
-    { "t": 39.53,  "a": "savanna2",       "src": 1,   "m": "in",   "note": "140,000 years" },
-    { "t": 41.68,  "a": "savanna2",       "src": 3.15,"m": "hold", "z": 1.3, "o": "50% 55%", "note": "get frisky" },
-    { "t": 43.21,  "a": "hiker",          "src": 3,   "m": "in",   "note": "struck out into the unknown" },
-    { "t": 45.41,  "a": "desert_walk",    "src": 2,   "m": "in",   "note": "adventurous humans discovered" },
-    { "t": 49.6,   "a": "cave_forest",    "src": 10,  "m": "in",   "note": "an older, more primitive" },
-    { "t": 51.5,   "a": "neander_face",   "src": 0,   "m": "in",   "p": "50% 35%", "o": "50% 40%", "note": "bigger-boned species of great ape" },
-    { "t": 53.66,  "a": "neander_museum", "src": 0,   "m": "in",   "o": "45% 40%", "note": "we call Neanderthal" },
-    { "t": 55.07,  "a": "neander_museum2","src": 0,   "m": "L",    "z": 1.15, "o": "55% 40%", "note": "You may call them Neander-thals" },
-    { "t": 57.0,   "a": "sci_team",       "src": 10,  "m": "in",   "note": "but we, in the scientific community" },
-    { "t": 61.0,   "a": "neander_camp",   "src": 0,   "m": "R",    "note": "what they called themselves" },
-    { "t": 62.6,   "a": "cave_forest",    "src": 25,  "m": "in",   "note": "the cave where their first fossils were found" },
-    { "t": 66.8,   "a": "neander_skull",  "src": 0,   "m": "in",   "o": "52% 40%", "note": "It was Neander-tal. Not Neander-thal." },
-    { "t": 70.19,  "a": "skeletons",      "src": 0,   "m": "L",    "note": "Neanderthals are related to humans" },
-    { "t": 73.1,   "a": "dna_green",      "src": 6,   "m": "in",   "note": "evolutionary lines had split" },
-    { "t": 75.49,  "a": "dna_green",      "src": 8.39,"m": "hold", "z": 1.25, "note": "350,000" },
-    { "t": 76.22,  "a": "dna_green",      "src": 9.12,"m": "out",  "z": 1.45, "note": "years before" },
-    { "t": 77.45,  "a": "neander_museum", "src": 0,   "m": "R",    "z": 1.1, "o": "50% 45%", "note": "not the same species" },
-    { "t": 81.0,   "a": "couple2",        "src": 4,   "m": "in",   "note": "did that prevent them from getting it on? No!" },
-    { "t": 84.55,  "a": "couple_kiss",    "src": 12,  "m": "in",   "note": "similar enough species" },
-    { "t": 87.7,   "a": "baby",           "src": 1,   "m": "in",   "note": "viable offspring" },
-    { "t": 89.85,  "a": "microscope",     "src": 2,   "m": "in",   "note": "Studies have shown" },
-    { "t": 92.3,   "a": "neander_camp",   "src": 0,   "m": "out",  "o": "40% 70%", "note": "went extinct 40,000 years ago" },
-    { "t": 95.2,   "a": "crowd_bw",       "src": 2,   "m": "in",   "note": "they live on... in us" },
-    { "t": 97.47,  "a": "dna_blue",       "src": 3,   "m": "in",   "note": "according to this research" },
-    { "t": 99.53,  "a": "dna_blue",       "src": 5.06,"m": "hold", "z": 1.3, "note": "1 - 4 percent" },
-    { "t": 100.38, "a": "dna_blue",       "src": 5.91,"m": "out",  "z": 1.1, "note": "of human DNA" },
-    { "t": 101.25, "a": "dna_green",      "src": 12,  "m": "in",   "note": "is actually Neanderthal DNA" },
-    { "t": 102.61, "a": "gentleman",      "src": 0,   "m": "in",   "p": "50% 22%", "o": "50% 30%", "note": "unstitch your family crest from your smoking jacket" },
-    { "t": 106.16, "a": "skulls",         "src": 0,   "m": "in",   "o": "45% 55%", "note": "not the only ancient hominids" },
-    { "t": 109.8,  "a": "diorama",        "src": 0,   "m": "L",    "z": 1.15, "o": "60% 60%", "note": "humankind had intimate relations with" },
-    { "t": 112.06, "a": "cave_dark",      "src": 1,   "m": "in",   "note": "The recently discovered Denisovans" },
-    { "t": 112.9,  "a": "cave_dark",      "src": 1.84,"m": "in",   "z": 1.3, "note": "Denisovans" },
-    { "t": 116.2,  "a": "neander_camp",   "src": 0,   "m": "L",    "z": 1.2, "o": "30% 70%", "note": "more in common with Neanderthals" },
-    { "t": 117.95, "a": "rice",           "src": 2,   "m": "in",   "note": "people all over Southeast Asia" },
-    { "t": 120.61, "a": "crowd",          "src": 10,  "m": "R",    "note": "a lot more choices of people" },
-    { "t": 123.44, "a": "chimp",          "src": 15,  "m": "in",   "note": "or, you know, sort of people" },
-    { "t": 125.58, "a": "cave_paint",     "src": 0,   "m": "down", "z": 1.1, "note": "to mate with back in the olden days" },
-    { "t": 127.63, "a": "skeletons",      "src": 0,   "m": "in",   "o": "50% 45%", "note": "messing with your conception of humanity" },
-    { "t": 131.1,  "a": "gorilla_leaves", "src": 2,   "m": "in",   "note": "some of your ancestors may, in fact" },
-    { "t": 133.9,  "a": "gorilla_vid",    "src": 3,   "m": "in",   "note": "sexy times with gorillas" },
-    { "t": 136.97, "a": "microscope",     "src": 6,   "m": "in",   "note": "The reason they think this ... genome" },
-    { "t": 140.2,  "a": "head_louse",     "src": 0,   "m": "in",   "z": 1.5, "o": "49% 45%", "note": "the genome of lice" },
-    { "t": 142.2,  "a": "mouse",          "src": 2,   "m": "in",   "note": "clicking away from the video" },
-    { "t": 146.92, "a": "elephants",      "src": 4,   "m": "L",    "note": "most species of mammals" },
-    { "t": 150.7,  "a": "gorilla_vid",    "src": 12,  "m": "in",   "note": "lives on them and only them" },
-    { "t": 153.02, "a": "chimp",          "src": 30,  "m": "in",   "z": 1.2, "note": "all over them" },
-    { "t": 154.4,  "a": "crowd_bw",       "src": 8,   "m": "R",    "note": "humans are a little different" },
-    { "t": 156.19, "a": "hair",           "src": 5,   "m": "in",   "note": "isolated pockets of hair" },
-    { "t": 160.7,  "a": "head_louse",     "src": 0,   "m": "in",   "z": 1.9, "o": "49% 45%", "note": "head lice" },
-    { "t": 162.17, "a": null,             "note": "PUBIC LICE card" },
-    { "t": 171.93, "a": "shocked",        "src": 5.6,   "m": "in",   "note": "No! God, no!" },
-    { "t": 173.22, "a": "shocked",        "src": 6.89,"m": "hold", "z": 1.4, "o": "50% 30%", "note": "Why did we even look into this?" },
-    { "t": 175.0,  "a": "gorilla_leaves", "src": 10,  "m": "R",    "note": "even if our ancestors were having sex with gorillas" },
-    { "t": 178.6,  "a": "gorilla_vid",    "src": 15,  "m": "in",   "note": "which, hopefully, they weren't" },
-    { "t": 182.4,  "a": "savanna",        "src": 30,  "m": "out",  "z": 1.2, "note": "3.3 million years ago" },
-    { "t": 185.8,  "a": "shower",         "src": 5,   "m": "in",   "note": "run straight to the shower" },
-    { "t": 188.0,  "a": "shower",         "src": 7.2, "m": "in",   "z": 1.4, "o": "50% 20%", "note": "scrub your skin off with a pumice stone" },
-    { "t": 190.87, "a": "skeletons",      "src": 0,   "m": "in",   "z": 1.15, "o": "78% 70%", "note": "But still. Dang!" },
-    { "t": 192.9,  "a": "skeletons",      "src": 0,   "m": "in",   "z": 2.0, "o": "82% 78%", "note": "Australopithecus, you dirty dog" },
-    { "t": 195.89, "a": "library",        "src": 1,   "m": "in",   "note": "watch an episode of Curio Lab again" },
-    { "t": 200.9,  "a": "phone",          "src": 1,   "m": "in",   "note": "please subscribe" },
-    { "t": 202.7,  "a": "sci_chemist",    "src": 20,  "m": "L",    "note": "learn more horribly disturbing facts" },
-    { "t": 206.9,  "a": "typing",         "src": 1,   "m": "in",   "note": "questions, or comments, or ideas" },
-    { "t": 211.8,  "a": "phone",          "src": 5,   "m": "in",   "note": "Twitter and Facebook" },
-    { "t": 213.26, "a": "phone",          "src": 6.46,"m": "hold", "z": 1.25, "note": "on Facebook" },
-    { "t": 215.2,  "a": "typing",         "src": 6,   "m": "R",    "note": "YouTube comments below" },
-    { "t": 218.9,  "a": "crowd",          "src": 12,  "m": "in",   "note": "we'll see you next time" },
-    { "t": 220.45, "a": null,             "note": "end card" }
-  ]
+ "_doc": "B-roll edit list. p = object-position (which part of a tall photo fills the frame). Each cut: t = start on the film timeline (s), a = asset key in broll/sources.tsv (null = nothing: bumper/card cover it), src = seconds into the source clip, m = camera move (in, out, L, R, up, down, hold), z = extra zoom (punch-in), o = zoom focus 'x% y%', note = the line it illustrates. A cut lasts until the next one. Run tools/prep_broll.py after editing, then tools/build.mjs.",
+ "cuts": [
+  {
+   "t": 0.0,
+   "a": "sci_chemist",
+   "src": 2,
+   "m": "in",
+   "note": "Scientists might seem like the only group"
+  },
+  {
+   "t": 2.8,
+   "a": "sci_chemist",
+   "src": 4.8,
+   "m": "hold",
+   "z": 1.35,
+   "o": "55% 35%",
+   "note": "aren't really into"
+  },
+  {
+   "t": 3.7,
+   "a": "gossip",
+   "src": 8,
+   "m": "L",
+   "note": "a good gossipy sex scandal"
+  },
+  {
+   "t": 5.7,
+   "a": "sci_team",
+   "src": 2,
+   "m": "in",
+   "note": "But that, in fact, is not true"
+  },
+  {
+   "t": 8.4,
+   "a": "couple_kiss",
+   "src": 4,
+   "m": "in",
+   "note": "They love to talk about sex!"
+  },
+  {
+   "t": 10.5,
+   "a": "cave_paint",
+   "src": 0,
+   "m": "up",
+   "note": "sex lives of our prehistoric ancestors"
+  },
+  {
+   "t": 13.75,
+   "a": null,
+   "note": "bumper"
+  },
+  {
+   "t": 17.6,
+   "a": "sci_team",
+   "src": 7,
+   "m": "R",
+   "note": "So, scientists are currently gossiping"
+  },
+  {
+   "t": 20.7,
+   "a": "diorama",
+   "src": 0,
+   "m": "in",
+   "o": "45% 55%",
+   "note": "our early ancestors"
+  },
+  {
+   "t": 22.5,
+   "a": "crowd",
+   "src": 3,
+   "m": "in",
+   "note": "the first Homo sapiens"
+  },
+  {
+   "t": 24.3,
+   "a": "neander_museum2",
+   "src": 0,
+   "m": "out",
+   "o": "60% 40%",
+   "note": "interbred with some other species"
+  },
+  {
+   "t": 26.8,
+   "a": "chimp",
+   "src": 5,
+   "m": "in",
+   "note": "Which is weird"
+  },
+  {
+   "t": 28.45,
+   "a": "sci_chemist",
+   "src": 14,
+   "m": "in",
+   "note": "accepted by the scientific community"
+  },
+  {
+   "t": 30.82,
+   "a": "crowd",
+   "src": 8,
+   "m": "L",
+   "note": "Homo sapiens, like me and probably you"
+  },
+  {
+   "t": 33.45,
+   "a": "savanna",
+   "src": 10,
+   "m": "in",
+   "note": "originated in Africa, 200,000 years ago"
+  },
+  {
+   "t": 37.42,
+   "a": "elephants",
+   "src": 1,
+   "m": "R",
+   "note": "they stayed there"
+  },
+  {
+   "t": 39.53,
+   "a": "savanna2",
+   "src": 1,
+   "m": "in",
+   "note": "140,000 years"
+  },
+  {
+   "t": 41.68,
+   "a": "savanna2",
+   "src": 3.15,
+   "m": "hold",
+   "z": 1.3,
+   "o": "50% 55%",
+   "note": "get frisky"
+  },
+  {
+   "t": 43.21,
+   "a": "hiker",
+   "src": 3,
+   "m": "in",
+   "note": "struck out into the unknown"
+  },
+  {
+   "t": 45.41,
+   "a": "desert_walk",
+   "src": 2,
+   "m": "in",
+   "note": "adventurous humans discovered"
+  },
+  {
+   "t": 49.6,
+   "a": "cave_forest",
+   "src": 10,
+   "m": "in",
+   "note": "an older, more primitive"
+  },
+  {
+   "t": 51.5,
+   "a": "neander_face",
+   "src": 0,
+   "m": "in",
+   "p": "50% 35%",
+   "o": "50% 40%",
+   "note": "bigger-boned species of great ape"
+  },
+  {
+   "t": 53.66,
+   "a": "neander_museum",
+   "src": 0,
+   "m": "in",
+   "o": "45% 40%",
+   "note": "we call Neanderthal"
+  },
+  {
+   "t": 55.07,
+   "a": "neander_museum2",
+   "src": 0,
+   "m": "L",
+   "z": 1.15,
+   "o": "55% 40%",
+   "note": "You may call them Neander-thals"
+  },
+  {
+   "t": 57.0,
+   "a": "sci_team",
+   "src": 10,
+   "m": "in",
+   "note": "but we, in the scientific community"
+  },
+  {
+   "t": 61.0,
+   "a": "neander_camp",
+   "src": 0,
+   "m": "R",
+   "note": "what they called themselves"
+  },
+  {
+   "t": 62.6,
+   "a": "cave_forest",
+   "src": 25,
+   "m": "in",
+   "note": "the cave where their first fossils were found"
+  },
+  {
+   "t": 66.8,
+   "a": "neander_skull",
+   "src": 0,
+   "m": "in",
+   "o": "52% 40%",
+   "note": "It was Neander-tal. Not Neander-thal."
+  },
+  {
+   "t": 70.19,
+   "a": "skeletons",
+   "src": 0,
+   "m": "L",
+   "note": "Neanderthals are related to humans"
+  },
+  {
+   "t": 73.1,
+   "a": "dna_green",
+   "src": 6,
+   "m": "in",
+   "note": "evolutionary lines had split"
+  },
+  {
+   "t": 75.49,
+   "a": "dna_green",
+   "src": 8.39,
+   "m": "hold",
+   "z": 1.25,
+   "note": "350,000"
+  },
+  {
+   "t": 76.22,
+   "a": "dna_green",
+   "src": 9.12,
+   "m": "out",
+   "z": 1.45,
+   "note": "years before"
+  },
+  {
+   "t": 77.45,
+   "a": "neander_museum",
+   "src": 0,
+   "m": "R",
+   "z": 1.1,
+   "o": "50% 45%",
+   "note": "not the same species"
+  },
+  {
+   "t": 81.0,
+   "a": "couple2",
+   "src": 4,
+   "m": "in",
+   "note": "did that prevent them from getting it on? No!"
+  },
+  {
+   "t": 84.55,
+   "a": "couple_kiss",
+   "src": 12,
+   "m": "in",
+   "note": "similar enough species"
+  },
+  {
+   "t": 87.7,
+   "a": "baby",
+   "src": 1,
+   "m": "in",
+   "note": "viable offspring"
+  },
+  {
+   "t": 89.85,
+   "a": "microscope",
+   "src": 2,
+   "m": "in",
+   "note": "Studies have shown"
+  },
+  {
+   "t": 92.3,
+   "a": "neander_camp",
+   "src": 0,
+   "m": "out",
+   "o": "40% 70%",
+   "note": "went extinct 40,000 years ago"
+  },
+  {
+   "t": 95.2,
+   "a": "crowd_bw",
+   "src": 2,
+   "m": "in",
+   "note": "they live on... in us"
+  },
+  {
+   "t": 97.47,
+   "a": "dna_blue",
+   "src": 3,
+   "m": "in",
+   "note": "according to this research"
+  },
+  {
+   "t": 99.53,
+   "a": "dna_blue",
+   "src": 5.06,
+   "m": "hold",
+   "z": 1.3,
+   "note": "1 - 4 percent"
+  },
+  {
+   "t": 100.38,
+   "a": "dna_blue",
+   "src": 5.91,
+   "m": "out",
+   "z": 1.1,
+   "note": "of human DNA"
+  },
+  {
+   "t": 101.25,
+   "a": "dna_green",
+   "src": 12,
+   "m": "in",
+   "note": "is actually Neanderthal DNA"
+  },
+  {
+   "t": 102.61,
+   "a": "gentleman",
+   "src": 0,
+   "m": "in",
+   "p": "50% 22%",
+   "o": "50% 30%",
+   "note": "unstitch your family crest from your smoking jacket"
+  },
+  {
+   "t": 106.16,
+   "a": "skulls",
+   "src": 0,
+   "m": "in",
+   "o": "45% 55%",
+   "note": "not the only ancient hominids"
+  },
+  {
+   "t": 109.8,
+   "a": "diorama",
+   "src": 0,
+   "m": "L",
+   "z": 1.15,
+   "o": "60% 60%",
+   "note": "humankind had intimate relations with"
+  },
+  {
+   "t": 112.06,
+   "a": "cave_dark",
+   "src": 1,
+   "m": "in",
+   "note": "The recently discovered Denisovans"
+  },
+  {
+   "t": 112.9,
+   "a": "cave_dark",
+   "src": 1.84,
+   "m": "in",
+   "z": 1.3,
+   "note": "Denisovans"
+  },
+  {
+   "t": 116.2,
+   "a": "neander_camp",
+   "src": 0,
+   "m": "L",
+   "z": 1.2,
+   "o": "30% 70%",
+   "note": "more in common with Neanderthals"
+  },
+  {
+   "t": 117.95,
+   "a": "rice",
+   "src": 2,
+   "m": "in",
+   "note": "people all over Southeast Asia"
+  },
+  {
+   "t": 120.61,
+   "a": "crowd",
+   "src": 10,
+   "m": "R",
+   "note": "a lot more choices of people"
+  },
+  {
+   "t": 123.44,
+   "a": "chimp",
+   "src": 15,
+   "m": "in",
+   "note": "or, you know, sort of people"
+  },
+  {
+   "t": 125.58,
+   "a": "cave_paint",
+   "src": 0,
+   "m": "down",
+   "z": 1.1,
+   "note": "to mate with back in the olden days"
+  },
+  {
+   "t": 127.63,
+   "a": "skeletons",
+   "src": 0,
+   "m": "in",
+   "o": "50% 45%",
+   "note": "messing with your conception of humanity"
+  },
+  {
+   "t": 131.1,
+   "a": "gorilla_leaves",
+   "src": 2,
+   "m": "in",
+   "note": "some of your ancestors may, in fact"
+  },
+  {
+   "t": 133.9,
+   "a": "gorilla_vid",
+   "src": 3,
+   "m": "in",
+   "note": "sexy times with gorillas"
+  },
+  {
+   "t": 136.97,
+   "a": "microscope",
+   "src": 6,
+   "m": "in",
+   "note": "The reason they think this ... genome"
+  },
+  {
+   "t": 140.2,
+   "a": "head_louse",
+   "src": 0,
+   "m": "in",
+   "z": 1.5,
+   "o": "49% 45%",
+   "note": "the genome of lice"
+  },
+  {
+   "t": 142.2,
+   "a": "mouse",
+   "src": 2,
+   "m": "in",
+   "note": "clicking away from the video"
+  },
+  {
+   "t": 146.92,
+   "a": "elephants",
+   "src": 4,
+   "m": "L",
+   "note": "most species of mammals"
+  },
+  {
+   "t": 150.7,
+   "a": "gorilla_vid",
+   "src": 12,
+   "m": "in",
+   "note": "lives on them and only them"
+  },
+  {
+   "t": 153.02,
+   "a": "chimp",
+   "src": 30,
+   "m": "in",
+   "z": 1.2,
+   "note": "all over them"
+  },
+  {
+   "t": 154.4,
+   "a": "crowd_bw",
+   "src": 8,
+   "m": "R",
+   "note": "humans are a little different"
+  },
+  {
+   "t": 156.19,
+   "a": "hair",
+   "src": 5,
+   "m": "in",
+   "note": "isolated pockets of hair"
+  },
+  {
+   "t": 160.7,
+   "a": "head_louse",
+   "src": 0,
+   "m": "in",
+   "z": 1.9,
+   "o": "49% 45%",
+   "note": "head lice"
+  },
+  {
+   "t": 162.17,
+   "a": null,
+   "note": "PUBIC LICE card"
+  },
+  {
+   "t": 171.93,
+   "a": "shocked",
+   "src": 5.6,
+   "m": "in",
+   "note": "No! God, no!"
+  },
+  {
+   "t": 173.22,
+   "a": "shocked",
+   "src": 6.89,
+   "m": "hold",
+   "z": 1.4,
+   "o": "50% 30%",
+   "note": "Why did we even look into this?"
+  },
+  {
+   "t": 175.0,
+   "a": "gorilla_leaves",
+   "src": 10,
+   "m": "R",
+   "note": "even if our ancestors were having sex with gorillas"
+  },
+  {
+   "t": 178.6,
+   "a": "gorilla_vid",
+   "src": 15,
+   "m": "in",
+   "note": "which, hopefully, they weren't"
+  },
+  {
+   "t": 182.4,
+   "a": "savanna",
+   "src": 30,
+   "m": "out",
+   "z": 1.2,
+   "note": "3.3 million years ago"
+  },
+  {
+   "t": 185.8,
+   "a": "shower",
+   "src": 5,
+   "m": "in",
+   "note": "run straight to the shower"
+  },
+  {
+   "t": 188.0,
+   "a": "shower",
+   "src": 7.2,
+   "m": "in",
+   "z": 1.4,
+   "o": "50% 20%",
+   "note": "scrub your skin off with a pumice stone"
+  },
+  {
+   "t": 190.87,
+   "a": "skeletons",
+   "src": 0,
+   "m": "in",
+   "z": 1.15,
+   "o": "78% 70%",
+   "note": "But still. Dang!"
+  },
+  {
+   "t": 192.9,
+   "a": "skeletons",
+   "src": 0,
+   "m": "in",
+   "z": 2.0,
+   "o": "82% 78%",
+   "note": "Australopithecus, you dirty dog"
+  },
+  {
+   "t": 195.85,
+   "a": "library",
+   "src": 1,
+   "m": "in",
+   "note": "watch an episode of Underdoodle again"
+  },
+  {
+   "t": 200.7,
+   "a": "phone",
+   "src": 1,
+   "m": "in",
+   "note": "please subscribe"
+  },
+  {
+   "t": 202.5,
+   "a": "sci_chemist",
+   "src": 20,
+   "m": "L",
+   "note": "learn more horribly disturbing facts"
+  },
+  {
+   "t": 206.3,
+   "a": "typing",
+   "src": 1,
+   "m": "in",
+   "note": "questions, or comments, or ideas"
+  },
+  {
+   "t": 211.95,
+   "a": "phone",
+   "src": 5,
+   "m": "in",
+   "note": "get in touch with us"
+  },
+  {
+   "t": 213.2,
+   "a": "typing",
+   "src": 6,
+   "m": "R",
+   "note": "in the YouTube comments below"
+  },
+  {
+   "t": 217.4,
+   "a": "crowd",
+   "src": 12,
+   "m": "in",
+   "note": "we'll see you next time"
+  },
+  {
+   "t": 219.134,
+   "a": null,
+   "note": "end card"
+  }
+ ]
 }

@@ -78,13 +78,12 @@ Every cut of `final/early-humans-recreation-v2.mp4`. The voiceover, text graphic
 | 3:05.80 | 3:08.00 | 2.20 | `shower` | slow push in | run straight to the shower |
 | 3:08.00 | 3:10.87 | 2.87 | `shower` | slow push in, punch-in x1.4 | scrub your skin off with a pumice stone |
 | 3:10.87 | 3:12.90 | 2.03 | `skeletons` | slow push in, punch-in x1.15 | But still. Dang! |
-| 3:12.90 | 3:15.89 | 2.99 | `skeletons` | slow push in, punch-in x2.0 | Australopithecus, you dirty dog |
-| 3:15.89 | 3:20.90 | 5.01 | `library` | slow push in | watch an episode of Curio Lab again |
-| 3:20.90 | 3:22.70 | 1.80 | `phone` | slow push in | please subscribe |
-| 3:22.70 | 3:26.90 | 4.20 | `sci_chemist` | pan left | learn more horribly disturbing facts |
-| 3:26.90 | 3:31.80 | 4.90 | `typing` | slow push in | questions, or comments, or ideas |
-| 3:31.80 | 3:33.26 | 1.46 | `phone` | slow push in | Twitter and Facebook |
-| 3:33.26 | 3:35.20 | 1.94 | `phone` | hold, punch-in x1.25 | on Facebook |
-| 3:35.20 | 3:38.90 | 3.70 | `typing` | pan right | YouTube comments below |
-| 3:38.90 | 3:40.45 | 1.55 | `crowd` | slow push in | we'll see you next time |
-| 3:40.45 | 3:51.85 | 11.40 | End card | — | subscribe card |
+| 3:12.90 | 3:15.85 | 2.95 | `skeletons` | slow push in, punch-in x2.0 | Australopithecus, you dirty dog |
+| 3:15.85 | 3:20.70 | 4.85 | `library` | slow push in | watch an episode of Underdoodle again |
+| 3:20.70 | 3:22.50 | 1.80 | `phone` | slow push in | please subscribe |
+| 3:22.50 | 3:26.30 | 3.80 | `sci_chemist` | pan left | learn more horribly disturbing facts |
+| 3:26.30 | 3:31.95 | 5.65 | `typing` | slow push in | questions, or comments, or ideas |
+| 3:31.95 | 3:33.20 | 1.25 | `phone` | slow push in | get in touch with us |
+| 3:33.20 | 3:37.40 | 4.20 | `typing` | pan right | in the YouTube comments below |
+| 3:37.40 | 3:39.13 | 1.73 | `crowd` | slow push in | we'll see you next time |
+| 3:39.13 | 3:50.53 | 11.40 | End card | — | subscribe card |

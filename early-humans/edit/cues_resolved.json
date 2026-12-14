@@ -275,14 +275,14 @@
   },
   {
    "i": 50,
-   "t": 195.886,
+   "t": 195.846,
    "frame": "W2",
    "ref_t": 201.41,
    "words": "If you ever want to watch an episode of SciShow again, and I understan"
   },
   {
    "i": 51,
-   "t": 213.256,
+   "t": 212.436,
    "frame": "WL",
    "ref_t": 218.135,
    "words": "and on Facebook, and of course in the YouTube comments below"
@@ -492,16 +492,6 @@
    "name": "tick",
    "t": 193.92442857142856,
    "vol": 0.6
-  },
-  {
-   "name": "swipe",
-   "t": 213.018,
-   "vol": 0.5
-  },
-  {
-   "name": "swipe",
-   "t": 213.773,
-   "vol": 0.5
   }
  ]
 }
