@@ -1,0 +1,176 @@
+<template>
+<style>
+#root{position:absolute;inset:0;background:#000;overflow:hidden}
+#vig{position:absolute;inset:0;z-index:50;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+</style>
+<div id="root" data-composition-id="broll" data-width="1280" data-height="720" data-layout-allow-overlap>
+<video id="b0" class="clip" src="assets/broll/c00_sci_chemist.mp4" data-start="0" data-duration="2.8" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b1" class="clip" src="assets/broll/c01_sci_chemist.mp4" data-start="2.8" data-duration="0.9" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:55% 35%"></video>
+<video id="b2" class="clip" src="assets/broll/c02_gossip.mp4" data-start="3.7" data-duration="2" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b3" class="clip" src="assets/broll/c03_sci_team.mp4" data-start="5.7" data-duration="2.7" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b4" class="clip" src="assets/broll/c04_couple_kiss.mp4" data-start="8.4" data-duration="2.1" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b5" class="clip" src="assets/broll/cave_paint.jpg" data-start="10.5" data-duration="3.25" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%" alt="">
+<video id="b7" class="clip" src="assets/broll/c07_sci_team.mp4" data-start="17.6" data-duration="3.1" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b8" class="clip" src="assets/broll/diorama.jpg" data-start="20.7" data-duration="1.8" data-track-index="0" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:45% 55%" alt="">
+<video id="b9" class="clip" src="assets/broll/c09_crowd.mp4" data-start="22.5" data-duration="1.8" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b10" class="clip" src="assets/broll/neander_museum2.jpg" data-start="24.3" data-duration="2.5" data-track-index="0" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:60% 40%" alt="">
+<video id="b11" class="clip" src="assets/broll/c11_chimp.mp4" data-start="26.8" data-duration="1.65" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b12" class="clip" src="assets/broll/c12_sci_chemist.mp4" data-start="28.45" data-duration="2.37" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b13" class="clip" src="assets/broll/c13_crowd.mp4" data-start="30.82" data-duration="2.63" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b14" class="clip" src="assets/broll/c14_savanna.mp4" data-start="33.45" data-duration="3.97" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b15" class="clip" src="assets/broll/c15_elephants.mp4" data-start="37.42" data-duration="2.11" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b16" class="clip" src="assets/broll/c16_savanna2.mp4" data-start="39.53" data-duration="2.15" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b17" class="clip" src="assets/broll/c17_savanna2.mp4" data-start="41.68" data-duration="1.53" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 55%"></video>
+<video id="b18" class="clip" src="assets/broll/c18_hiker.mp4" data-start="43.21" data-duration="2.2" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b19" class="clip" src="assets/broll/c19_desert_walk.mp4" data-start="45.41" data-duration="4.19" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b20" class="clip" src="assets/broll/c20_cave_forest.mp4" data-start="49.6" data-duration="1.9" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b21" class="clip" src="assets/broll/neander_face.jpg" data-start="51.5" data-duration="2.16" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 35%;transform-origin:50% 40%" alt="">
+<img id="b22" class="clip" src="assets/broll/neander_museum.jpg" data-start="53.66" data-duration="1.41" data-track-index="0" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:45% 40%" alt="">
+<img id="b23" class="clip" src="assets/broll/neander_museum2.jpg" data-start="55.07" data-duration="1.93" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:55% 40%" alt="">
+<video id="b24" class="clip" src="assets/broll/c24_sci_team.mp4" data-start="57" data-duration="4" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b25" class="clip" src="assets/broll/neander_camp.jpg" data-start="61" data-duration="1.6" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%" alt="">
+<video id="b26" class="clip" src="assets/broll/c26_cave_forest.mp4" data-start="62.6" data-duration="4.2" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b27" class="clip" src="assets/broll/neander_skull.jpg" data-start="66.8" data-duration="3.39" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:52% 40%" alt="">
+<img id="b28" class="clip" src="assets/broll/skeletons.jpg" data-start="70.19" data-duration="2.91" data-track-index="0" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%" alt="">
+<video id="b29" class="clip" src="assets/broll/c29_dna_green.mp4" data-start="73.1" data-duration="2.39" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b30" class="clip" src="assets/broll/c30_dna_green.mp4" data-start="75.49" data-duration="0.73" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b31" class="clip" src="assets/broll/c31_dna_green.mp4" data-start="76.22" data-duration="1.23" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b32" class="clip" src="assets/broll/neander_museum.jpg" data-start="77.45" data-duration="3.55" data-track-index="0" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 45%" alt="">
+<video id="b33" class="clip" src="assets/broll/c33_couple2.mp4" data-start="81" data-duration="3.55" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b34" class="clip" src="assets/broll/c34_couple_kiss.mp4" data-start="84.55" data-duration="3.15" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b35" class="clip" src="assets/broll/c35_baby.mp4" data-start="87.7" data-duration="2.15" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b36" class="clip" src="assets/broll/c36_microscope.mp4" data-start="89.85" data-duration="2.45" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b37" class="clip" src="assets/broll/neander_camp.jpg" data-start="92.3" data-duration="2.9" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:40% 70%" alt="">
+<video id="b38" class="clip" src="assets/broll/c38_crowd_bw.mp4" data-start="95.2" data-duration="2.27" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b39" class="clip" src="assets/broll/c39_dna_blue.mp4" data-start="97.47" data-duration="2.06" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b40" class="clip" src="assets/broll/c40_dna_blue.mp4" data-start="99.53" data-duration="0.85" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b41" class="clip" src="assets/broll/c41_dna_blue.mp4" data-start="100.38" data-duration="0.87" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b42" class="clip" src="assets/broll/c42_dna_green.mp4" data-start="101.25" data-duration="1.36" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b43" class="clip" src="assets/broll/gentleman.jpg" data-start="102.61" data-duration="3.55" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 22%;transform-origin:50% 30%" alt="">
+<img id="b44" class="clip" src="assets/broll/skulls.jpg" data-start="106.16" data-duration="3.64" data-track-index="0" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:45% 55%" alt="">
+<img id="b45" class="clip" src="assets/broll/diorama.jpg" data-start="109.8" data-duration="2.26" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:60% 60%" alt="">
+<video id="b46" class="clip" src="assets/broll/c46_cave_dark.mp4" data-start="112.06" data-duration="0.84" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b47" class="clip" src="assets/broll/c47_cave_dark.mp4" data-start="112.9" data-duration="3.3" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b48" class="clip" src="assets/broll/neander_camp.jpg" data-start="116.2" data-duration="1.75" data-track-index="0" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:30% 70%" alt="">
+<video id="b49" class="clip" src="assets/broll/c49_rice.mp4" data-start="117.95" data-duration="2.66" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b50" class="clip" src="assets/broll/c50_crowd.mp4" data-start="120.61" data-duration="2.83" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b51" class="clip" src="assets/broll/c51_chimp.mp4" data-start="123.44" data-duration="2.14" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b52" class="clip" src="assets/broll/cave_paint.jpg" data-start="125.58" data-duration="2.05" data-track-index="0" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%" alt="">
+<img id="b53" class="clip" src="assets/broll/skeletons.jpg" data-start="127.63" data-duration="3.47" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 45%" alt="">
+<video id="b54" class="clip" src="assets/broll/c54_gorilla_leaves.mp4" data-start="131.1" data-duration="2.8" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b55" class="clip" src="assets/broll/c55_gorilla_vid.mp4" data-start="133.9" data-duration="3.07" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b56" class="clip" src="assets/broll/c56_microscope.mp4" data-start="136.97" data-duration="3.23" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b57" class="clip" src="assets/broll/head_louse.jpg" data-start="140.2" data-duration="2" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:49% 45%" alt="">
+<video id="b58" class="clip" src="assets/broll/c58_mouse.mp4" data-start="142.2" data-duration="4.72" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b59" class="clip" src="assets/broll/c59_elephants.mp4" data-start="146.92" data-duration="3.78" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b60" class="clip" src="assets/broll/c60_gorilla_vid.mp4" data-start="150.7" data-duration="2.32" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b61" class="clip" src="assets/broll/c61_chimp.mp4" data-start="153.02" data-duration="1.38" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b62" class="clip" src="assets/broll/c62_crowd_bw.mp4" data-start="154.4" data-duration="1.79" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b63" class="clip" src="assets/broll/c63_hair.mp4" data-start="156.19" data-duration="4.51" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<img id="b64" class="clip" src="assets/broll/head_louse.jpg" data-start="160.7" data-duration="1.47" data-track-index="0" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:49% 45%" alt="">
+<video id="b66" class="clip" src="assets/broll/c66_shocked.mp4" data-start="171.93" data-duration="1.29" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b67" class="clip" src="assets/broll/c67_shocked.mp4" data-start="173.22" data-duration="1.78" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 30%"></video>
+<video id="b68" class="clip" src="assets/broll/c68_gorilla_leaves.mp4" data-start="175" data-duration="3.6" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b69" class="clip" src="assets/broll/c69_gorilla_vid.mp4" data-start="178.6" data-duration="3.8" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b70" class="clip" src="assets/broll/c70_savanna.mp4" data-start="182.4" data-duration="3.4" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b71" class="clip" src="assets/broll/c71_shower.mp4" data-start="185.8" data-duration="2.2" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b72" class="clip" src="assets/broll/c72_shower.mp4" data-start="188" data-duration="2.87" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 20%"></video>
+<img id="b73" class="clip" src="assets/broll/skeletons.jpg" data-start="190.87" data-duration="2.03" data-track-index="1" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:78% 70%" alt="">
+<img id="b74" class="clip" src="assets/broll/skeletons.jpg" data-start="192.9" data-duration="2.99" data-track-index="0" style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:82% 78%" alt="">
+<video id="b75" class="clip" src="assets/broll/c75_library.mp4" data-start="195.89" data-duration="5.01" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b76" class="clip" src="assets/broll/c76_phone.mp4" data-start="200.9" data-duration="1.8" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b77" class="clip" src="assets/broll/c77_sci_chemist.mp4" data-start="202.7" data-duration="4.2" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b78" class="clip" src="assets/broll/c78_typing.mp4" data-start="206.9" data-duration="4.9" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b79" class="clip" src="assets/broll/c79_phone.mp4" data-start="211.8" data-duration="1.46" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b80" class="clip" src="assets/broll/c80_phone.mp4" data-start="213.26" data-duration="1.94" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b81" class="clip" src="assets/broll/c81_typing.mp4" data-start="215.2" data-duration="3.7" data-track-index="1" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<video id="b82" class="clip" src="assets/broll/c82_crowd.mp4" data-start="218.9" data-duration="1.55" data-track-index="0" muted playsinline style="position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:50% 50%;transform-origin:50% 50%"></video>
+<div id="vig"></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#b0',{"scale":1},{"scale":1.1,"duration":2.8,"ease":"none"},0);
+tl.fromTo('#b1',{"scale":1.35},{"scale":1.38375,"duration":0.9,"ease":"none"},2.8);
+tl.fromTo('#b2',{"scale":1.12,"x":45},{"scale":1.12,"x":-45,"duration":2,"ease":"none"},3.7);
+tl.fromTo('#b3',{"scale":1},{"scale":1.0975,"duration":2.7,"ease":"none"},5.7);
+tl.fromTo('#b4',{"scale":1},{"scale":1.0825,"duration":2.1,"ease":"none"},8.4);
+tl.fromTo('#b5',{"scale":1.12,"y":40},{"scale":1.12,"y":-40,"duration":3.25,"ease":"none"},10.5);
+tl.fromTo('#b7',{"scale":1.12,"x":-45},{"scale":1.12,"x":45,"duration":3.1,"ease":"none"},17.6);
+tl.fromTo('#b8',{"scale":1},{"scale":1.075,"duration":1.8,"ease":"none"},20.7);
+tl.fromTo('#b9',{"scale":1},{"scale":1.075,"duration":1.8,"ease":"none"},22.5);
+tl.fromTo('#b10',{"scale":1.0925},{"scale":1,"duration":2.5,"ease":"none"},24.3);
+tl.fromTo('#b11',{"scale":1},{"scale":1.07125,"duration":1.65,"ease":"none"},26.8);
+tl.fromTo('#b12',{"scale":1},{"scale":1.08925,"duration":2.37,"ease":"none"},28.45);
+tl.fromTo('#b13',{"scale":1.12,"x":45},{"scale":1.12,"x":-45,"duration":2.63,"ease":"none"},30.82);
+tl.fromTo('#b14',{"scale":1},{"scale":1.12925,"duration":3.97,"ease":"none"},33.45);
+tl.fromTo('#b15',{"scale":1.12,"x":-45},{"scale":1.12,"x":45,"duration":2.11,"ease":"none"},37.42);
+tl.fromTo('#b16',{"scale":1},{"scale":1.08375,"duration":2.15,"ease":"none"},39.53);
+tl.fromTo('#b17',{"scale":1.3},{"scale":1.3325,"duration":1.53,"ease":"none"},41.68);
+tl.fromTo('#b18',{"scale":1},{"scale":1.085,"duration":2.2,"ease":"none"},43.21);
+tl.fromTo('#b19',{"scale":1},{"scale":1.13,"duration":4.19,"ease":"none"},45.41);
+tl.fromTo('#b20',{"scale":1},{"scale":1.0775,"duration":1.9,"ease":"none"},49.6);
+tl.fromTo('#b21',{"scale":1},{"scale":1.084,"duration":2.16,"ease":"none"},51.5);
+tl.fromTo('#b22',{"scale":1},{"scale":1.06525,"duration":1.41,"ease":"none"},53.66);
+tl.fromTo('#b23',{"scale":1.288,"x":45},{"scale":1.288,"x":-45,"duration":1.93,"ease":"none"},55.07);
+tl.fromTo('#b24',{"scale":1},{"scale":1.13,"duration":4,"ease":"none"},57);
+tl.fromTo('#b25',{"scale":1.12,"x":-45},{"scale":1.12,"x":45,"duration":1.6,"ease":"none"},61);
+tl.fromTo('#b26',{"scale":1},{"scale":1.13,"duration":4.2,"ease":"none"},62.6);
+tl.fromTo('#b27',{"scale":1},{"scale":1.11475,"duration":3.39,"ease":"none"},66.8);
+tl.fromTo('#b28',{"scale":1.12,"x":45},{"scale":1.12,"x":-45,"duration":2.91,"ease":"none"},70.19);
+tl.fromTo('#b29',{"scale":1},{"scale":1.08975,"duration":2.39,"ease":"none"},73.1);
+tl.fromTo('#b30',{"scale":1.25},{"scale":1.28125,"duration":0.73,"ease":"none"},75.49);
+tl.fromTo('#b31',{"scale":1.5380875},{"scale":1.45,"duration":1.23,"ease":"none"},76.22);
+tl.fromTo('#b32',{"scale":1.2320000000000002,"x":-45},{"scale":1.2320000000000002,"x":45,"duration":3.55,"ease":"none"},77.45);
+tl.fromTo('#b33',{"scale":1},{"scale":1.11875,"duration":3.55,"ease":"none"},81);
+tl.fromTo('#b34',{"scale":1},{"scale":1.10875,"duration":3.15,"ease":"none"},84.55);
+tl.fromTo('#b35',{"scale":1},{"scale":1.08375,"duration":2.15,"ease":"none"},87.7);
+tl.fromTo('#b36',{"scale":1},{"scale":1.09125,"duration":2.45,"ease":"none"},89.85);
+tl.fromTo('#b37',{"scale":1.1025},{"scale":1,"duration":2.9,"ease":"none"},92.3);
+tl.fromTo('#b38',{"scale":1},{"scale":1.0867499999999999,"duration":2.27,"ease":"none"},95.2);
+tl.fromTo('#b39',{"scale":1},{"scale":1.0815,"duration":2.06,"ease":"none"},97.47);
+tl.fromTo('#b40',{"scale":1.3},{"scale":1.3325,"duration":0.85,"ease":"none"},99.53);
+tl.fromTo('#b41',{"scale":1.156925},{"scale":1.1,"duration":0.87,"ease":"none"},100.38);
+tl.fromTo('#b42',{"scale":1},{"scale":1.064,"duration":1.36,"ease":"none"},101.25);
+tl.fromTo('#b43',{"scale":1},{"scale":1.11875,"duration":3.55,"ease":"none"},102.61);
+tl.fromTo('#b44',{"scale":1},{"scale":1.121,"duration":3.64,"ease":"none"},106.16);
+tl.fromTo('#b45',{"scale":1.288,"x":45},{"scale":1.288,"x":-45,"duration":2.26,"ease":"none"},109.8);
+tl.fromTo('#b46',{"scale":1},{"scale":1.051,"duration":0.84,"ease":"none"},112.06);
+tl.fromTo('#b47',{"scale":1.3},{"scale":1.44625,"duration":3.3,"ease":"none"},112.9);
+tl.fromTo('#b48',{"scale":1.344,"x":45},{"scale":1.344,"x":-45,"duration":1.75,"ease":"none"},116.2);
+tl.fromTo('#b49',{"scale":1},{"scale":1.0965,"duration":2.66,"ease":"none"},117.95);
+tl.fromTo('#b50',{"scale":1.12,"x":-45},{"scale":1.12,"x":45,"duration":2.83,"ease":"none"},120.61);
+tl.fromTo('#b51',{"scale":1},{"scale":1.0835,"duration":2.14,"ease":"none"},123.44);
+tl.fromTo('#b52',{"scale":1.2320000000000002,"y":-40},{"scale":1.2320000000000002,"y":40,"duration":2.05,"ease":"none"},125.58);
+tl.fromTo('#b53',{"scale":1},{"scale":1.11675,"duration":3.47,"ease":"none"},127.63);
+tl.fromTo('#b54',{"scale":1},{"scale":1.1,"duration":2.8,"ease":"none"},131.1);
+tl.fromTo('#b55',{"scale":1},{"scale":1.10675,"duration":3.07,"ease":"none"},133.9);
+tl.fromTo('#b56',{"scale":1},{"scale":1.11075,"duration":3.23,"ease":"none"},136.97);
+tl.fromTo('#b57',{"scale":1.5},{"scale":1.62,"duration":2,"ease":"none"},140.2);
+tl.fromTo('#b58',{"scale":1},{"scale":1.13,"duration":4.72,"ease":"none"},142.2);
+tl.fromTo('#b59',{"scale":1.12,"x":45},{"scale":1.12,"x":-45,"duration":3.78,"ease":"none"},146.92);
+tl.fromTo('#b60',{"scale":1},{"scale":1.088,"duration":2.32,"ease":"none"},150.7);
+tl.fromTo('#b61',{"scale":1.2},{"scale":1.2773999999999999,"duration":1.38,"ease":"none"},153.02);
+tl.fromTo('#b62',{"scale":1.12,"x":-45},{"scale":1.12,"x":45,"duration":1.79,"ease":"none"},154.4);
+tl.fromTo('#b63',{"scale":1},{"scale":1.13,"duration":4.51,"ease":"none"},156.19);
+tl.fromTo('#b64',{"scale":1.9},{"scale":2.026825,"duration":1.47,"ease":"none"},160.7);
+tl.fromTo('#b66',{"scale":1},{"scale":1.06225,"duration":1.29,"ease":"none"},171.93);
+tl.fromTo('#b67',{"scale":1.4},{"scale":1.4349999999999998,"duration":1.78,"ease":"none"},173.22);
+tl.fromTo('#b68',{"scale":1.12,"x":-45},{"scale":1.12,"x":45,"duration":3.6,"ease":"none"},175);
+tl.fromTo('#b69',{"scale":1},{"scale":1.125,"duration":3.8,"ease":"none"},178.6);
+tl.fromTo('#b70',{"scale":1.3379999999999999},{"scale":1.2,"duration":3.4,"ease":"none"},182.4);
+tl.fromTo('#b71',{"scale":1},{"scale":1.085,"duration":2.2,"ease":"none"},185.8);
+tl.fromTo('#b72',{"scale":1.4},{"scale":1.5424499999999999,"duration":2.87,"ease":"none"},188);
+tl.fromTo('#b73',{"scale":1.15},{"scale":1.2428625,"duration":2.03,"ease":"none"},190.87);
+tl.fromTo('#b74',{"scale":2},{"scale":2.2095000000000002,"duration":2.99,"ease":"none"},192.9);
+tl.fromTo('#b75',{"scale":1},{"scale":1.13,"duration":5.01,"ease":"none"},195.89);
+tl.fromTo('#b76',{"scale":1},{"scale":1.075,"duration":1.8,"ease":"none"},200.9);
+tl.fromTo('#b77',{"scale":1.12,"x":45},{"scale":1.12,"x":-45,"duration":4.2,"ease":"none"},202.7);
+tl.fromTo('#b78',{"scale":1},{"scale":1.13,"duration":4.9,"ease":"none"},206.9);
+tl.fromTo('#b79',{"scale":1},{"scale":1.0665,"duration":1.46,"ease":"none"},211.8);
+tl.fromTo('#b80',{"scale":1.25},{"scale":1.28125,"duration":1.94,"ease":"none"},213.26);
+tl.fromTo('#b81',{"scale":1.12,"x":-45},{"scale":1.12,"x":45,"duration":3.7,"ease":"none"},215.2);
+tl.fromTo('#b82',{"scale":1},{"scale":1.06875,"duration":1.55,"ease":"none"},218.9);
+tl.set({}, {}, 220.45);
+window.__timelines["broll"] = tl;
+</script>
+</template>

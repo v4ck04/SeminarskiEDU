@@ -3,7 +3,7 @@
 // Inputs:  edit/timing.json, edit/shots.json, edit/anim.json, edit/words_global.json,
 //          src/character.svg.html, src/icons.js, assets/*
 // Edit the CUES section below to move, retime or restyle any graphic.
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'fs';
 import * as I from '../src/icons.mjs';
 
 const J = (p) => JSON.parse(readFileSync(p, 'utf8'));
@@ -151,6 +151,55 @@ window.__timelines["host"] = tl;
 }
 
 // =====================================================================
+// B-ROLL scene: licensed stock footage and photos, cut to the voiceover (edit/broll.json)
+// =====================================================================
+const MODE = process.env.MODE || 'broll'; // 'broll' (v2, default) or 'host' (v1 animated presenter)
+const BR = J('edit/broll.json').cuts;
+function buildBroll() {
+  const els = [], tl = [];
+  BR.forEach((c, i) => {
+    if (!c.a) return;
+    const t0 = c.t, d = r3(BR[i + 1].t - c.t), z = c.z || 1, id = `b${i}`;
+    const photo = !existsSync(`assets/broll/c${String(i).padStart(2, '0')}_${c.a}.mp4`);
+    const src = photo ? `assets/broll/${c.a}.jpg` : `assets/broll/c${String(i).padStart(2, '0')}_${c.a}.mp4`;
+    const st = `position:absolute;left:0;top:0;width:1280px;height:720px;object-fit:cover;object-position:${c.p || '50% 50%'};transform-origin:${c.o || '50% 50%'}`;
+    els.push(photo
+      ? `<img id="${id}" class="clip" src="${src}" data-start="${r3(t0)}" data-duration="${d}" data-track-index="${i % 2}" style="${st}" alt="">`
+      : `<video id="${id}" class="clip" src="${src}" data-start="${r3(t0)}" data-duration="${d}" data-track-index="${i % 2}" muted playsinline style="${st}"></video>`);
+    const k = 0.1 * Math.min(1, d / 4) + 0.03; // move size scales with cut length
+    const M = {
+      in: [{ scale: z }, { scale: z * (1 + k) }],
+      out: [{ scale: z * (1 + k) }, { scale: z }],
+      L: [{ scale: z * 1.12, x: 45 }, { scale: z * 1.12, x: -45 }],
+      R: [{ scale: z * 1.12, x: -45 }, { scale: z * 1.12, x: 45 }],
+      up: [{ scale: z * 1.12, y: 40 }, { scale: z * 1.12, y: -40 }],
+      down: [{ scale: z * 1.12, y: -40 }, { scale: z * 1.12, y: 40 }],
+      hold: [{ scale: z }, { scale: z * 1.025 }],
+    }[c.m || 'in'];
+    const f = JSON.stringify(M[0]), g = JSON.stringify(M[1]).slice(0, -1);
+    tl.push(`tl.fromTo('#${id}',${f},${g},"duration":${d},"ease":"none"},${r3(t0)});`);
+  });
+  const html = `<template>
+<style>
+#root{position:absolute;inset:0;background:#000;overflow:hidden}
+#vig{position:absolute;inset:0;z-index:50;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(0,0,0,0) 55%,rgba(0,0,0,.42) 100%)}
+</style>
+<div id="root" data-composition-id="broll" data-width="1280" data-height="720" data-layout-allow-overlap>
+${els.join('\n')}
+<div id="vig"></div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+${tl.join('\n')}
+tl.set({}, {}, ${END0});
+window.__timelines["broll"] = tl;
+</script>
+</template>`;
+  writeFileSync('compositions/broll.html', html);
+  return els.length;
+}
+
+// =====================================================================
 // OVERLAYS (graphics over the host)  -- CUES
 // =====================================================================
 const SFX = []; // {name, t, vol}
@@ -212,15 +261,15 @@ function overlays() {
   };
   const shotT = (i) => shots.find((s) => s.i === i).t;
 
-  // 1. corner flask (bottom right) while "scientists are gossiping"
-  { const s = W('gossiping', 18).s, e = shotT(6) - 0.02;
+  // 1. corner flask (bottom right) while "scientists are gossiping" (v1 only)
+  if (MODE === 'host') { const s = W('gossiping', 18).s, e = shotT(6) - 0.02;
     const sel = add(s, e, 'right:34px;bottom:26px', svgAt(I.flask, 46, 92));
     anim(sel, s, e, 'rise', 'drop', 'pop');
     for (let t = s + 0.4; t < e - 0.5; t += 0.9) P(`tl.fromTo('${sel}',{rotation:-6},{rotation:6,duration:0.45,ease:'sine.inOut',yoyo:true,repeat:1,transformOrigin:'50% 100%',immediateRender:false},${r3(t)});`); }
   // 2. HOMOSAPIENS + walking figure (host CL)
   { const s = W('Homo', 30).s + 0.05, e = shotT(8) - 0.02;
     const t1 = add(s, e, 'left:690px;top:54px', word('HOMO SAPIENS', '#fff', 112)); anim(t1, s, e, 'drop', 'up');
-    const f = add(s + 0.1, e, 'left:960px;top:250px', svgAt(I.sapiens, 70, 170)); anim(f, s + 0.1, e, 'rise', 'drop', null); walk(f, s + 0.1, e); }
+    if (MODE === 'host') { const f = add(s + 0.1, e, 'left:960px;top:250px', svgAt(I.sapiens, 70, 170)); anim(f, s + 0.1, e, 'rise', 'drop', null); walk(f, s + 0.1, e); } }
   // 3. globe (Africa) + star + AFRICA + 200,000 YEARS AGO (host CL)
   { const s = shotT(8) + 0.05, e = shotT(10) - 0.02, af = W('Africa', 33).s, two = W('two', 34).s, yrs = W('years', 35.5).s, ago = W('ago.', 35.5).s;
     const g = add(s, e, 'left:860px;top:150px', `<img src="assets/img/globe-africa.svg" style="width:330px;height:330px;display:block">`);
@@ -228,7 +277,7 @@ function overlays() {
     const st = add(af, e, 'left:1000px;top:278px', svgAt(I.star, 62, 62), 12); anim(st, af, e, 'pop', 'shrink', 'pop');
     const tx = add(af + 0.05, e, 'left:1068px;top:560px', word('Africa', '#f7f21a', 92)); anim(tx, af + 0.05, e, 'flyR', 'blurR', 'whoosh_in');
     const n2 = add(two, e, 'left:905px;top:62px', word('200,000', '#ff5a10', 104), 13); anim(n2, two, e, 'drop', 'up', 'thump');
-    const y = add(yrs, e, 'left:850px;top:150px', word('Years', '#111', 120, true), 14); anim(y, yrs, e, 'flyRot', 'blurL', 'whoosh_in');
+    const y = add(yrs, e, 'left:850px;top:150px', word('Years', MODE === 'host' ? '#111' : '#fff', 120, true), 14); anim(y, yrs, e, 'flyRot', 'blurL', 'whoosh_in');
     const a2 = add(ago, e, 'left:1085px;top:160px', word('Ago', '#fff', 110), 14); anim(a2, ago, e, 'flyR', 'blurR', 'whoosh_in'); }
   // 4. 140,000 YEARS (typewriter, top-left, host WR)
   { const one = W('one', 39).s, forty = W('forty', 40).s, th = W('thousand', 40.5).s, yrs = W('years', 41).s, e = shotT(13) - 0.02;
@@ -237,9 +286,9 @@ function overlays() {
   // 5. NEANDERTHAL + figure walking up (host CL)
   { const s = W('Neanderthal.', 50).s, e = shotT(16) + 1.8;
     const t1 = add(s, e, 'left:770px;top:330px', word('Neanderthal', '#fff', 120)); anim(t1, s, e, 'flyR', 'blurR');
-    const f = add(s + 0.15, e, 'left:980px;top:520px', svgAt(I.neander(), 64, 155)); anim(f, s + 0.15, e, 'rise', 'drop', null); walk(f, s + 0.15, e); }
-  // 6. "getting it on?" -> rustling bushes
-  { const s = W('getting', 80).s, e = W('No!', 83).e + 0.6;
+    if (MODE === 'host') { const f = add(s + 0.15, e, 'left:980px;top:520px', svgAt(I.neander(), 64, 155)); anim(f, s + 0.15, e, 'rise', 'drop', null); walk(f, s + 0.15, e); } }
+  // 6. "getting it on?" -> rustling bushes (v1 only)
+  if (MODE === 'host') { const s = W('getting', 80).s, e = W('No!', 83).e + 0.6;
     const b = add(s, e, 'left:930px;top:470px', svgAt(I.bush, 300, 250)); anim(b, s, e, 'rise', 'drop', 'slide');
     for (let t = s + 0.3; t < e - 0.3; t += 0.12) P(`tl.set('${b} .lv-a',{rotation:${(Math.sin(t * 37) * 6).toFixed(1)},svgOrigin:'130 200'},${r3(t)});tl.set('${b} .lv-b',{rotation:${(Math.cos(t * 41) * 7).toFixed(1)},svgOrigin:'130 200'},${r3(t)});`);
     SFX.push({ name: 'slide', t: s + 0.6, vol: 0.4 }); }
@@ -256,13 +305,13 @@ function overlays() {
   // 9. DENISOVANS (typewriter) + figure (host CR)
   { const w = W('Denisovans,', 110), e = shotT(31) - 0.02;
     typer(w.s, e, 'left:60px;top:140px', '#eafff4', 130, [{ t: w.s, text: 'Denis' }, { t: w.s + 0.32, text: 'Denisovans' }], 'blurL');
-    const f = add(w.s + 0.1, e, 'left:80px;top:430px', svgAt(I.neander('#c4521a', '#6b3d22'), 70, 170)); anim(f, w.s + 0.1, e, 'rise', 'drop', null); walk(f, w.s + 0.1, e, 120); }
+    if (MODE === 'host') { const f = add(w.s + 0.1, e, 'left:80px;top:430px', svgAt(I.neander('#c4521a', '#6b3d22'), 70, 170)); anim(f, w.s + 0.1, e, 'rise', 'drop', null); walk(f, w.s + 0.1, e, 120); } }
   // 10. globe (Asia)
   { const s = W('Southeast', 118).s - 0.1, e = shotT(33) - 0.02;
     const g = add(s, e, 'left:900px;top:190px', `<img src="assets/img/globe-asia.svg" style="width:290px;height:290px;display:block">`); anim(g, s, e, 'pop', 'shrink', 'pop'); }
   // 11. gorilla badge -> shrinks to a dot, then LICE (host CL)
   { const s = shotT(37) + 0.1, shr = W('genome', 137).s, e = shr + 0.5;
-    const b = add(s, e, 'left:890px;top:120px', `<div class="badge"><div class="ring"></div><div class="pic">${svgAt(I.gorilla, 220, 220)}</div><div class="orb"><div class="dot"></div></div></div>`);
+    const b = add(s, e, 'left:890px;top:120px', `<div class="badge"><div class="ring"></div><div class="pic">${MODE === 'host' ? svgAt(I.gorilla, 220, 220) : '<img src="assets/broll/gorilla_badge.jpg" style="width:220px;height:220px;display:block">'}</div><div class="orb"><div class="dot"></div></div></div>`);
     anim(b, s, e, 'pop', null, 'pop');
     P(`tl.fromTo('${b} .orb',{rotation:0},{rotation:540,duration:${r3(e - s)},ease:'none',immediateRender:false},${r3(s)});`);
     P(`tl.to('${b} .pic',{scale:0.08,duration:0.35,ease:'power3.in'},${r3(shr - 0.2)});tl.to('${b}',{scale:0,opacity:0,duration:0.2,ease:'back.in(2)'},${r3(e - 0.22)});`);
@@ -285,7 +334,7 @@ ${FONTS}
 #root{position:absolute;inset:0;pointer-events:none}
 .ov{position:absolute}
 .ov .in{position:relative;will-change:transform,filter}
-.w{font-family:'League Gothic',sans-serif;line-height:0.86;white-space:nowrap;text-shadow:3px 4px 0 rgba(0,0,0,.18);display:inline-block}
+.w{font-family:'League Gothic',sans-serif;line-height:0.86;white-space:nowrap;text-shadow:${MODE === 'host' ? '3px 4px 0 rgba(0,0,0,.18)' : '3px 4px 0 rgba(0,0,0,.55),0 0 22px rgba(0,0,0,.6)'};display:inline-block}
 .badge{position:relative;width:250px;height:250px}
 .badge .ring{position:absolute;inset:0;border-radius:50%;background:#ee6a12}
 .badge .pic{position:absolute;left:15px;top:15px;width:220px;height:220px;border-radius:50%;overflow:hidden;background:#dff8ec}
@@ -385,7 +434,7 @@ ${FONTS}
 <div id="root" data-composition-id="card" data-width="1280" data-height="720" data-layout-allow-overlap>
   <div class="c-w" id="c-pubic"><span style="font-size:1.32em">P</span>UBIC</div>
   <div class="c-w" id="c-lice">LICE</div>
-  <div id="c-badge"><div class="ring"></div><div class="pic">${I.gorilla.replace('width="200" height="200"', 'width="212" height="212"')}</div><div class="orb"><div class="dot"></div></div></div>
+  <div id="c-badge"><div class="ring"></div><div class="pic">${MODE === 'host' ? I.gorilla.replace('width="200" height="200"', 'width="212" height="212"') : '<img src="assets/broll/gorilla_badge.jpg" style="width:212px;height:212px;display:block">'}</div><div class="orb"><div class="dot"></div></div></div>
   <div id="c-figs">${fig(I.neander(), 30)}${fig(I.neander(), 100)}${fig(I.sapiens, 170)}
     <div class="c-q" style="left:44px">?</div><div class="c-q" style="left:114px">?</div><div class="c-q" style="left:186px">?</div></div>
   <div class="c-w" id="c-on">ON</div>
@@ -418,7 +467,7 @@ window.__timelines["card"] = tl;
 // =====================================================================
 function endcard() {
   const D = T.end_dur;
-  const thumbHost = `<svg viewBox="300 40 680 382" width="340" height="191" style="position:absolute;inset:0">${CHAR.replace(/id="/g, 'data-x="')}</svg>`;
+  const thumbHost = MODE !== 'host' ? `<img src="assets/broll/gorilla_badge.jpg" style="position:absolute;left:0;top:-60px;width:340px">` : `<svg viewBox="300 40 680 382" width="340" height="191" style="position:absolute;inset:0">${CHAR.replace(/id="/g, 'data-x="')}</svg>`;
   const html = `<template>
 <style>
 ${FONTS}
@@ -462,7 +511,7 @@ window.__timelines["endcard"] = tl;
 // =====================================================================
 // ROOT
 // =====================================================================
-const nHost = buildHost();
+const nHost = MODE === 'host' ? buildHost() : buildBroll();
 const nOv = overlays();
 bumper(); card(); endcard();
 SFX.push({ name: 'whoosh_in', t: CARD0 - 0.05, vol: 0.5 }, { name: 'whoosh_out', t: CARD1 - 0.1, vol: 0.5 });
@@ -486,7 +535,7 @@ const index = `<!doctype html>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="${TOTAL}" data-width="1280" data-height="720" data-fps="24000/1001">
-      <div id="host" data-composition-id="host" data-composition-src="compositions/host.html" data-start="0" data-duration="${r3(END0)}" data-track-index="0" data-track-kind="graphics" data-width="1280" data-height="720" style="z-index:1"></div>
+      <div id="${MODE === 'host' ? 'host' : 'broll'}" data-composition-id="${MODE === 'host' ? 'host' : 'broll'}" data-composition-src="compositions/${MODE === 'host' ? 'host' : 'broll'}.html" data-start="0" data-duration="${r3(END0)}" data-track-index="0" data-track-kind="graphics" data-width="1280" data-height="720" style="z-index:1"></div>
       <div id="overlays" data-composition-id="overlays" data-composition-src="compositions/overlays.html" data-start="0" data-duration="${r3(END0)}" data-track-index="1" data-track-kind="graphics" data-width="1280" data-height="720" style="z-index:5"></div>
       <div id="bumper" data-composition-id="bumper" data-composition-src="compositions/bumper.html" data-start="${r3(fr(BUMP0))}" data-duration="${r3(T.bumper_dur)}" data-track-index="2" data-track-kind="graphics" data-width="1280" data-height="720" style="z-index:20"></div>
       <div id="card" data-composition-id="card" data-composition-src="compositions/card.html" data-start="${r3(fr(CARD0))}" data-duration="${r3(CARD1 - CARD0)}" data-track-index="2" data-track-kind="graphics" data-width="1280" data-height="720" style="z-index:20"></div>

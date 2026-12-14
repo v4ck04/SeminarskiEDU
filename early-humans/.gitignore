@@ -4,3 +4,5 @@ renders/
 analysis/gray.raw
 analysis/ref16k.wav
 analysis/frames/
+broll/raw/
+broll/cand/

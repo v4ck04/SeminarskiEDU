@@ -294,11 +294,6 @@
  ],
  "sfx": [
   {
-   "name": "pop",
-   "t": 19.55,
-   "vol": 0.5
-  },
-  {
    "name": "whoosh_in",
    "t": 30.908,
    "vol": 0.5
@@ -377,16 +372,6 @@
    "name": "whoosh_in",
    "t": 76.089,
    "vol": 0.5
-  },
-  {
-   "name": "slide",
-   "t": 81.93,
-   "vol": 0.5
-  },
-  {
-   "name": "slide",
-   "t": 82.53,
-   "vol": 0.4
   },
   {
    "name": "thump",
