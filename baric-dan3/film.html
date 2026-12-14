@@ -29,7 +29,7 @@ const SRC = {
   kolege: 'media/baric-vatrogasci.jpg', pas: 'media/pas.jpg', noc: 'media/noc.jpg',
   hitna: 'media/hitna-noc.jpg', reka: 'media/noc-reka.jpg', vatrakrst: 'media/vatra-krst.jpg',
   vatrogasci: 'media/vatrogasci-baric.jpg', krst: 'media/crveni-krst.jpg', kuce: 'media/kuce.jpg',
-  iskra: 'media/prva-iskra-2015.jpg', vazduh: 'media/baric-iz-vazduha.jpg', vatra: 'media/vatra.png'
+  magacin: 'media/krst-magacin.jpg', iskra: 'media/prva-iskra-2015.jpg', vazduh: 'media/baric-iz-vazduha.jpg', vatra: 'media/vatra.png'
 };
 const CRED = {
   iskra: 'Foto: Bjoertvedt, Wikimedia Commons, CC BY 4.0',
@@ -260,7 +260,8 @@ sc(171.4, 178.6, (t, l) => {
 
 // 4. POMOĆ
 sc(178.6, 202.4, (t, l) => {
-  cover(IMG.krst, 1, { z: lerp(1.05, 1.15, l / 24), dim: .5 }); shade(.85);
+  cover(IMG.krst, 1, { z: lerp(1.05, 1.15, l / 24), dim: .5 });
+  cover(IMG.magacin, E(l, 13.4, 1), { z: lerp(1.02, 1.1, pr(l, 13.4, 24)), dim: .45 }); shade(.85);
   kicker('CRVENI KRST SRBIJE', 140, 260, E(l, 3));
   const n = Math.round(437 * eIO(pr(l, 3.4, 6.4)));
   txt(n + '.000.000', 130, 450, { size: 170, w: 800, font: DISP, a: E(l, 3.2) });
