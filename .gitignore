@@ -5,3 +5,5 @@ baric-dan2/izlaz/
 baric-dan2/media/tiktok.mp4
 vatrogasac/izlaz/
 vesti-13dec/izlaz/
+# Local secrets written by `elevenlabs onboard`
+/.env
