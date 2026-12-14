@@ -1,0 +1,1 @@
+{"name":"early-humans-tools","private":true,"type":"module","dependencies":{"@fontsource/league-gothic":"^5.3.1","@fontsource/lobster":"^5.3.1","d3-geo":"^3.1.1","topojson-client":"^3.1.0","world-atlas":"^2.0.2"}}

@@ -1,0 +1,44 @@
+<template>
+<style>
+@font-face{font-family:'League Gothic';src:url('assets/fonts/league-gothic-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Lobster';src:url('assets/fonts/lobster-latin-400-normal.woff2') format('woff2');}
+#root{position:absolute;inset:0;background:#000;overflow:hidden}
+#b-ring{position:absolute;left:340px;top:60px;width:600px;height:600px;border-radius:50%;border:30px solid #e8480c;box-sizing:border-box}
+#b-disk{position:absolute;left:370px;top:90px;width:540px;height:540px;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 45% 40%,#2ab3d8 0%,#11789f 45%,#0a4a6a 80%,#062f47 100%)}
+#b-disk:after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 60px 20px rgba(0,20,40,.6)}
+.b-spk{position:absolute;width:4px;height:4px;border-radius:50%;background:#bff3ff;opacity:.7}
+#b-word{position:absolute;left:0;top:215px;width:540px;text-align:center;font-family:'Lobster',cursive;font-size:150px;color:#3fdc2a;
+  -webkit-text-stroke:3px #127a14;text-shadow:0 6px 0 #0d5a10,0 10px 20px rgba(0,0,0,.4)}
+#b-lab{position:absolute;left:340px;top:330px;font-family:'Lobster',cursive;font-size:96px;color:#ffffff;-webkit-text-stroke:2px #127a14;transform:rotate(-8deg)}
+#b-atom{position:absolute;left:210px;top:120px;width:120px;height:120px}
+#b-shine{position:absolute;left:-200px;top:0;width:160px;height:540px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg)}
+</style>
+<div id="root" data-composition-id="bumper" data-width="1280" data-height="720">
+  <div id="b-ring"></div>
+  <div id="b-disk">
+    <div class="b-spk" style="left:10px;top:10px"></div><div class="b-spk" style="left:147px;top:99px"></div><div class="b-spk" style="left:284px;top:188px"></div><div class="b-spk" style="left:421px;top:277px"></div><div class="b-spk" style="left:38px;top:366px"></div><div class="b-spk" style="left:175px;top:455px"></div><div class="b-spk" style="left:312px;top:24px"></div><div class="b-spk" style="left:449px;top:113px"></div><div class="b-spk" style="left:66px;top:202px"></div><div class="b-spk" style="left:203px;top:291px"></div><div class="b-spk" style="left:340px;top:380px"></div><div class="b-spk" style="left:477px;top:469px"></div><div class="b-spk" style="left:94px;top:38px"></div><div class="b-spk" style="left:231px;top:127px"></div><div class="b-spk" style="left:368px;top:216px"></div><div class="b-spk" style="left:505px;top:305px"></div><div class="b-spk" style="left:122px;top:394px"></div><div class="b-spk" style="left:259px;top:483px"></div><div class="b-spk" style="left:396px;top:52px"></div><div class="b-spk" style="left:13px;top:141px"></div><div class="b-spk" style="left:150px;top:230px"></div><div class="b-spk" style="left:287px;top:319px"></div><div class="b-spk" style="left:424px;top:408px"></div><div class="b-spk" style="left:41px;top:497px"></div><div class="b-spk" style="left:178px;top:66px"></div><div class="b-spk" style="left:315px;top:155px"></div><div class="b-spk" style="left:452px;top:244px"></div><div class="b-spk" style="left:69px;top:333px"></div><div class="b-spk" style="left:206px;top:422px"></div><div class="b-spk" style="left:343px;top:511px"></div><div class="b-spk" style="left:480px;top:80px"></div><div class="b-spk" style="left:97px;top:169px"></div><div class="b-spk" style="left:234px;top:258px"></div><div class="b-spk" style="left:371px;top:347px"></div><div class="b-spk" style="left:508px;top:436px"></div><div class="b-spk" style="left:125px;top:525px"></div><div class="b-spk" style="left:262px;top:94px"></div><div class="b-spk" style="left:399px;top:183px"></div><div class="b-spk" style="left:16px;top:272px"></div><div class="b-spk" style="left:153px;top:361px"></div>
+    <div id="b-atom"><svg viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke="#ffd23a" stroke-width="5">
+  <ellipse cx="60" cy="60" rx="54" ry="18"/><ellipse cx="60" cy="60" rx="54" ry="18" transform="rotate(60 60 60)"/><ellipse cx="60" cy="60" rx="54" ry="18" transform="rotate(-60 60 60)"/></g>
+  <circle cx="60" cy="60" r="10" fill="#ff5a1f"/></svg></div>
+    <div id="b-word">Curio</div>
+    <div id="b-lab">Lab</div>
+    <div id="b-shine"></div>
+  </div>
+</div>
+<script>
+const tl = gsap.timeline({ paused: true });
+tl.fromTo('#b-ring',{scale:0.15},{scale:1,duration:0.35,ease:'power3.out'},0);
+tl.fromTo('#b-disk',{clipPath:'circle(0% at 0% 50%)'},{clipPath:'circle(75% at 50% 50%)',duration:0.3,ease:'power2.out'},0.3);
+tl.fromTo('#b-word',{scale:0.3,opacity:0,y:40},{scale:1,opacity:1,y:0,duration:0.3,ease:'back.out(2.5)'},0.42);
+tl.fromTo('#b-atom',{x:0,y:0,rotation:0,scale:0.4},{x:300,y:-20,rotation:360,scale:0.8,duration:1.1,ease:'sine.inOut'},0.55);
+tl.to('#b-atom',{x:150,y:280,scale:0,rotation:720,duration:0.6,ease:'power2.in'},1.65);
+tl.fromTo('#b-word',{scaleX:1},{scaleX:1.08,scaleY:0.92,duration:0.1,yoyo:true,repeat:1,immediateRender:false},2.25);
+tl.fromTo('#b-lab',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.28,ease:'back.out(3)'},2.6);
+tl.fromTo('#b-shine',{x:0},{x:900,duration:0.6,ease:'power2.inOut'},2.85);
+tl.to('#b-disk',{clipPath:'circle(0% at 50% 50%)',duration:0.25,ease:'power2.in'},3.25);
+tl.to('#b-ring',{scale:0.2,opacity:0,duration:0.28,ease:'power3.in'},3.43);
+tl.set({}, {}, 3.85);
+window.__timelines["bumper"] = tl;
+</script>
+</template>

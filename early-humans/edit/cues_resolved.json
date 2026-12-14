@@ -1,0 +1,522 @@
+{
+ "shots": [
+  {
+   "i": 0,
+   "t": 0,
+   "frame": "W",
+   "ref_t": 0,
+   "words": "Scientists might seem like the only group of people in the world who a"
+  },
+  {
+   "i": 5,
+   "t": 17.6,
+   "frame": "W",
+   "ref_t": 16.725,
+   "words": "scientists are currently gossiping up a storm about the fact that our "
+  },
+  {
+   "i": 6,
+   "t": 28.45,
+   "frame": "C",
+   "ref_t": 27.361,
+   "words": "long been accepted by the scientific community that"
+  },
+  {
+   "i": 7,
+   "t": 30.819,
+   "frame": "CL",
+   "ref_t": 29.321,
+   "words": "homo sapiens, like me, and probably you,"
+  },
+  {
+   "i": 8,
+   "t": 33.447,
+   "frame": "CL",
+   "ref_t": 32.449,
+   "words": "originated in Africa around 200 ,000 years ago."
+  },
+  {
+   "i": 10,
+   "t": 37.424,
+   "frame": "W",
+   "ref_t": 35.244,
+   "words": "far as we can tell, they stayed there for"
+  },
+  {
+   "i": 11,
+   "t": 39.53,
+   "frame": "WR",
+   "ref_t": 37.329,
+   "words": "about 140 ,000 years"
+  },
+  {
+   "i": 12,
+   "t": 41.68,
+   "frame": "WR2",
+   "ref_t": 39.373,
+   "words": "until they started to get frisky"
+  },
+  {
+   "i": 13,
+   "t": 43.213,
+   "frame": "W",
+   "ref_t": 40.999,
+   "words": "and struck out into the unknown."
+  },
+  {
+   "i": 14,
+   "t": 45.414,
+   "frame": "C",
+   "ref_t": 43.377,
+   "words": "And one of the things that those adventurous humans discovered out the"
+  },
+  {
+   "i": 15,
+   "t": 53.665,
+   "frame": "CL",
+   "ref_t": 51.843,
+   "words": ""
+  },
+  {
+   "i": 16,
+   "t": 55.068,
+   "frame": "C",
+   "ref_t": 52.594,
+   "words": "You may call them Neanderthals, but we, in the scientific community, c"
+  },
+  {
+   "i": 17,
+   "t": 70.186,
+   "frame": "W",
+   "ref_t": 67.985,
+   "words": "Neanderthals are, of course, related to humans, but their evolutionary"
+  },
+  {
+   "i": 18,
+   "t": 75.489,
+   "frame": "WR",
+   "ref_t": 71.822,
+   "words": ",000 years"
+  },
+  {
+   "i": 19,
+   "t": 76.22,
+   "frame": "WR2",
+   "ref_t": 72.99,
+   "words": "before."
+  },
+  {
+   "i": 20,
+   "t": 77.454,
+   "frame": "C",
+   "ref_t": 73.448,
+   "words": "But just because Neanderthals and humans were not the same species, di"
+  },
+  {
+   "i": 21,
+   "t": 84.551,
+   "frame": "W",
+   "ref_t": 79.955,
+   "words": "it appears that we were similar enough species that we were actually a"
+  },
+  {
+   "i": 22,
+   "t": 89.853,
+   "frame": "C",
+   "ref_t": 84.334,
+   "words": "Studies have shown that despite the fact that Neanderthals went extinc"
+  },
+  {
+   "i": 23,
+   "t": 97.475,
+   "frame": "WR",
+   "ref_t": 91.842,
+   "words": "According to this research, between 1 and 4"
+  },
+  {
+   "i": 24,
+   "t": 99.534,
+   "frame": "WR2",
+   "ref_t": 94.177,
+   "words": "% of human DNA"
+  },
+  {
+   "i": 25,
+   "t": 100.375,
+   "frame": "WR",
+   "ref_t": 95.178,
+   "words": "is actually Neanderthal"
+  },
+  {
+   "i": 26,
+   "t": 101.253,
+   "frame": "WL",
+   "ref_t": 96.972,
+   "words": "DNA."
+  },
+  {
+   "i": 27,
+   "t": 102.606,
+   "frame": "C",
+   "ref_t": 98.223,
+   "words": "So you might as well unstitch your family crust from your smoking jack"
+  },
+  {
+   "i": 28,
+   "t": 106.16,
+   "frame": "W",
+   "ref_t": 101.476,
+   "words": "But Neanderthals might actually not be the only ancient hominids that "
+  },
+  {
+   "i": 29,
+   "t": 112.065,
+   "frame": "C",
+   "ref_t": 109.651,
+   "words": "recently discovered"
+  },
+  {
+   "i": 30,
+   "t": 112.899,
+   "frame": "CR",
+   "ref_t": 110.569,
+   "words": "Denisovans, which probably shared more in common with Neanderthals"
+  },
+  {
+   "i": 31,
+   "t": 116.199,
+   "frame": "C",
+   "ref_t": 113.53,
+   "words": "than with humans, are showing up"
+  },
+  {
+   "i": 32,
+   "t": 117.951,
+   "frame": "CL",
+   "ref_t": 115.449,
+   "words": "in the genome of people all over Southeast Asia."
+  },
+  {
+   "i": 33,
+   "t": 120.61,
+   "frame": "W",
+   "ref_t": 118.243,
+   "words": "So it turns out that we had a lot more choices of people,"
+  },
+  {
+   "i": 34,
+   "t": 123.435,
+   "frame": "C",
+   "ref_t": 120.495,
+   "words": "or, you know, sort of people,"
+  },
+  {
+   "i": 35,
+   "t": 125.585,
+   "frame": "W2",
+   "ref_t": 122.456,
+   "words": "to mate with back in the olden days."
+  },
+  {
+   "i": 36,
+   "t": 127.632,
+   "frame": "W",
+   "ref_t": 124.082,
+   "words": "But we're not done messing with your conception of what humanity is ye"
+  },
+  {
+   "i": 37,
+   "t": 136.969,
+   "frame": "CL",
+   "ref_t": 134.092,
+   "words": "Because the reason they think this is not to do with our genome, it's "
+  },
+  {
+   "i": 38,
+   "t": 146.921,
+   "frame": "C",
+   "ref_t": 145.937,
+   "words": "So most pieces of mammals have one species of lice that's specific to "
+  },
+  {
+   "i": 39,
+   "t": 153.02,
+   "frame": "C2",
+   "ref_t": 152.819,
+   "words": "all over them. Now humans are a little different."
+  },
+  {
+   "i": 40,
+   "t": 156.19,
+   "frame": "W",
+   "ref_t": 155.405,
+   "words": "Because we have isolated pockets of hair, we actually have two species"
+  },
+  {
+   "i": 47,
+   "t": 171.926,
+   "frame": "C2",
+   "ref_t": 172.589,
+   "words": "No! God, no! Why did we even look into this?"
+  },
+  {
+   "i": 48,
+   "t": 173.217,
+   "frame": "W",
+   "ref_t": 177.928,
+   "words": "But, even if our ancestors were having sex with the ancestors of goril"
+  },
+  {
+   "i": 49,
+   "t": 190.872,
+   "frame": "C",
+   "ref_t": 197.28,
+   "words": "But still, dang, Australopithecus, you dirty dog."
+  },
+  {
+   "i": 50,
+   "t": 195.886,
+   "frame": "W2",
+   "ref_t": 201.41,
+   "words": "If you ever want to watch an episode of SciShow again, and I understan"
+  },
+  {
+   "i": 51,
+   "t": 213.256,
+   "frame": "WL",
+   "ref_t": 218.135,
+   "words": "and on Facebook, and of course in the YouTube comments below"
+  }
+ ],
+ "card": [
+  162.167,
+  171.926
+ ],
+ "sfx": [
+  {
+   "name": "pop",
+   "t": 19.55,
+   "vol": 0.5
+  },
+  {
+   "name": "whoosh_in",
+   "t": 30.908,
+   "vol": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 33.497,
+   "vol": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 34.468,
+   "vol": 0.5
+  },
+  {
+   "name": "whoosh_in",
+   "t": 34.518,
+   "vol": 0.5
+  },
+  {
+   "name": "thump",
+   "t": 35.177,
+   "vol": 0.5
+  },
+  {
+   "name": "whoosh_in",
+   "t": 35.978,
+   "vol": 0.5
+  },
+  {
+   "name": "whoosh_in",
+   "t": 36.198,
+   "vol": 0.5
+  },
+  {
+   "name": "thump",
+   "t": 40.122,
+   "vol": 0.5
+  },
+  {
+   "name": "tick",
+   "t": 40.61,
+   "vol": 0.6
+  },
+  {
+   "name": "tick",
+   "t": 40.888999999999996,
+   "vol": 0.6
+  },
+  {
+   "name": "whoosh_in",
+   "t": 41.248999999999995,
+   "vol": 0.5
+  },
+  {
+   "name": "whoosh_in",
+   "t": 53.915,
+   "vol": 0.5
+  },
+  {
+   "name": "thump",
+   "t": 74.975,
+   "vol": 0.5
+  },
+  {
+   "name": "tick",
+   "t": 75.48599999999999,
+   "vol": 0.6
+  },
+  {
+   "name": "tick",
+   "t": 75.741,
+   "vol": 0.6
+  },
+  {
+   "name": "whoosh_in",
+   "t": 76.089,
+   "vol": 0.5
+  },
+  {
+   "name": "slide",
+   "t": 81.93,
+   "vol": 0.5
+  },
+  {
+   "name": "slide",
+   "t": 82.53,
+   "vol": 0.4
+  },
+  {
+   "name": "thump",
+   "t": 99.124,
+   "vol": 0.5
+  },
+  {
+   "name": "tick",
+   "t": 99.414,
+   "vol": 0.6
+  },
+  {
+   "name": "whoosh_in",
+   "t": 99.647,
+   "vol": 0.5
+  },
+  {
+   "name": "whoosh_in",
+   "t": 101.253,
+   "vol": 0.5
+  },
+  {
+   "name": "thump",
+   "t": 113.01,
+   "vol": 0.5
+  },
+  {
+   "name": "tick",
+   "t": 113.33,
+   "vol": 0.6
+  },
+  {
+   "name": "pop",
+   "t": 119.423,
+   "vol": 0.5
+  },
+  {
+   "name": "pop",
+   "t": 137.069,
+   "vol": 0.5
+  },
+  {
+   "name": "thump",
+   "t": 141.38400000000001,
+   "vol": 0.5
+  },
+  {
+   "name": "whoosh_in",
+   "t": 162.117,
+   "vol": 0.5
+  },
+  {
+   "name": "thump",
+   "t": 162.167,
+   "vol": 0.6
+  },
+  {
+   "name": "thump",
+   "t": 162.549,
+   "vol": 0.6
+  },
+  {
+   "name": "pop",
+   "t": 166.279,
+   "vol": 0.6
+  },
+  {
+   "name": "boing",
+   "t": 169.736,
+   "vol": 0.5
+  },
+  {
+   "name": "thump",
+   "t": 170.978,
+   "vol": 0.5
+  },
+  {
+   "name": "thump",
+   "t": 171.094,
+   "vol": 0.6
+  },
+  {
+   "name": "whoosh_out",
+   "t": 171.826,
+   "vol": 0.5
+  },
+  {
+   "name": "thump",
+   "t": 192.979,
+   "vol": 0.5
+  },
+  {
+   "name": "tick",
+   "t": 193.13657142857144,
+   "vol": 0.6
+  },
+  {
+   "name": "tick",
+   "t": 193.29414285714287,
+   "vol": 0.6
+  },
+  {
+   "name": "tick",
+   "t": 193.4517142857143,
+   "vol": 0.6
+  },
+  {
+   "name": "tick",
+   "t": 193.6092857142857,
+   "vol": 0.6
+  },
+  {
+   "name": "tick",
+   "t": 193.76685714285713,
+   "vol": 0.6
+  },
+  {
+   "name": "tick",
+   "t": 193.92442857142856,
+   "vol": 0.6
+  },
+  {
+   "name": "swipe",
+   "t": 213.018,
+   "vol": 0.5
+  },
+  {
+   "name": "swipe",
+   "t": 213.773,
+   "vol": 0.5
+  }
+ ]
+}

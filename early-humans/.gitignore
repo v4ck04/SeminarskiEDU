@@ -1,0 +1,6 @@
+tools/node_modules/
+.hyperframes/
+renders/
+analysis/gray.raw
+analysis/ref16k.wav
+analysis/frames/

@@ -1,0 +1,88 @@
+<!-- Original presenter character "Theo" (drawn for this project). Stage coords: 1280x720 wide framing. -->
+<g id="host">
+  <g id="h-body">
+    <!-- torso -->
+    <path d="M486,1100 L496,352 Q500,294 560,276 L612,262 L668,262 L720,276 Q780,294 784,352 L794,1100 Z" fill="#7d9bbd"/>
+    <path d="M496,352 Q500,294 560,276 L590,270 Q540,300 532,360 L524,1100 L486,1100 Z" fill="#6c89aa"/>
+    <path d="M784,352 Q780,294 720,276 L700,272 Q748,305 752,380 L760,1100 L794,1100 Z" fill="#6c89aa"/>
+    <!-- stripes -->
+    <g stroke="#8eabcb" stroke-width="2" opacity=".55">
+      <path d="M540,300 L528,1100"/><path d="M565,290 L556,1100"/><path d="M590,282 L585,1100"/><path d="M690,282 L695,1100"/><path d="M715,290 L724,1100"/><path d="M740,300 L752,1100"/>
+    </g>
+    <!-- tee + placket -->
+    <path d="M612,262 L640,318 L668,262 Z" fill="#f1ede4"/>
+    <path d="M640,318 L640,1100" stroke="#5d7898" stroke-width="3"/>
+    <circle cx="646" cy="360" r="3.4" fill="#e9eef4"/><circle cx="646" cy="430" r="3.4" fill="#e9eef4"/><circle cx="646" cy="500" r="3.4" fill="#e9eef4"/><circle cx="646" cy="570" r="3.4" fill="#e9eef4"/>
+    <!-- collar -->
+    <path d="M604,252 L640,318 L596,300 L578,272 Z" fill="#8fb0d2"/>
+    <path d="M676,252 L640,318 L684,300 L702,272 Z" fill="#8fb0d2"/>
+    <!-- pocket -->
+    <path d="M684,380 L736,380 L734,438 Q710,450 686,438 Z" fill="none" stroke="#5d7898" stroke-width="2.5"/>
+    <path d="M684,392 L736,392" stroke="#5d7898" stroke-width="2"/>
+    <!-- mic clip -->
+    <rect x="602" y="338" width="10" height="16" rx="3" fill="#222"/>
+    <!-- neck -->
+    <path d="M614,222 L666,222 L668,266 Q640,292 612,266 Z" fill="#e2a47c"/>
+    <path d="M614,236 Q640,256 666,236 L666,222 L614,222 Z" fill="#cf8f68"/>
+  </g>
+
+  <g id="h-hdrift"><g id="h-head">
+    <!-- ears -->
+    <ellipse cx="577" cy="178" rx="12" ry="19" fill="#e5a983"/><ellipse cx="703" cy="178" rx="12" ry="19" fill="#e5a983"/>
+    <ellipse cx="579" cy="179" rx="5" ry="10" fill="#cf8f68"/><ellipse cx="701" cy="179" rx="5" ry="10" fill="#cf8f68"/>
+    <!-- face -->
+    <path d="M580,150 Q580,92 640,90 Q700,92 700,150 L698,196 Q694,248 640,252 Q586,248 582,196 Z" fill="#eeb790"/>
+    <path d="M582,196 Q586,248 640,252 Q694,248 698,196 Q680,236 640,240 Q600,236 582,196 Z" fill="#e2a47c" opacity=".7"/>
+    <!-- hair (curly) -->
+    <g fill="#3a2416">
+      <circle cx="588" cy="118" r="20"/><circle cx="604" cy="96" r="22"/><circle cx="628" cy="84" r="23"/><circle cx="654" cy="83" r="23"/><circle cx="678" cy="93" r="22"/><circle cx="694" cy="114" r="20"/>
+      <circle cx="578" cy="142" r="13"/><circle cx="702" cy="140" r="13"/><circle cx="616" cy="110" r="18"/><circle cx="642" cy="104" r="19"/><circle cx="668" cy="108" r="18"/>
+    </g>
+    <g fill="#5b3a26"><circle cx="612" cy="92" r="7"/><circle cx="646" cy="80" r="7"/><circle cx="676" cy="90" r="6"/><circle cx="596" cy="112" r="5"/></g>
+    <!-- brows -->
+    <path id="h-brow-l" d="M601,140 Q614,132 629,138" stroke="#3a2416" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path id="h-brow-r" d="M651,138 Q666,132 679,140" stroke="#3a2416" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <!-- eyes -->
+    <g id="h-eyes">
+      <g id="h-eye-l"><ellipse cx="615" cy="161" rx="13" ry="11" fill="#fff"/><g class="h-iris"><circle cx="616" cy="162" r="7" fill="#4b2e1c"/><circle cx="616" cy="162" r="3.4" fill="#120a05"/><circle cx="619" cy="159" r="2" fill="#fff"/></g></g>
+      <g id="h-eye-r"><ellipse cx="665" cy="161" rx="13" ry="11" fill="#fff"/><g class="h-iris"><circle cx="666" cy="162" r="7" fill="#4b2e1c"/><circle cx="666" cy="162" r="3.4" fill="#120a05"/><circle cx="669" cy="159" r="2" fill="#fff"/></g></g>
+    </g>
+    <!-- nose, freckles, cheeks -->
+    <path d="M641,168 Q636,190 630,196 Q640,203 650,196" stroke="#c9845d" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g fill="#c98a62" opacity=".6"><circle cx="604" cy="186" r="1.8"/><circle cx="611" cy="191" r="1.8"/><circle cx="598" cy="193" r="1.6"/><circle cx="676" cy="186" r="1.8"/><circle cx="669" cy="191" r="1.8"/><circle cx="682" cy="193" r="1.6"/></g>
+    <ellipse cx="600" cy="204" rx="13" ry="7" fill="#f09a86" opacity=".35"/><ellipse cx="680" cy="204" rx="13" ry="7" fill="#f09a86" opacity=".35"/>
+    <!-- mouth visemes: #h-mouth[data-v] selects one -->
+    <g id="h-mouth" data-v="X" transform="translate(640,219)">
+      <g class="vX"><path d="M-17,-2 Q0,8 17,-2" stroke="#7a2f22" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+      <g class="vM"><path d="M-15,0 Q0,3 15,0" stroke="#7a2f22" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+      <g class="vB"><path d="M-16,-3 Q0,-6 16,-3 Q0,9 -16,-3Z" fill="#5a1d17"/><path d="M-12,-4 Q0,-6 12,-4 L11,-1 Q0,-2 -11,-1Z" fill="#fff"/></g>
+      <g class="vE"><path d="M-20,-4 Q0,-8 20,-4 Q0,10 -20,-4Z" fill="#5a1d17"/><path d="M-16,-5 Q0,-8 16,-5 L15,-1 Q0,-3 -15,-1Z" fill="#fff"/></g>
+      <g class="vA"><path d="M-17,-6 Q0,-10 17,-6 Q16,18 0,20 Q-16,18 -17,-6Z" fill="#5a1d17"/><path d="M-13,-7 Q0,-10 13,-7 L12,-2 Q0,-4 -12,-2Z" fill="#fff"/><path d="M-9,14 Q0,8 9,14 Q0,20 -9,14Z" fill="#d9574f"/></g>
+      <g class="vO"><ellipse cx="0" cy="4" rx="10" ry="13" fill="#5a1d17"/><path d="M-6,-6 Q0,-9 6,-6 L5,-3 Q0,-4 -5,-3Z" fill="#fff"/></g>
+      <g class="vU"><ellipse cx="0" cy="2" rx="7" ry="7" fill="#5a1d17" stroke="#b5594a" stroke-width="2.5"/></g>
+      <g class="vF"><path d="M-15,-4 L15,-4 L13,2 L-13,2Z" fill="#fff"/><path d="M-15,3 Q0,8 15,3" stroke="#a8473b" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+    </g>
+  </g></g>
+
+  <!-- arms: left as drawn, right is a mirrored copy (outer wrapper mirrors; inner groups animate) -->
+  <g id="h-arm-l"><g id="h-ua-l">
+      <path d="M488,298 Q505,284 524,300 L530,452 Q506,462 484,452 Z" fill="#7d9bbd" stroke="#4f6a8a" stroke-width="2.5"/>
+      <path d="M488,298 Q480,370 484,452 L498,456 Q494,370 500,300Z" fill="#6c89aa"/>
+      <g id="h-fa-l">
+        <path d="M486,446 Q507,438 528,446 L526,500 Q507,506 488,500 Z" fill="#8fb0d2" stroke="#4f6a8a" stroke-width="2.5"/>
+        <path d="M490,498 L524,498 L520,566 Q507,572 494,566 Z" fill="#eeb790" stroke="#d3946c" stroke-width="2"/>
+        <g id="h-hd-l"><path d="M492,560 Q486,586 494,606 Q507,616 520,606 Q528,586 522,560 Z" fill="#eeb790" stroke="#d3946c" stroke-width="2"/><path d="M520,572 Q534,576 530,592 Q524,590 521,584" fill="#eeb790" stroke="#d3946c" stroke-width="2"/><path d="M498,600 L499,612 M506,603 L507,615 M514,600 L515,611" stroke="#d3946c" stroke-width="2"/></g>
+      </g>
+  </g></g>
+  <g transform="translate(1280,0) scale(-1,1)">
+  <g id="h-arm-r"><g id="h-ua-r">
+      <path d="M488,298 Q505,284 524,300 L530,452 Q506,462 484,452 Z" fill="#7d9bbd" stroke="#4f6a8a" stroke-width="2.5"/>
+      <path d="M488,298 Q480,370 484,452 L498,456 Q494,370 500,300Z" fill="#6c89aa"/>
+      <g id="h-fa-r">
+        <path d="M486,446 Q507,438 528,446 L526,500 Q507,506 488,500 Z" fill="#8fb0d2" stroke="#4f6a8a" stroke-width="2.5"/>
+        <path d="M490,498 L524,498 L520,566 Q507,572 494,566 Z" fill="#eeb790" stroke="#d3946c" stroke-width="2"/>
+        <g id="h-hd-r"><path d="M492,560 Q486,586 494,606 Q507,616 520,606 Q528,586 522,560 Z" fill="#eeb790" stroke="#d3946c" stroke-width="2"/><path d="M520,572 Q534,576 530,592 Q524,590 521,584" fill="#eeb790" stroke="#d3946c" stroke-width="2"/><path d="M498,600 L499,612 M506,603 L507,615 M514,600 L515,611" stroke="#d3946c" stroke-width="2"/></g>
+      </g>
+  </g></g>
+  </g>
+</g>
