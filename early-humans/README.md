@@ -36,3 +36,7 @@ To preview and edit live, run `node ../.agents/skills/hyperframes/scripts/plugin
 ## Placeholders to change
 
 - The show name "Curio Lab" and the handles `TWITTER.COM/CURIOLAB` and `FACEBOOK.COM/CURIOLAB` are placeholders. Search for them in `tools/build.mjs` and `voiceover/script.json`, rebuild, and regenerate the voiceover if you change the spoken name.
+
+## Thumbnail
+
+`thumbnail/thumbnail.jpg` is 1920×1080, and `thumbnail/thumbnail_1280.jpg` is 1280×720. The source is `thumbnail/thumbnail.html`; render it with `node thumbnail/render_thumbnail.cjs`. The gorilla photo is by the Smithsonian on Unsplash, used under the Unsplash License (free for commercial use, no attribution required): https://unsplash.com/photos/GLE3v4W19gs
