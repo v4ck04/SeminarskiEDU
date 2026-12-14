@@ -49,4 +49,5 @@ python3 slike.py
 node build.js prolaz1.docx            # pa LibreOffice -> PDF, pages.py -> strane.json
 node build.js prolaz2.docx strane.json
 python3 tocfield.py prolaz2.docx konacno.docx
+python3 fusnote_word.py konacno.docx "Veljko Pavlovic - Cirkularno preduzetnistvo i konkurentnost.docx"   # fusnote zapisane kao u Word-u
 ```
