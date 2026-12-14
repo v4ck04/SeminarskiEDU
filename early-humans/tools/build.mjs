@@ -370,7 +370,7 @@ ${FONTS}
   background:radial-gradient(circle at 45% 40%,#2ab3d8 0%,#11789f 45%,#0a4a6a 80%,#062f47 100%)}
 #b-disk:after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 60px 20px rgba(0,20,40,.6)}
 .b-spk{position:absolute;width:4px;height:4px;border-radius:50%;background:#bff3ff;opacity:.7}
-#b-word{position:absolute;left:0;top:215px;width:540px;text-align:center;font-family:'Lobster',cursive;font-size:150px;color:#3fdc2a;
+#b-word{position:absolute;left:0;top:228px;width:540px;text-align:center;font-family:'Lobster',cursive;font-size:94px;color:#3fdc2a;
   -webkit-text-stroke:3px #127a14;text-shadow:0 6px 0 #0d5a10,0 10px 20px rgba(0,0,0,.4)}
 #b-lab{position:absolute;left:340px;top:330px;font-family:'Lobster',cursive;font-size:96px;color:#ffffff;-webkit-text-stroke:2px #127a14;transform:rotate(-8deg)}
 #b-atom{position:absolute;left:210px;top:120px;width:120px;height:120px}
@@ -381,8 +381,7 @@ ${FONTS}
   <div id="b-disk">
     ${Array.from({ length: 40 }, (_, k) => `<div class="b-spk" style="left:${(k * 137) % 520 + 10}px;top:${(k * 89) % 520 + 10}px"></div>`).join('')}
     <div id="b-atom">${I.atom}</div>
-    <div id="b-word">Curio</div>
-    <div id="b-lab">Lab</div>
+    <div id="b-word">Underdoodle</div>
     <div id="b-shine"></div>
   </div>
 </div>
@@ -394,7 +393,7 @@ tl.fromTo('#b-word',{scale:0.3,opacity:0,y:40},{scale:1,opacity:1,y:0,duration:0
 tl.fromTo('#b-atom',{x:0,y:0,rotation:0,scale:0.4},{x:300,y:-20,rotation:360,scale:0.8,duration:1.1,ease:'sine.inOut'},0.55);
 tl.to('#b-atom',{x:150,y:280,scale:0,rotation:720,duration:0.6,ease:'power2.in'},1.65);
 tl.fromTo('#b-word',{scaleX:1},{scaleX:1.08,scaleY:0.92,duration:0.1,yoyo:true,repeat:1,immediateRender:false},2.25);
-tl.fromTo('#b-lab',{scale:0,opacity:0},{scale:1,opacity:1,duration:0.28,ease:'back.out(3)'},2.6);
+tl.fromTo('#b-word',{scale:1},{scale:1.12,duration:0.14,yoyo:true,repeat:1,ease:'power2.out',immediateRender:false},2.6);
 tl.fromTo('#b-shine',{x:0},{x:900,duration:0.6,ease:'power2.inOut'},2.85);
 tl.to('#b-disk',{clipPath:'circle(0% at 50% 50%)',duration:0.25,ease:'power2.in'},${r3(D - 0.6)});
 tl.to('#b-ring',{scale:0.2,opacity:0,duration:0.28,ease:'power3.in'},${r3(D - 0.42)});
