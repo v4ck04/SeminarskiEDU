@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="sr"><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Inter,"Segoe UI",Arial,sans-serif}
+/* okvir: tamna pozadina svuda osim prozora za video (0,460)-(1080,1068) */
+.top,.bot{position:absolute;left:0;right:0;background:#111214;background-image:linear-gradient(rgba(242,237,227,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(242,237,227,.04) 1px,transparent 1px);background-size:54px 54px}
+.top{top:0;height:460px}.bot{top:1068px;bottom:0}
+.line{position:absolute;left:0;right:0;height:4px;background:#D63B22}
+.badge{position:absolute;left:50%;transform:translateX(-50%);top:250px;display:flex;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.live{display:flex;align-items:center;gap:12px;background:#D63B22;color:#fff;font:900 34px/1 Inter,Arial;letter-spacing:3px;padding:0 24px}
+.dot{width:15px;height:15px;border-radius:50%;background:#fff;animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.txt{background:#F2EDE3;color:#111;padding:16px 24px;white-space:nowrap;font:900 36px/1 "Inter Display",Inter,Arial;letter-spacing:.5px}
+.src{position:absolute;left:0;right:0;top:360px;text-align:center;font:600 22px Inter,Arial;color:#A9A49A;letter-spacing:2px;text-transform:uppercase}
+.tema{position:absolute;left:60px;right:60px;top:1110px;text-align:center;font:800 46px/1.15 "Inter Display",Inter,Arial;color:#F2EDE3}
+.logo{position:absolute;left:50%;transform:translateX(-50%);top:1250px;display:flex;align-items:center;gap:12px;opacity:.95}
+.logo img{width:56px;height:56px}
+.logo b{font:900 34px "Inter Display",Inter,Arial;color:#F2EDE3;letter-spacing:.5px}.logo b i{color:#D63B22;font-style:normal}
+</style></head><body>
+<div class="top"></div><div class="bot"></div>
+<div class="line" style="top:456px"></div><div class="line" style="top:1068px"></div>
+<div class="badge"><div class="live"><div class="dot"></div>UŽIVO</div><div class="txt" id="n">NARODNA SKUPŠTINA</div></div>
+<div class="src">Izvor: Narodna skupština Republike Srbije</div>
+<div class="tema" id="t"></div>
+<div class="logo"><img src="logo.png"><b>ŠPIJUNKA<i>.</i></b></div>
+<script>const q=new URLSearchParams(location.search);if(q.get('naslov'))document.getElementById('n').textContent=q.get('naslov');document.getElementById('t').textContent=q.get('tema')||'Sednica odbora · pišite pitanja u komentarima'</script>
+</body></html>
