@@ -2,8 +2,8 @@
 
 Prevod magistarskog rada Petre Trafela-Böhme (Univerza v Mariboru, Ekonomsko-poslovna fakulteta, 2026) sa slovenačkog na srpski, latinicom.
 
-- Gotov rad: `Vladica Rizic - Prevod Trafela-Boehme lanac blokova.docx` i `.pdf` (115 strana).
-- Naslovna strana po šablonu PMF Univerziteta u Prištini; mentor prof. dr Nebojša Denić, kandidat Vladica Rizić.
+- Gotov rad: `Vladica Rizic - Lanac blokova u farmaceutskoj industriji.docx` i `.pdf` (115 strana).
+- Naslovna strana po šablonu PMF Univerziteta u Prištini, bez napomene o prevodu; mentor prof. dr Nebojša Denić, kandidat Vladica Rizić.
 - Tekst: Times New Roman 12, prored 1, obostrano poravnanje. Dve fusnote iz originala su prave Word fusnote.
 - Literatura (128 jedinica) preneta je u originalu, bez prevoda. Linkovi koji su u PDF-u bili prelomljeni spojeni su.
 - Izostavljeni su originalna naslovna strana, Izjava i Zahvala. Engleski Abstract je ostao kao u originalu.

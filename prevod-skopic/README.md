@@ -2,8 +2,8 @@
 
 Prevod diplomskog rada Milice Škopić (Univerza v Mariboru, Fakulteta za logistiko, 2026) sa slovenačkog na srpski, latinicom.
 
-- Gotov rad: `Vladica Rizic - Prevod Skopic WMS.docx` i `.pdf` (53 strane).
-- Naslovna strana po šablonu PMF Univerziteta u Prištini; mentor prof. dr Nebojša Denić, kandidat Vladica Rizić.
+- Gotov rad: `Vladica Rizic - Analiza efikasnosti WMS.docx` i `.pdf` (53 strane).
+- Naslovna strana po šablonu PMF Univerziteta u Prištini, bez napomene o prevodu; mentor prof. dr Nebojša Denić, kandidat Vladica Rizić.
 - Tekst: Times New Roman 12, prored 1, obostrano poravnanje.
 - Literatura je preneta u originalu, bez prevoda.
 - Izostavljeni su originalna naslovna strana, Izjava i Zahvala.

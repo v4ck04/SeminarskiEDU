@@ -349,8 +349,8 @@ if '[[' in T['zadatak']:
     title_xml = title_xml[:r_start] + new + title_xml[r_end:]
 
 # napomena o originalu ispod naslova zadatka
-orig = T.get('original')
-if orig:
+orig = T.get('original') or []
+if orig or T.get('ukloni_prazne'):
     key = esc(T['zadatak'].split('[[')[0])
     k = title_xml.index(key)
     pend = title_xml.index('</w:p>', k) + 6
