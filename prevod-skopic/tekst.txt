@@ -1,0 +1,751 @@
+!toc
+
+#* SAŽETAK
+
+!plain **Analiza efikasnosti informacione podrške u skladišnom poslovanju uvođenjem sistema WMS**
+
+!plain **Ključne reči:** sistemi WMS, skladišno poslovanje, digitalizacija skladišnih procesa, anketna istraživanja, SWOT analize
+
+!plain **UDK:** 004.8:658.7(043.2)
+
+!plain *Digitalizacija skladišnog poslovanja povećava potrebu za pouzdanom informacionom podrškom koja omogućava tačno praćenje zaliha, brži protok robe i efikasnije donošenje odluka. Cilj diplomskog rada je da se analizira efikasnost upotrebe sistema za upravljanje skladištem i njegov uticaj na sledljivost robe, integraciju informacionih tokova, bezbednost podataka i ekonomske rezultate poslovanja. Teorijski deo zasniva se na pregledu stručne i naučne literature, a empirijski deo na anketnom istraživanju sprovedenom među 79 zaposlenih u preduzećima koja koriste sistem za upravljanje skladištem. Rezultati istraživanja pokazuju da sistem za upravljanje skladištem doprinosi bržem i tačnijem izvršavanju skladišnih procesa, smanjenju broja grešaka, boljem iskorišćenju skladišnog prostora, većoj produktivnosti i efikasnijem nadzoru pristupa podacima. Pozitivno su ocenjeni i integracija sistema za upravljanje skladištem sa drugim poslovnim sistemima, upotreba bar kodova i tehnologije radiofrekventne identifikacije, kao i uticaj sistema na kvalitet usluga. Uticaj sistema za upravljanje skladištem na smanjenje nepotrebnih zaliha manje je izražen, jer u velikoj meri zavisi i od planiranja nabavke i tražnje.*
+
+#* ABSTRACT
+
+!plain **Analysis of the effectiveness of information support in warehouse operations with the introduction of the WMS system**
+
+!plain **Keywords:** WMS system, warehouse operations, digitalization of warehouse processes, survey research, SWOT analysis
+
+!plain **UDC:** 004.8:658.7(043.2)
+
+!plain *The digitalization of warehouse operations increases the need for reliable information support that enables accurate inventory tracking, faster flow of goods, and more efficient decision-making. This thesis aims to analyze the efficiency of using a Warehouse Management System (WMS) and its impact on goods traceability, the integration of information flows, data security, and business performance. The theoretical part is based on a review of professional and scientific literature, while the empirical part is based on a survey conducted among 79 employees in companies that use a WMS. The research results show that WMS contributes to faster and more accurate execution of warehouse processes, a reduction in the number of errors, better utilization of warehouse space, increased productivity, and more effective control of data access. The integration of WMS with other business systems, the use of barcodes and RFID technology, and the system's impact on service quality were also evaluated positively. The impact of WMS on reducing unnecessary inventory is less pronounced, as it also largely depends on procurement and demand planning.*
+
+# POPIS SLIKA
+
+!lof
+
+# POPIS TABELA
+
+!lot
+
+# KORIŠĆENI SIMBOLI I SKRAĆENICE
+
+!abbr 7R – Sedam pravila poslovne logistike (engl. *Seven Rights*)
+!abbr CSF – Okvir za sajber bezbednost (engl. *Cybersecurity Framework*)
+!abbr EPC – Elektronski kod proizvoda (engl. *Electronic Product Code*)
+!abbr ERP – Sistem za planiranje resursa preduzeća (engl. *Enterprise Resource Planning*)
+!abbr H0 – Opšta hipoteza
+!abbr H1, H1, H3, H4, H5 – Pojedinačne istraživačke hipoteze
+!abbr IoT – Internet stvari (engl. *Internet of Things*)
+!abbr N – Broj važećih odgovora ispitanika
+!abbr NIST – Nacionalni institut za standarde i tehnologiju (engl. *National Institute of Standards and Technology*)
+!abbr RF – Radio-frekvencija (engl. *Radio Frequency*)
+!abbr RFID – Radiofrekventna identifikacija (engl. *Radio Frequency Identification*)
+!abbr RPA – Robotska automatizacija procesa (engl. *Robotic Process Automation*)
+!abbr SWOT – Snage, slabosti, prilike i pretnje (engl. *Strengths, Weaknesses, Opportunities, Threats*)
+!abbr TMS – Sistem za upravljanje transportom (engl. *Transportation Management System*)
+!abbr WMS – Sistem za upravljanje skladištem (engl. *Warehouse Management System*)
+
+# 1. UVOD
+
+Digitalizacija logističkih procesa sve više menja način planiranja, izvođenja i nadzora skladišnog poslovanja. Preduzeća u svom poslovanju koriste različita informaciona rešenja kojima žele da poboljšaju efikasnost procesa, smanje mogućnost grešaka i obezbede bolji pregled nad izvođenjem skladišnih aktivnosti. Skladište je važan deo logističkog sistema, jer povezuje različite procese vezane za prijem, skladištenje, pripremu i otpremu robe. Zbog sve većih zahteva za brzinom, tačnošću i pouzdanošću poslovanja, odgovarajuća informaciona podrška postaje važan činilac uspešnog skladišnog poslovanja (Christopher, 2016; Frazelle, 2016).
+
+Među informacionim rešenjima koja se koriste u savremenom skladišnom poslovanju važno mesto imaju sistemi za upravljanje skladištem (engl. *Warehouse Management System*; u nastavku: WMS). Njihova svrha je podrška organizaciji i izvođenju skladišnih procesa i obezbeđivanje informacija potrebnih za efikasno upravljanje skladištem. Sa razvojem informacionih tehnologija njihova upotreba se proširila i postala je važan deo digitalizacije skladišnog poslovanja (Andiyappillai, 2020; Richards, 2017).
+
+Diplomski rad obrađuje efikasnost informacione podrške u skladišnom poslovanju uvođenjem WMS-a i povezuje teorijske osnove sa empirijskim istraživanjem. U teorijskom delu predstavljene su osnovne karakteristike skladišnog poslovanja, informacioni sistemi i njihova uloga u podršci skladišnim procesima. Centralna pažnja posvećena je WMS-u, njegovom značaju za savremeno skladišno poslovanje i činiocima koji utiču na njegovu uspešnu upotrebu.
+
+U empirijskom delu sprovedeno je istraživanje među zaposlenima u preduzećima koja koriste WMS, odnosno koja u svom radu dolaze u dodir sa njim. Na osnovu rezultata ankete analizirano je kako korisnici ocenjuju efikasnost informacione podrške, upotrebu sistema, kao i njegove prednosti i izazove. Svrha istraživanja je da se utvrdi u kojoj meri uvođenje WMS-a doprinosi poboljšanju informacione podrške i efikasnijem skladišnom poslovanju.
+
+## 1.1. Problem i predmet istraživanja
+
+Logistika predstavlja nezaobilazan deo lanca snabdevanja, jer omogućava isporuku pravog proizvoda na pravo mesto, u pravo vreme i uz optimalne troškove. Pri tome informacioni sistemi, a naročito WMS, imaju ključnu ulogu u poboljšanju efikasnosti logističkih procesa (Andiyappillai, 2020). Pre uvođenja informacionih tehnologija i WMS-a logističko poslovanje se zasnivalo pre svega na papirnoj dokumentaciji i ručnom izvođenju radnih postupaka. Takav način rada bio je spor, skup i zahtevao je mnogo ljudskog rada, pa je često bio povezan i sa većim brojem grešaka. Među najčešćim problemima sa kojima se logistički sektor suočavao bili su nedovoljan pregled nad zalihama, greške pri obradi i otpremi pošiljki (npr. pogrešno poslata pošiljka, nepotpuna isporuka i sl.), neodgovarajuće iskorišćenje skladišnog prostora, obimna papirna dokumentacija i nedovoljna bezbednost pri rukovanju vangabaritnim i opasnim materijalima (Andiyappillai, 2020).
+
+WMS se može definisati kao računarski sistem za upravljanje skladištem čiji je osnovni zadatak nadzor nad protokom i skladištenjem robe u skladištu. Omogućava izvođenje različitih skladišnih procesa, kao što su prijem robe, skladištenje, dopunjavanje zaliha, komisioniranje i optimizacija zaliha i skladišnih kapaciteta, uz upotrebu savremenih informacionih rešenja u realnom vremenu. Razloga za uvođenje informacionih sistema u skladišno poslovanje ima više, ali je njihova osnovna svrha povećanje efikasnosti poslovanja. Uvođenje kvalitetnog sistema za upravljanje skladištem značajno smanjuje mogućnost ljudskih grešaka, jer upotrebom čitača bar kodova i odgovarajućeg softvera uklanja potrebu za ručnim vođenjem dokumentacije (Ten Hompel i Schmidt, 2007). WMS se može koristiti kao samostalno rešenje ili kao deo sistema za planiranje i upravljanje resursima preduzeća (engl. *Enterprise Resource Planning*; u nastavku: ERP), koji podržava upotrebu savremenih tehnologija, kao što su automatizacija, radiofrekventna identifikacija (engl. *Radio Frequency Identification*; u nastavku: RFID) i glasovno upravljanje skladišnim procesima (Richards, 2017).
+
+Pošto je skladišni sistem podsistem logističkog procesa u savremenom poslovanju, neophodno je da obezbedi visok stepen iskorišćenosti resursa unutar jedinstvenog sistema i da omogući bezbednost, pouzdanost i neprekidno izvođenje poslovnih procesa (Richards, 2017). Skladište predstavlja centralni element logističkog sistema, pri čemu logistički troškovi u savremenom poslovnom okruženju čine sve važniji deo ukupne strukture troškova preduzeća (Christopher, 2016). Zato je svrha primene savremenih pristupa upravljanju zalihama skraćivanje vremena isporuke, smanjenje troškova kapitala vezanog u zalihama i poboljšanje kvaliteta usluga za kupce (Rushton et al. 2022)
+
+Centralizacija skladišta doprinosi smanjenju ukupnih troškova i omogućava efikasnije upravljanje resursima (Emmett, 2019). Upotreba savremenih informacionih sistema u skladišnom poslovanju bitno skraćuje vreme skladištenja i poboljšava proces distribucije gotovih proizvoda (Frazelle, 2016). Zbog toga se preduzeća u savremenom poslovnom okruženju sve češće odlučuju za uvođenje WMS-a. Oni omogućavaju efikasnu optimizaciju skladišnih kapaciteta i obezbeđuju kvalitetan i optimalan raspored resursa (Richards, 2017). U osnovne funkcije sistema spadaju efikasno upravljanje resursima, svakodnevna organizacija skladišnog poslovanja, planiranje, upravljanje transportom unutar i izvan preduzeća i podrška drugim logističkim procesima kroz ceo životni ciklus robe.
+
+Rad savremenih logističkih sistema zasniva se na neprekidnom protoku tačnih, pravovremenih i pouzdanih informacija. Upotreba WMS-a omogućava praćenje zaliha i robe u realnom vremenu, optimizaciju skladišnih procesa i smanjenje operativnih troškova (Gumzej, 2013). Važnu ulogu imaju i tehnologije digitalne sledljivosti, kao što su sistemi bar kodova i RFID, jer omogućavaju automatsku identifikaciju robe, smanjuju mogućnost grešaka i povećavaju tačnost podataka u skladišnom procesu (Frazelle, 2016).
+
+Pored mogućnosti praćenja robe, jedan od važnijih izazova savremenog skladišnog poslovanja jeste i obezbeđivanje bezbednosti podataka i informacionih sistema. Digitalizacija skladišnih procesa obuhvata upotrebu velikih količina podataka koji se svakodnevno razmenjuju između skladišta i drugih organizacionih jedinica preduzeća. Zato posebnu pažnju treba posvetiti zaštiti podataka, nadzoru pristupa informacionim sistemima i obezbeđivanju bezbednosti informacionih tokova, koji su ključni za efikasan rad WMS-a (Christopher, 2016). Integracija informacionih tokova omogućava povezivanje skladišta sa ERP sistemima, nabavkom, prodajom, transportom i drugim poslovnim funkcijama, što doprinosi boljoj usklađenosti poslovnih procesa i efikasnijem donošenju kvalitetnih poslovnih odluka (Gumzej, 2013).
+
+Dodatni izazov predstavlja i utvrđivanje u kojoj meri uvođenje WMS-a može doprineti većoj efikasnosti skladišnog poslovanja, smanjenju troškova i poboljšanju kvaliteta usluga. Iako brojna preduzeća u savremenom poslovnom okruženju uvode WMS radi digitalizacije poslovanja, njegova implementacija često zahteva dodatna finansijska ulaganja, prilagođavanje postojećih poslovnih procesa i odgovarajuću obuku zaposlenih za upotrebu sistema (Richards, 2017). Zato je važno sprovesti celovitu analizu ekonomske opravdanosti i praktičnih efekata uvođenja WMS-a u stvarnim uslovima poslovanja.
+
+## 1.2. Ciljevi i svrha istraživanja
+
+Savremeni skladišni procesi u velikoj meri se zasnivaju na upotrebi informacionih sistema koji omogućavaju efikasno upravljanje zalihama, optimizaciju logističkih procesa i poboljšanje protoka informacija unutar preduzeća. U tom okviru WMS je jedan od ključnih elemenata digitalizacije logističkih procesa, jer omogućava automatizovano praćenje zaliha, upravljanje skladišnim kapacitetima i integraciju informacionih tokova sa drugim poslovnim funkcijama preduzeća (Richards, 2017).
+
+Svrha istraživanja je da se analizira efikasnost informacione podrške u skladišnom poslovanju uz upotrebu WMS-a, sa posebnim naglaskom na digitalnu sledljivost podataka, upotrebu bar kodova i tehnologije RFID, obezbeđivanje bezbednosti podataka i integraciju informacionih tokova unutar preduzeća. Cilj istraživanja je da se utvrdi u kojoj meri uvođenje WMS-a doprinosi poboljšanju skladišnih procesa, smanjenju troškova poslovanja i povećanju efikasnosti rada u skladištu.
+
+Poseban cilj diplomskog rada je da se prouče efekti digitalizacije skladišnog poslovanja uz upotrebu savremenih informacionih tehnologija za praćenje robe, automatizaciju procesa i smanjenje troškova poslovanja. Pored toga, svrha istraživanja je da se analiziraju prednosti i nedostaci upotrebe WMS-a u stvarnim uslovima poslovanja i da se utvrdi stepen zadovoljstva zaposlenih i korisnika ovim sistemom.
+
+Teorijski doprinos istraživanja ogleda se u produbljenom razumevanju značaja upotrebe informacionih sistema u savremenom logističkom poslovanju, dok se njegov praktični doprinos ogleda u mogućnosti primene nalaza za poboljšanje skladišnih procesa i podršku efikasnijem donošenju poslovnih odluka.
+
+## 1.3. Hipoteze istraživanja
+
+Na osnovu definisanog istraživačkog problema i postavljenih ciljeva formulisali smo opštu hipotezu (u nastavku: H0) i pojedinačne hipoteze (u nastavku: H1, H2, H3, H4, H5)
+
+!plain H0: Uvođenje WMS-a pozitivno utiče na efikasnost skladišnog poslovanja.
+!plain H1: WMS doprinosi bržem i tačnijem praćenju robe u skladištu.
+!plain H2: Upotreba tehnologije bar kodova i/ili RFID smanjuje broj grešaka u skladišnim procesima.
+!plain H3: WMS doprinosi boljoj integraciji informacionih tokova između skladišta i drugih odeljenja preduzeća.
+!plain H4: WMS poboljšava bezbednost podataka i nadzor nad podacima u skladišnom poslovanju.
+!plain H5: Uvođenje WMS-a doprinosi smanjenju troškova poslovanja i povećanju opšte efikasnosti skladišta.
+
+## 1.4. Pretpostavke i ograničenja istraživanja
+
+Istraživanje polazi od pretpostavke da preduzeća koja koriste WMS istovremeno dostižu odgovarajući nivo digitalizacije logističkih procesa, a da njihovi zaposleni raspolažu osnovnim znanjem o radu informacionih sistema i njihovoj upotrebi u skladišnom poslovanju. Pored toga, pretpostavlja se da će ispitanici tokom sprovođenja anketnog istraživanja dati objektivne i istinite odgovore.
+
+Istraživanje ima i određena ograničenja. Jedno od njih je broj preduzeća koja će biti uključena u istraživanje, kao i ograničena dostupnost podataka o poslovanju i efektima uvođenja WMS-a u skladišne procese. Pored toga, na rezultate istraživanja može uticati subjektivnost odgovora ispitanika, naročito pri ocenjivanju efikasnosti sistema i zadovoljstva zaposlenih njegovom upotrebom. Dodatno ograničenje istraživanja je to što rad neće obrađivati automatizovane i robotske sisteme, već će se usredsrediti isključivo na informacionu podršku skladišnom poslovanju uz upotrebu WMS-a, tehnologije bar kodova i tehnologije RFID.
+
+## 1.5. Metodologija i metode istraživanja
+
+U diplomskom radu biće korišćena kombinacija teorijskog i empirijskog istraživanja.
+
+Teorijski deo zasnivaće se na analizi domaće i strane stručne i naučne literature iz oblasti logistike, informacionih sistema i skladišnog poslovanja. Posebna pažnja biće posvećena literaturi koja obrađuje WMS, digitalnu sledljivost podataka, tehnologiju bar kodova, tehnologiju RFID i informacionu podršku u logističkim procesima.
+
+Empirijski deo istraživanja obuhvatiće sprovođenje anketnog poslovnog istraživanja u preduzećima koja u svom skladišnom poslovanju koriste WMS. Anketni upitnik (Prilog A) biće namenjen zaposlenima koji učestvuju u skladišnim i logističkim procesima, a njegova svrha biće prikupljanje podataka o efektima uvođenja WMS-a, nivou efikasnosti, bezbednosti podataka i organizaciji poslovnih procesa.
+
+Pri obradi prikupljenih podataka biće korišćena metoda deskriptivne statistike, koja će omogućiti predstavljanje i kvantitativnu analizu rezultata istraživanja pomoću grafičkih prikaza.
+
+Na kraju će biti sprovedena i analiza snaga, slabosti, prilika i pretnji (engl. *Strenghts, Weaknesses, Opportunities, Threats*; u nastavku: SWOT analiza) radi utvrđivanja prednosti, slabosti, prilika i pretnji upotrebe WMS-a u skladišnom poslovanju.
+
+U istraživanju će, navedenim redosledom, biti korišćene sledeće istraživačke metode: metoda kompilacije, analize i sinteze, metoda anketiranja, deskriptivna analiza i SWOT analiza. Upotreba navedenih metoda omogućiće celovito sagledavanje značaja i efekata informacionih sistema u skladišnom poslovanju i formulisanje relevantnih zaključaka o efikasnosti upotrebe WMS-a u savremenim logističkim procesima.
+
+# 2. TEORIJSKE OSNOVE WMS-a I SKLADIŠNOG POSLOVANJA
+
+U ovom poglavlju predstavljene su teorijske osnove logistike, skladišnog poslovanja i savremenih informacionih sistema, pri čemu je poseban naglasak stavljen na WMS. Pored toga, obrađene su tehnologije koje podržavaju digitalnu sledljivost robe, povezivanje WMS-a sa ERP rešenjima, bezbednost podataka, kao i glavne prednosti i izazovi vezani za uvođenje i upotrebu WMS-a.
+
+## 2.1. Pojam i značaj logistike i skladišnog poslovanja
+
+Logistika predstavlja proces planiranja, izvođenja i nadzora efikasnosti i ekonomičnosti tokova i skladištenja sirovina, poluproizvoda, gotovih proizvoda i pratećih informacija od trenutka prijema porudžbine do isporuke krajnjem korisniku, u skladu sa zahtevima naručioca (Project Management Institute, 2025). Logistički sistemi omogućavaju bezbednu i pravovremenu isporuku pošiljki krajnjem korisniku efikasnim upravljanjem celim lancem snabdevanja.
+
+Logistika obuhvata planiranje i nadzor skladištenja proizvoda i usluga i praćenje njihovog kretanja od početne tačke do krajnjeg odredišta. Zato su važni pravovremeno planiranje vrste transporta, izbor optimalne putanje, organizacija skladištenja i analiza drugih činilaca koji mogu uticati na tok logističkih aktivnosti (Chopra, 2025).
+
+Logistički sistem se može definisati kao integrisana celina tehničkih, tehnoloških, organizacionih, ekonomskih i pravnih komponenti koje su usmerene na efikasno upravljanje tokovima sirovina, materijala, poluproizvoda, proizvoda, informacija, energije i ljudskih resursa unutar određenog prostora, sa ciljem postizanja najveće ekonomske koristi (Regodić, 2024).
+
+U okviru privrednih organizacija logistički procesi su usmereni pre svega na smanjenje troškova i ostvarivanje dobiti, dok se u neprofitnim organizacijama (npr. vojska, humanitarne organizacije i sl.) logistički procesi koriste radi efikasnog izvršavanja zadataka i obezbeđivanja operativne spremnosti. Logistika je složen i kompleksan proces koji obuhvata brojne elemente, funkcije, aktivnosti i postupke (Glas et al., 2013). Uprkos tome, ona predstavlja ključni element uspešnog rada organizacije. Za efikasno upravljanje takvim sistemom potrebno je pratiti i nadzirati brojne parametre i pokazatelje uspešnosti. Merenje logističkih pokazatelja obuhvata analizu i nadzor resursa i aktivnosti unutar logističkih funkcija, čime se omogućava efikasniji rad celog sistema. Iako je logistika neophodna za rad organizacije, ona predstavlja i značajan trošak. Visina logističkih troškova zavisi pre svega od industrijske grane u kojoj organizacija posluje (Regodić, 2024).
+
+U poslovnoj logistici osnovni cilj je obezbediti pravi proizvod, odnosno uslugu, u odgovarajućoj količini i stanju, na pravom mestu, u pravo vreme i za pravog kupca, po odgovarajućoj ceni (engl. *Seven Rights*; u nastavku: 7R). Kada su ispunjeni svi navedeni uslovi, logistički proces se može smatrati uspešno izvedenim. Osnovna svrha svakog logističkog procesa je zato da se pravilno prepoznaju i definišu potrebe potrošača i da se na osnovu njih oblikuje odgovarajuća ponuda. To je posebno važno u uslovima jake tržišne konkurencije, u kojima su proizvodi često veoma slični kako sa stanovišta proizvodne tehnologije, tako i po kvalitetu. Zbog toga već mala razlika u kvalitetu logističkih usluga može predstavljati važan činilac razlikovanja preduzeća na tržištu (Milenkov et al., 2015). Istraživanja su pokazala da kvalitet logističkih usluga pozitivno utiče i na povećanje zadovoljstva potrošača. Posledično se povećava i lojalnost korisnika, jer su zadovoljni kupci spremniji da nastave da koriste usluge istog preduzeća (Dašić, 2022).
+
+Za uspešno poslovanje preduzeća neophodno je odgovarajuće planiranje logističkih troškova i njihovo povezivanje sa ostvarenom dobiti. To znači da svaku logističku aktivnost, uključujući transport, treba posmatrati kao potencijalni izvor ušteda i poslovnih koristi. Pre svake isporuke ili nabavke sirovina preduzeće mora da proceni očekivane prihode i utvrdi da li će određena transakcija ostvariti dobit. U analizama, međutim, nije uvek moguće predvideti sve troškove zbog nepredvidivih događaja, pa je potrebno uzeti u obzir i posredne činioce koji mogu uticati na poslovanje, kako bi se mogle formulisati realne prognoze odnosa troškova i dobiti (Jeličić, 2019).
+
+Troškovi skladištenja sirovina i gotovih proizvoda predstavljaju jedan od važnih elemenata izdataka logističkih procesa. Za razliku od transportnih troškova, troškovi skladištenja nisu neposredno vezani za pojedinačnu lokaciju, već zavise pre svega od izbora mesta skladištenja robe. U idealnim tržišnim uslovima, kada bi tražnja i sposobnost isporuke bile potpuno usklađene, skladištenje ne bi bilo potrebno. U praksi takvu ravnotežu nije moguće postići, jer je tražnja na tržištu promenljiva i teško predvidiva. Zato su skladištenje robe i održavanje zaliha opravdani, jer doprinose smanjenju ukupnih troškova transporta i distribucije. Ipak, važno je planirati optimalan obim zaliha i skladišnih kapaciteta, kako troškovi ne bi premašili ostvarene koristi (Jeličić, 2019).
+
+Optimizacija logističkih procesa obuhvata usklađivanje proizvodnje i distribucije, uklanjanje aktivnosti koje ne stvaraju dodatnu vrednost i poboljšanje kvaliteta usluga. Ciljevi optimizacije su povećanje zadovoljstva potrošača, smanjenje troškova, efikasnija upotreba resursa i povećanje produktivnosti i profitabilnosti preduzeća. To zahteva istovremeno unapređivanje procesa nabavke i logistike i obezbeđivanje efikasne saradnje svih učesnika u lancu snabdevanja (Cudahy, 2017).
+
+## 2.2. Savremeni informacioni sistemi u logistici
+
+U skladištima koja se zasnivaju na papirnim dokumentima i ručnim operacijama praćenje zaliha u realnom vremenu je ograničeno, a procesi su podložniji kašnjenjima, dupliranju i greškama. WMS smanjuje takva ograničenja obezbeđivanjem celovitog prikupljanja i obrade podataka, praćenja zaliha u realnom vremenu i standardizovane podrške procesima prijema, skladištenja, komisioniranja i otpreme robe (Ramaa et al., 2012; Tikwayo and Mathaba, 2023).
+
+Digitalizacija logistike znači povezivanje procesa, podataka i učesnika u lancu isporuke pomoću digitalnih tehnologija. Njeni efekti ogledaju se u boljoj integraciji i preglednosti procesa, bržoj razmeni informacija, većoj efikasnosti i podršci ciljevima održivog razvoja, pri čemu uspešna implementacija zahteva i organizaciona prilagođavanja i saradnju zainteresovanih strana (Kayikci, 2018; Marmolejo et al., 2020). U oblasti logistike sve više se afirmiše automatizacija zadataka i procesa. Pri tome dolazi do značajnih promena u odnosu između troškova upotrebe robotskih rešenja i koristi koje organizacija njihovim uvođenjem ostvaruje. Time se povećava potencijal za upotrebu tehnologija robotske automatizacije procesa (engl. *Robotic Process Automation*; u nastavku: RPA). Ova tehnologija omogućava automatsko izvođenje poslovnih zadataka i aktivnosti koji se ponavljaju pomoću računarskih programa, odnosno robota. Automatizacija logističkih procesa donosi brojne prednosti, koje se ogledaju pre svega u povećanju efikasnosti, smanjenju operativnih troškova i smanjenju potrebe za ljudskim resursima. Pored toga, omogućava standardizaciju procesa, skraćenje vremena njihovog izvođenja, bolji nadzor nad tokom rada i smanjenje poslovnih rizika zbog smanjenja obima ručnih aktivnosti (Brzeziński, 2022). Pored toga, upotreba prediktivne analitike i veštačke inteligencije omogućava efikasnije planiranje skladišnog prostora, predviđanje promena tražnje, optimizaciju logističkih i transportnih procesa i obezbeđivanje kvalitetne podrške pri donošenju odluka (Tubis i Rohman, 2023).
+
+Tokom izvođenja proizvodnih procesa prikupljaju se, čuvaju i obrađuju velike količine podataka. Koncept velikih podataka (engl. *Big Data*) omogućava brzu i efikasnu obradu i analizu obimnih količina podataka iz skladišnih i logističkih procesa. Veliki razvojni potencijal u ovoj oblasti predstavlja i plansko održavanje mašina. Pošto u logističkim procesima učestvuje veliki broj dobavljača, analiza podataka omogućava izbor optimalnih rešenja unutar lanca snabdevanja (Hasan i Alam, 2021). Upotrebom koncepta Big Data organizacije mogu efikasnije da ocenjuju dobavljače i poboljšaju procese nabavke. Pored toga, ovaj koncept omogućava simulaciju lanca snabdevanja, što pomaže u prepoznavanju uskih grla u proizvodnji, virtuelnom testiranju proizvodnih scenarija na različitim lokacijama i proveri prototipova (Kynast i Marjanovic, 2016).
+
+Integracija informacionih sistema sa senzorima (RFID oznake i internet stvari) predstavlja važan korak u digitalizaciji savremenog logističkog i skladišnog poslovanja. Upotreba ovih tehnologija omogućava praćenje stanja robe u realnom vremenu i nadzor ambijentalnih (temperatura, vlažnost i sl.) i drugih važnih parametara koji mogu uticati na skladišne i transportne procese. Pored toga, upotreba ovih tehnologija može poboljšati bezbednost i kvalitet proizvoda i omogućiti naprednije planiranje logističkih aktivnosti (Marmolejo-Saucedo i Hartmann, 2020).
+
+Jasno je da digitalna transformacija lanca snabdevanja donosi brojne prednosti, jer omogućava poboljšanje efikasnosti procesa, bržu razmenu informacija i kvalitetnije donošenje poslovnih odluka. Pored toga, automatizacija doprinosi smanjenju troškova i povećanju produktivnosti, dok različita komunikaciona rešenja omogućavaju lakšu saradnju, oblikovanje prilagođenih proizvoda i razvoj fleksibilnijih poslovnih modela.
+
+## 2.3. WMS i njihova uloga u skladišnom poslovanju
+
+WMS predstavlja informacioni sistem za upravljanje skladištem čiji je osnovni cilj nadzor nad kretanjem i skladištenjem robe unutar skladišnog prostora. Sistem omogućava obradu različitih skladišnih transakcija, kao što su skladištenje, dopunjavanje zaliha, komisioniranje i optimizacija stanja i količine zaliha, pri čemu se zasniva na podacima o stanju i informacijama dobijenim u realnom vremenu (Ramaa et a.,2012). Može se definisati kao softversko rešenje koje omogućava automatizaciju i optimizaciju skladišnih procesa. Omogućava efikasno upravljanje zalihama i obezbeđuje da svaki proizvod bude odgovarajuće evidentiran, praćen i brzo dostupan, što preduzeću omogućava da ispuni očekivanja kupaca (Al Bashar, 2024).
+
+WMS predstavlja osnovno softversko rešenje za sprovođenje digitalizacije skladišnog poslovanja i doprinosi razvoju pametnih skladišta u okviru industrije 4.0. Sistem omogućava procese prijema, skladištenja, upravljanja, komisioniranja i otpreme zaliha i robe, a istovremeno omogućava praćenje skladišnih operacija i kretanja robe u realnom vremenu. To je posebno važno kod složenih logističkih sistema (Tubis i Rohman, 2023). Osnovni koncept rada sistema za upravljanje skladištem prikazan je na Slici 2.1. Uvođenjem ovog sistema smanjuje se potreba za ručnim unosom podataka, poboljšava se standardizacija poslovnih zadataka i obezbeđuje efikasnije evidentiranje zaliha. Sistem omogućava optimalniji raspored zadataka, bolje usklađivanje zaposlenih i opreme, efikasniju upotrebu skladišnog prostora i smanjenje grešaka pri komisioniranju robe (Tikwayo i Mathaba, 2023).
+
+!fig @IMG/s-025-002.png | 12 | Slika 2.1: Osnovni koncept rada sistema za upravljanje skladištem (WMS)
+
+Savremeni WMS su složeni i prilagodljivi i koriste napredne tehnologije pomoću kojih mogu da pruže podršku različitim industrijama. Automatizacija, robotika, napredna analitika i dostupnost tehnologija zasnovanih na računarstvu u oblaku postaju sve važnije karakteristike savremenih WMS. Organizacijama omogućavaju postizanje veće efikasnosti, prilagodljivosti i skalabilnosti u upravljanju skladištima. Ipak, za uspešno uvođenje WMS-a u poslovanje organizacije neophodno je oblikovati odgovarajuću strategiju, koja obuhvata procenu potreba i analizu zahteva. Proces uvođenja obuhvata izbor odgovarajućeg dobavljača, uspostavljanje kvalitetnog interfejsa sa mogućnošću povezivanja sa već postojećim sistemima, sprovođenje pilot testiranja i obuku zaposlenih (Tikwayo i Mathaba, 2023; Al Bashar, 2024).
+
+Povezivanje WMS-a sa sistemima za automatsku identifikaciju i prikupljanje podataka, robotikom i sistemima za upravljanje transportom omogućava brže i tačnije izvođenje skladišnih operacija. Upotrebom ovih sistema podaci o zalihama dostupni su u realnom vremenu, što doprinosi efikasnijem planiranju nabavke, smanjenju grešaka i sprečavanju nastanka viškova ili nedostatka robe u skladištu. To znači da ovi sistemi utiču na poboljšanje procesa prijema, skladištenja, rukovanja robom, komisioniranja, pakovanja i otpreme robe. Istovremeno omogućavaju bolje iskorišćenje skladišnog prostora, skraćenje vremena obrade porudžbina i povećanje produktivnosti.
+
+Upotreba tehnologija u oblaku omogućava veću prilagodljivost sistema, njihovu skalabilnost i jednostavnije povezivanje sa drugim poslovnim sistemima koji su već uvedeni u organizaciji. Integracija sistema za upravljanje skladištem u okviru lanca snabdevanja povećava dostupnost podataka i olakšava koordinaciju između različitih poslovnih oblasti, kao što su nabavka, proizvodnja, skladištenje, distribucija i isporuka. Na taj način organizacija može efikasnije da upravlja troškovima i rizicima, kvalitetnije da odgovara na zahteve kupaca i da ostvari veću konkurentsku prednost (Bilić, S., Filipović i Muminović, 2024).
+
+## 2.4. Digitalna sledljivost robe u skladištu
+
+Digitalna sledljivost omogućava tačno praćenje položaja, količine i kretanja robe kroz sve faze skladišnog procesa. U nastavku su predstavljene tehnologije bar kodova i RFID, koje podržavaju automatsku identifikaciju, smanjuju mogućnost grešaka i obezbeđuju ažurne podatke za WMS.
+
+### 2.4.1. Upotreba tehnologije bar kodova
+
+WMS se koristi kao alat za nadzor nad raspoloživošću robe u skladištu. Bar kod se može definisati kao optički zapis podataka predstavljen pomoću slova i brojeva. Koristi se u procesu identifikacije proizvoda, paketa, robe i drugih skladišnih jedinica pri različitim oblicima kretanja robe kroz određeni prostor (Kosovac et al., 2023).
+
+Nalepnica sa bar kodom predstavlja vizuelni prikaz sastavljen od kombinacije linija, ispod kojih se obično nalazi niz brojeva. Podaci zapisani u bar kodu obično predstavljaju identifikacione informacije o određenom objektu. Bar kod se može očitati posebnim optičkim uređajem, koji se naziva čitač bar kodova (engl. *bar-code scanner*) (Istiqomah et al., 2020). Pored toga, bar kodovi se mogu očitati i pomoću snimanja slike i različitih softverskih alata (Kosovac et al., 2023). Čitač bar kodova je uređaj koji koristi infracrvene zrake za prikupljanje podataka i pretvaranje informacija iz bar koda u alfanumeričke znakove (Istiqomah et al., 2020). Razlike između tradicionalnog bar koda i RFID oznake sa EPC kodom prikazane su na Slici 2.2.
+
+!fig @IMG/s-027-003.png | 15 | Slika 2.2: Poređenje tradicionalnog bar koda i RFID oznake sa EPC kodom
+
+Elektronski kod proizvoda (engl. *Electronic Product Code*; u nastavku: EPC) je standardizovani identifikator koji se može upisati u memoriju RFID oznake. EPC omogućava jedinstvenu identifikaciju svake označene jedinice. Dok tradicionalni bar kod obično zahteva optičku vidljivost i uzastopno očitavanje, RFID oznaka omogućava očitavanje van vidnog polja, pa i više oznaka istovremeno. RFID oznaka je nosilac podataka, dok je EPC identifikacioni kod, pa ova dva izraza nisu sinonimi (GS1, b. d.).
+
+### 2.4.2. Upotreba tehnologije RFID
+
+U skladištu se RFID oznake postavljaju na proizvode, ambalažu ili transportne jedinice, a čitači beleže podatke na izabranim tačkama, kao što su prijem, premeštanje i otprema robe. Prenos podataka u WMS smanjuje potrebu za ručnim evidentiranjem i poboljšava sledljivost i pregled nad zalihama (Tan and Sidhu, 2022; Tikwayo and Mathaba, 2023). RFID sistem koristi radiofrekventnu tehnologiju, koja omogućava tačniju i bržu identifikaciju objekata u poređenju sa sistemima bar kodova. RFID predstavlja metodu identifikacije podataka o objektima upotrebom radiofrekventne tehnologije, pri kojoj se oznaka pričvršćuje na objekte koje želimo da identifikujemo i pratimo (Kubáňová et al., 2022). Princip rada tehnologije RFID prikazan je na Slici 2.3.
+
+!fig @IMG/s-029-004.png | 15 | Slika 2.3: Princip rada tehnologije RFID
+
+Tehnologije RFID u skladišnom poslovanju omogućavaju poboljšanje sledljivosti robe, veću preglednost informacionih tokova i podršku u upravljanju logističkim procesima. Omogućavaju identifikaciju proizvoda pomoću oznaka postavljenih na proizvode, ambalažu ili transportne jedinice. Pored toga, omogućavaju bežično prikupljanje podataka i istovremenu identifikaciju više različitih jedinica. Upotreba ove tehnologije u logističkim procesima doprinosi većoj sledljivosti robe, preglednijem upravljanju zalihama, smanjenju potrebe za ručnim postupcima evidentiranja robe u skladištu i poboljšanju efikasnosti skladišnih aktivnosti (Tan i Sidhu, 2022).
+
+## 2.5. Integracija WMS-a sa ERP sistemima
+
+ERP sistem se može definisati kao softversko rešenje namenjeno povezivanju i upravljanju poslovnim procesima unutar organizacije. Reč je o integrisanom rešenju koje povezuje različite organizacione jedinice, omogućava razmenu podataka između njih i poboljšava usklađivanje poslovnih aktivnosti. Uspostavljanjem jedinstvene baze podataka uklanja se višestruko evidentiranje istih informacija i poboljšava izvođenje poslovnih procesa (Gumzej, 2013). Upotreba ERP sistema omogućava izvođenje različitih poslovnih operacija kroz jedinstveno softversko okruženje, koje čuva sve važne informacije i podatke. Na taj način se poboljšava efikasnost rada i pojednostavljuje komunikacija između različitih organizacionih jedinica. Pored toga, efekti upotrebe ovih sistema ogledaju se i u poboljšanju poslovne uspešnosti i jačanju konkurentskog položaja preduzeća na tržištu, pa se mnoge organizacije odlučuju za uvođenje takvih informacionih rešenja (Maljković i Pantelić, 2019).
+
+ERP sistemi predstavljaju skup upravljačkih alata namenjenih usklađivanju ponude i tražnje i uspostavljanju neprekidnog protoka informacija između dobavljača i krajnjih korisnika unutar jedinstvenog lanca snabdevanja. Ovi sistemi se zasnivaju na standardizovanim poslovnim postupcima, pružaju podršku pri donošenju odluka i omogućavaju visok stepen povezanosti različitih organizacionih oblasti, kao što su prodaja, marketing, proizvodnja, logistika, nabavka, računovodstvo, finansije, razvoj proizvoda i upravljanje ljudskim resursima. Na taj način ERP sistemi zaposlenima omogućavaju efikasnije izvršavanje radnih zadataka, smanjenje operativnih troškova, sniženje nivoa zaliha i veću usmerenost na potrebe potrošača (Khan et al., 2025).
+
+Integracija WMS-a sa ERP sistemima posebno je važna u okviru proizvodnih, logističkih i skladišnih procesa, jer omogućava automatski prenos podataka iz fizičkog okruženja u informacioni sistem. Na primer, senzori postavljeni na mašinama mogu prikupljati podatke o temperaturi, pritisku, potrošnji energije, radnim satima i mogućim kvarovima, dok senzori u skladištu omogućavaju praćenje kretanja robe, stanja zaliha i uslova čuvanja proizvoda. Kada se ovi podaci uključe u ERP sistem, menadžment ima mogućnost praćenja stanja u realnom vremenu, efikasnijeg raspoređivanja resursa, planiranja nabavke, organizacije proizvodnje i pravovremenog sprovođenja mera za sprečavanje zastoja u proizvodnji ili povećanja troškova (Amini i Abukari, 2020).
+
+Pored toga, povezivanje WMS-a sa ERP sistemom omogućava efikasnije upravljanje zalihama i lancem snabdevanja. Kod tradicionalnih modela podaci se uglavnom unose ručno, pa zavise od povremenih popisa i naknadnih provera, što može da prouzrokuje kašnjenja i veći rizik od nastanka grešaka. Uvođenje WMS-a omogućava da ERP sistem prima podatke neposredno iz skladišta, proizvodnje ili transportnih procesa, što omogućava tačnije praćenje količina, rokova isporuke i materijalnih tokova. Time se smanjuje prekomerno gomilanje zaliha, sprečava nedostatak materijala i poboljšava planiranje nabavke i proizvodnje. WMS tako predstavlja važnu dopunu ERP sistema i efikasan alat za poboljšanje operativnog upravljanja i podršku pri donošenju poslovnih odluka (Chen, 2023; Ragin-Skorecka et al., 2025).
+
+## 2.6. Bezbednost podataka i informacionih sistema u skladišnom poslovanju
+
+U okviru savremenog skladišnog poslovanja, u kome su uvedeni WMS, tehnologije bar kodova i RFID, internet stvari (engl. *Internet of Things*; u nastavku: IoT) i senzorske tehnologije, obezbeđena je nesmetana, brza i efikasna razmena podataka u realnom vremenu između svih učesnika u lancu snabdevanja. Zato podaci vezani za zalihe, robu u skladištu, porudžbine, isporuke i korisnike predstavljaju važan izvor informacija organizacije. Neovlašćen pristup, zlonamerni softver, napadi ucenjivačkih programa (engl. *ransomware*) ili izmena podataka mogu prouzrokovati netačno evidentiranje stanja zaliha, greške pri komisioniranju robe i potpuno zaustavljanje proizvodnih i skladišnih operacija. Bezbednost informacionih sistema u savremenom skladišnom poslovanju zato predstavlja jedan od ključnih činilaca za obezbeđivanje nesmetanog izvođenja procesa, pri čemu mora da obezbedi poverljivost, integritet i raspoloživost podataka. Kao što je navedeno u okviru standarda za sajber bezbednost NIST (engl. *Cybersecurity Framework 2.0*; u nastavku: CSF 2.0), upravljanje rizicima informacionih sistema treba posmatrati kao deo celovitog upravljanja poslovnim rizicima u organizaciji (Pascoe et al., 2024).
+
+Zaštita informacionih sistema koji se koriste u skladištu može se uspostaviti pomoću šest osnovnih funkcija: upravljanje, prepoznavanje, zaštita, otkrivanje, reagovanje i oporavak. Ove funkcije obuhvataju jasno određivanje odgovornosti, evidentiranje uređaja i podataka, procenu rizika, ograničavanje korisničkih prava i upotrebu postupaka provere autentičnosti. Važno je sprovoditi šifrovanje podataka, redovno održavanje i ažuriranje softvera i hardvera informacionih sistema i obezbediti rezervne kopije koje su odvojene od osnovnog mesta čuvanja podataka u centralnom sistemu.
+
+Istovremeno, stalno praćenje aktivnosti omogućava pravovremeno otkrivanje sumnjivih aktivnosti, dok unapred pripremljeni planovi i strategije reagovanja i oporavka smanjuju vreme prekida rada sistema. Takođe je potrebno sprovoditi redovnu obuku zaposlenih i proveravati bezbednost dobavljača softverskih rešenja, jer se time dodatno smanjuju rizici povezani sa ljudskim greškama i povezivanjem WMS-a sa drugim informacionim platformama (Pascoe et al., 2024).
+
+## 2.7. Prednosti i izazovi implementacije WMS-a
+
+WMS su osmišljeni prema zahtevima organizacije, pa moraju da obezbede određene koristi za njeno poslovanje. Prednosti upotrebe WMS-a ogledaju se pre svega u omogućavanju pristupa skladišnim podacima u realnom vremenu, selektivnoj razmeni informacija sa svim zainteresovanim stranama i učesnicima u lancu snabdevanja, efikasnom i jednostavnom upravljanju lancem snabdevanja, automatizaciji obrade porudžbina i drugim procesima. Pored toga, WMS omogućavaju automatizaciju skladišnih procesa, pojednostavljuju izvođenje operacija, smanjuju mogućnost nastanka grešaka i uklanjaju nepotrebne i dvostruke zadatke (Ramaa et al., 2012; Andiyappillai, 2020; Al Bashar, 2024).
+
+Integracija WMS-a u okviru ERP sistema omogućava bolju koordinaciju i brži protok robe kroz lanac snabdevanja (Amini i Abukari, 2020; Ragin-Skorecka et al., 2026). Sistem takođe doprinosi smanjenju troškova i količine otpada, jer omogućava praćenje rokova upotrebe robe u skladištu, određivanje prioritetnih proizvoda koji moraju da napuste skladište i racionalniju upotrebu skladišnog prostora. Upotrebom naprednih funkcija za simulaciju skladišnog prostora moguće je odrediti optimalan raspored paleta, regala i druge opreme u skladištu, što skraćuje vreme izvršavanja zadataka i povećava iskorišćenost skladišnih kapaciteta (Emmett, 2005; Richards, 2017; Al Bashar, 2024).
+
+Upotreba bar kodova, tehnologija RFID, senzora i drugih sistema za praćenje omogućava WMS-u prikupljanje najnovijih i tačnih podataka o količinama, stanju i lokaciji robe u skladištu. To omogućava efikasnije planiranje zaliha i praćenje kretanja proizvoda (Istiqomah et al., 2020; Kubáňová et al., 2022; Tan i Sidhu, 2022). Pored toga, sistem omogućava procenu potrebnog broja zaposlenih za izvođenje skladišnih aktivnosti, pripremu rasporeda rada, optimizaciju putanja kretanja kroz skladište i raspoređivanje zadataka prema sposobnostima zaposlenih. Posledično se porudžbine izvršavaju tačnije, obezbeđuju se kraći rokovi isporuke i smanjuje se broj grešaka, što doprinosi većem zadovoljstvu korisnika. Takođe, efikasna organizacija utovara i istovara skraćuje vreme čekanja dobavljača i prevoznika (Richards, 2017; Dašić, 2022; Tikwayo i Mathaba, 2023).
+
+Uprkos brojnim koristima i prednostima, uvođenje WMS-a ima i određene slabosti. Implementacija WMS-a zahteva ulaganja u softver i hardver, a dodatni troškovi nastaju i zbog održavanja i nadogradnje funkcionalnosti sistema. Pored toga, pre uvođenja sistema potrebno je sprovesti odgovarajuću obuku zaposlenih. Pošto je sistem složen, potrebno je duže vreme prilagođavanja i stalna stručna podrška (Andiyappillai, 2020; Al Bashar, 2024). Dodatni izazov pri uvođenju WMS-a predstavlja i njegova integracija sa ERP rešenjima i drugim poslovnim aplikacijama (Amini i Abukari, 2020). Pored toga, rizici se odnose na moguće zloupotrebe, neovlašćen pristup ili gubitak osetljivih poslovnih podataka.
+
+# 3. ANALIZA UPOTREBE WMS-a U PREDUZEĆIMA
+
+U ovom poglavlju analizirana je upotreba WMS-a u preduzećima s obzirom na trenutno stanje skladišnog poslovanja, razloge za njihovo uvođenje i postignute efekte. Posebna pažnja posvećena je izazovima pri uvođenju sistema i integraciji informacionih tokova između skladišta i drugih poslovnih funkcija.
+
+## 3.1. Analiza trenutnog stanja skladišnog poslovanja
+
+Analiza je obuhvatila preduzeća iz oblasti logistike, distribucije, proizvodnje, trgovine i drugih delatnosti koja u okviru svog poslovanja koriste WMS. Stepen razvijenosti skladišnog poslovanja razlikuje se među pojedinim preduzećima, jer upotreba sistema zavisi od perioda njegovog korišćenja i stepena sprovedene digitalizacije. Skoro polovina ispitanika zaposlena je u preduzećima koja WMS koriste duže od šest godina, što znači da značajan deo uzorka čine preduzeća u kojima je WMS postao deo svakodnevnog poslovanja.
+
+U analiziranim preduzećima WMS se koristi za praćenje zaliha, prijem robe, skladištenje, komisioniranje i otpremu robe. Tehnologija bar kodova prisutna je u većem broju preduzeća, dok je upotreba tehnologije RFID nešto ograničenija. To ukazuje na različite stepene tehnološke razvijenosti analiziranih preduzeća, pri čemu su neka preduzeća već dostigla visok stepen digitalizacije procesa, dok su kod drugih savremene tehnologije još uvek ograničene na pojedine delove skladišnih operacija.
+
+## 3.2. Razlozi za uvođenje WMS-a
+
+Kao osnovni razlog za uvođenje WMS-a u analiziranim preduzećima navodi se potreba za ubrzanjem obrade proizvoda, boljom organizacijom skladišnog prostora i smanjenjem vremena potrebnog od prijema do otpreme proizvoda. Zbog povećanja obima poslovanja tradicionalni način evidentiranja proizvoda više nije bio dovoljno efikasan, pa se pojavila potreba za automatizacijom aktivnosti i obezbeđivanjem dostupnosti odgovarajućih podataka u realnom vremenu.
+
+Preduzeća koja u okviru svog poslovanja koriste WMS nastoje da povećaju tačnost podataka o zalihama, smanje broj grešaka i poboljšaju sledljivost robe. Pored toga, važni razlozi za uvođenje ovog sistema jesu i povezivanje skladišta sa drugim poslovnim oblastima, kao što su nabavka, prodaja i transport, kao i povezivanje sistema sa već uvedenim ERP rešenjima, što bi trebalo da doprinese smanjenju operativnih troškova. Uvođenje sistema u analiziranim preduzećima takođe je bilo usmereno na povećanje produktivnosti zaposlenih, poboljšanje kvaliteta usluga i efikasnije ispunjavanje zahteva potrošača na tržištu.
+
+## 3.3. Efekti implementacije WMS-a
+
+Upotreba WMS-a u analiziranim preduzećima može pozitivno uticati na skladišne procese. Ubrzana obrada proizvoda, brži prijem i otprema robe, poboljšanje organizacije skladišnog prostora, bolje iskorišćenje skladišnih kapaciteta i veća produktivnost zaposlenih predstavljaju neke od pozitivnih efekata uvođenja WMS-a. Prednosti se ogledaju i u tome što preduzeće ima na raspolaganju odgovarajuće i tačne podatke o zalihama u realnom vremenu, što olakšava planiranje i nadzor nad robom. Pored toga, upotreba tehnologija bar kodova i RFID doprinosi tačnijem praćenju kretanja robe i smanjenju broja grešaka pri prijemu, otpremi i skladištenju.
+
+WMS u preduzećima omogućava bržu razmenu informacija, poboljšava komunikaciju između različitih poslovnih jedinica i obezbeđuje viši nivo nadzora nad pristupom podacima. Efekti uvođenja sistema mogu se ogledati i u smanjenju operativnih troškova i poboljšanju kvaliteta usluga, a sistem delimično doprinosi i smanjenju potrebe za održavanjem nepotrebnih zaliha u skladištu
+
+## 3.4. Problemi i izazovi pri implementaciji sistema
+
+Kada je reč o teškoćama i izazovima sa kojima se analizirana preduzeća mogu suočiti pri uvođenju WMS-a, oni se odnose pre svega na finansijske, tehničke i organizacione zahteve. Prednjače troškovi nabavke softvera i hardvera, potreba za prilagođavanjem već postojećih procesa, održavanje sistema i obuka zaposlenih. Pored toga, izazov predstavlja i prelazak sa tradicionalnog načina rada na digitalizovane postupke, jer zaposleni moraju da steknu nova znanja i stručnu osposobljenost kako bi se prilagodili promenama u načinu organizacije i izvršavanja radnih zadataka.
+
+Dodatne teškoće mogu se pojaviti i pri povezivanju WMS-a sa već uvedenim ERP rešenjima i drugim informacionim aplikacijama. Pri tome može doći do nepotpune integracije i ograničene upotrebe savremenih tehnologija. Izazovi se javljaju i u oblasti zaštite poslovnih podataka, nadzora pristupa, tehničkih kvarova sistema i zavisnosti skladišnih procesa od informacionog sistema.
+
+## 3.5. Integracija informacionih tokova unutar preduzeća
+
+U većini analiziranih preduzeća WMS je u potpunosti ili delimično povezan sa ERP sistemom i poslovnim oblastima kao što su nabavka, prodaja i transport. Ova integracija preduzećima omogućava da se svi važni podaci vezani za prijem, otpremu, zalihe, lokaciju robe i druge skladišne procese pravovremeno proslede i drugim poslovnim jedinicama. Na taj način se smanjuje potreba za višestrukim unosom podataka i poboljšava usklađivanje svih poslovnih aktivnosti u preduzeću.
+
+Preduzeća uglavnom navode da je WMS doprineo bržem protoku informacija i poboljšao komunikaciju između skladišta i drugih organizacionih jedinica. Integrisani informacioni tokovi omogućavaju efikasnije planiranje nabavke, prodaje i distribucije, dok nepotpuna integracija ili odsustvo povezanosti kod pojedinih preduzeća pokazuje da još uvek postoje mogućnosti za dalja poboljšanja.
+
+# 4. EMPIRIJSKO ISTRAŽIVANJE
+
+U ovom poglavlju predstavljeno je empirijsko istraživanje efikasnosti WMS-a u skladišnom poslovanju. Opisani su predmet i cilj istraživanja, uzorak, istraživački instrument, način prikupljanja i obrade podataka, kao i rezultati istraživanja i provera hipoteza.
+
+## 4.1. Predmet i cilj empirijskog istraživanja
+
+Predmet istraživanja odnosi se na upotrebu WMS-a u skladišnom poslovanju kao savremene informacione podrške radi poboljšanja skladišnih i logističkih operacija. Posebna pažnja posvećena je ulozi WMS-a u automatizaciji skladišnih procesa, upravljanju zalihama, digitalnoj sledljivosti robe uz upotrebu bar kodova i tehnologije RFID, čuvanju i zaštiti podataka i povezivanju WMS-a sa ERP rešenjima i drugim poslovnim funkcijama koje su već uvedene u poslovanje preduzeća.
+
+Osnovni cilj istraživanja bio je da se utvrdi da li i u kojoj meri WMS doprinose povećanju efikasnosti skladišnih operacija, smanjuju troškove i mogućnost nastanka grešaka, omogućavaju bolje iskorišćenje skladišnih kapaciteta i prostora i poboljšavaju kvalitet usluga. Istraživanje takođe želi da prikaže prednosti, slabosti i izazove sa kojima se organizacije suočavaju pri uvođenju ovog sistema i da na osnovu nalaza oblikuje preporuke za poboljšanje skladišnog poslovanja i efikasnije donošenje poslovnih odluka.
+
+## 4.2. Opis uzorka i ispitanika
+
+Istraživanje je obuhvatilo uzorak od 79 ispitanika zaposlenih u preduzećima koja u okviru skladišnog poslovanja koriste WMS. Korišćen je namerni uzorak, jer su u istraživanje uključeni ispitanici koji su na osnovu svog radnog mesta i radnog iskustva mogli da ocene efekte upotrebe WMS-a u poslovanju. Anketirani su zaposleni u oblastima skladištenja, logistike, upravljanja, informacione podrške i drugih zadataka vezanih za skladišne operacije.
+
+Za potrebe istraživanja pripremljen je strukturisani anketni upitnik. Upitnik je objavljen na internet platformi 1KA i aktiviran 9. juna 2026. godine. Anketa je bila anonimna i dobrovoljna i namenjena zaposlenima u preduzećima koja koriste WMS. Anketni upitnik je sadržao 24 pitanja, podeljena u šest sadržajnih celina. Prva grupa pitanja odnosila se na osnovne podatke o preduzeću i radnom mestu ispitanika. Druga grupa pitanja obrađivala je efikasnost WMS-a, dok su se pitanja u trećoj sadržajnoj celini odnosila na upotrebu bar kodova, tehnologije RFID i praćenje robe. Četvrta celina obuhvatala je pitanja o integraciji informacionih tokova. Peta celina odnosila se na bezbednost podataka, a poslednja, odnosno šesta celina na troškove i ekonomsku opravdanost uvođenja takvog sistema.
+
+Za ocenjivanje stavova ispitanika korišćena je Likertova skala od pet stepeni, od 1 – „uopšte se ne slažem“ do 5 – „potpuno se slažem“. Pitanja vezana za karakteristike preduzeća i korišćene tehnologije bila su zatvorenog ili kombinovanog tipa.
+
+## 4.3. Instrument i način prikupljanja podataka
+
+Podaci su prikupljeni pomoću strukturisanog internet anketnog upitnika, objavljenog na platformi 1KA, koji je sadržao 24 pitanja podeljena u šest sadržajnih oblasti. Anketa je bila anonimna i dobrovoljna, a odgovore su dali zaposleni u preduzećima koja u svom skladišnom poslovanju koriste WMS.
+
+## 4.4. Obrada i analiza podataka
+
+U ovom poglavlju biće predstavljeni i razmotreni rezultati sprovedenog anketnog istraživanja. Na Slici 4.1 prikazani su odgovori ispitanika o vrsti delatnosti kojom se bavi preduzeće u kome su zaposleni. Najveći udeo ispitanika zaposlen je u preduzećima koja se bave logistikom i distribucijom (49 %). Slede zaposleni u proizvodnim preduzećima sa 25 % i trgovinskim preduzećima sa 19 %, dok je 6 % ispitanika zaposleno u drugim delatnostima. Visoka zastupljenost preduzeća iz oblasti logistike i distribucije među analiziranim preduzećima u skladu je sa definisanim predmetom i problemom istraživanja, jer se u tim preduzećima skladišne operacije i WMS koriste kao deo svakodnevnog poslovanja.
+
+!fig @SL/slika_4_1.png | 14 | Slika 4.1: Delatnost preduzeća u kojima su ispitanici zaposleni
+
+Sledeće pitanje u anketi odnosilo se na period upotrebe WMS-a u preduzećima. Odgovori ispitanika prikazani su na Slici 4.2. Najveći udeo ispitanika navodi da njihovo preduzeće koristi WMS duže od šest godina (48 %), a nešto manji udeo čine preduzeća u kojima je sistem uveden i koristi se od jedne do tri godine (27 %). Slede ispitanici zaposleni u preduzećima u kojima se WMS u svakodnevnom poslovanju koristi od četiri do šest godina (18 %), dok je najmanji udeo ispitanika zaposlen u preduzećima u kojima je sistem uveden pre manje od godinu dana (8 %).
+
+!fig @SL/slika_4_2.png | 14 | Slika 4.2: Period upotrebe WMS-a
+
+Na Slici 4.3 prikazani su odgovori ispitanika o radnom mestu koje obavljaju u preduzeću u kome su zaposleni. Najveći udeo ispitanika zaposlen je na radnom mestu logističkog menadžera (35 %), dok približno 20 % ispitanika obavlja posao upravnika skladišta. Slede ispitanici koji pružaju informacionu podršku (11 %), a najmanji udeo čine zaposleni na radnom mestu skladišnog radnika (9 %). Treba naglasiti i da je 24 % ispitanika zaposleno na drugim radnim mestima u preduzeću, pri čemu se ona uglavnom odnose na izvođenje pojedinih operacija u okviru skladišnog poslovanja i logistike.
+
+!fig @SL/slika_4_3.png | 14 | Slika 4.3: Radna mesta ispitanika u preduzeću
+
+Sledeće anketno pitanje odnosilo se na uključenost zaposlenih u rad sa WMS-om. Odgovori ispitanika prikazani su na Slici 4.4. Najveći udeo ispitanika naveo je da je neposredno uključen u rad sa WMS-om, dok manji udeo čine oni koji su u rad sa sistemom uključeni delimično. Najmanji udeo ispitanika naveo je da pri obavljanju svojih radnih zadataka nema neposredan dodir sa radom WMS-a.
+
+!fig @SL/slika_4_4.png | 14 | Slika 4.4: Uključenost ispitanika u rad sa WMS-om
+
+U Tabeli 4.1 prikazani su rezultati druge grupe anketnih pitanja, koja se odnosi na efikasnost WMS-a. Rezultati pokazuju da ispitanici uglavnom imaju pozitivne stavove o uticaju WMS-a na efikasnost skladišnog poslovanja. Većina ispitanika (78,1 %) navodi da je WMS doprineo bržoj obradi robe u skladištu, jer se sa ovom tvrdnjom slaže ili potpuno slaže. Prosečna ocena ove tvrdnje iznosi 4,0. Dalje, približno 81 % ispitanika smatra da je nakon uvođenja WMS-a došlo do bolje organizacije skladišnog prostora, pri čemu je kod ove tvrdnje zabeležen i najviši stepen potpunog slaganja, i to 45,9 %. Prosečna ocena ove tvrdnje iznosi 4,1. Pozitivni rezultati ogledaju se i u vremenu prijema i otpreme robe, jer 79,7 % ispitanika ocenjuje da se ono skratilo. Povećanje produktivnosti zaposlenih prepoznalo je 81,1 % ispitanika, dok se sa ovom tvrdnjom nije složilo samo 5,5 % ispitanika. Prosečne ocene za navedene tvrdnje kreću se između 4,0 i 4,1, a standardne devijacije između 0,9 i 1,1. Na osnovu rezultata može se zaključiti da su ispitanici uglavnom ocenili da je upotreba WMS-a doprinela poboljšanju brzine, organizacije i produktivnosti skladišnih operacija. Odgovori ispitanika bili su kod pojedinih tvrdnji relativno ujednačeni, što potvrđuju i vrednosti standardnih devijacija.
+
+!tcap Tabela 4.1: Efikasnost WMS-a
+
+!widths 22,6,11,10,12,10,11,9,11;20
+| Tvrdnja | N | Uopšte se ne slažem (%) | Ne slažem se (%) | Nemam mišljenje (%) | Slažem se (%) | Potpuno se slažem (%) | Prosek | Std. devijacija
+| Sistem WMS je ubrzao obradu robe u skladištu. | 73 | 4,1 | 9,6 | 8,2 | 39,7 | 38,4 | 4,0 | 1,1
+| Sistem WMS je doprineo boljoj organizaciji skladišnog prostora. | 74 | 4,1 | 4,1 | 10,8 | 35,1 | 45,9 | 4,1 | 1,0
+| Nakon uvođenja sistema WMS skratilo se vreme prijema i otpreme robe. | 74 | 1,4 | 5,4 | 13,5 | 36,5 | 43,2 | 4,1 | 0,9
+| Sistem WMS je povećao produktivnost zaposlenih u skladištu. | 74 | 1,4 | 4,1 | 13,5 | 41,9 | 39,2 | 4,1 | 0,9
+
+Na Slici 4.5 prikazana je ocena efikasnosti WMS-a. Iz rezultata se vidi da su odgovori ispitanika usmereni pre svega ka pozitivnim ocenama, što pokazuje da WMS u analiziranim preduzećima predstavlja važnu informacionu podršku u izvođenju skladišnog poslovanja. Posebno se izdvajaju bolja organizacija skladišnog prostora i veća produktivnost zaposlenih. Na osnovu toga može se zaključiti da prednosti sistema nisu ograničene samo na brže izvođenje skladišnih procesa, već se ogledaju i u boljoj organizaciji rada i efikasnijem upravljanju skladišnim aktivnostima.
+
+!fig @SL/slika_4_5.png | 15.5 | Slika 4.5. Ocena efikasnosti WMS sistema
+
+Slika 4.6 prikazuje odgovore ispitanika o upotrebi bar kodova i tehnologija RFID u preduzećima u kojima rade. Kod bar kodova 69,4 % ispitanika navelo je da se tehnologija koristi u njihovom preduzeću, 12,5 % navelo je delimičnu upotrebu, a 18,1 % navelo je da se tehnologija ne koristi. Kod tehnologije RFID udeli su nešto niži. 29,2 % ispitanika navodi da je tehnologija RFID uvedena u njihovom preduzeću, dok 50 % ispitanika navodi da se ova tehnologija u njihovom preduzeću ne koristi. Približno 20,8 % ispitanika navelo je da je tehnologija RFID u poslovanju njihovog preduzeća prisutna samo delimično. Rezultati tako pokazuju da je tehnologija bar kodova među analiziranim preduzećima rasprostranjenija od tehnologije RFID.
+
+!fig @SL/slika_4_6.png | 14 | Slika 4.6: Upotreba tehnologija bar kodova i RFID u preduzeću
+
+U Tabeli 4.2 prikazani su rezultati treće grupe pitanja iz ankete, koja se odnosi na ocenu uticaja tehnologija bar kodova, RFID i WMS-a na sledljivost i tačnost podataka. Rezultati iz tabele pokazuju da su ispitanici pozitivno ocenili uticaj upotrebe tehnologija bar kodova i RFID na praćenje robe u skladištu. Ukupno 75 % ispitanika navodi da je upotreba ovih tehnologija omogućila tačnije praćenje robe, dok njih 83,4 % smatra da je upotreba ovih tehnologija značajno doprinela smanjenju broja grešaka pri prijemu, skladištenju i otpremi robe. Takođe visok udeo ispitanika (83,3 %) ocenjuje da je nakon uvođenja WMS-a došlo do poboljšanja tačnosti i raspoloživosti podataka o zalihama. Prosečne ocene kreću se od 3,9 do 4,2, pri čemu je najviše ocenjena tvrdnja koja se odnosi na tačnost i raspoloživost podataka o zalihama. Standardne devijacije iznose od 0,8 do 1,1, što ukazuje na relativno ujednačene stavove ispitanika o navedenim tvrdnjama. Na osnovu toga može se zaključiti da integracija WMS-a sa tehnologijama automatske identifikacije može doprineti pouzdanijem praćenju robe, smanjenju grešaka i poboljšanju kvaliteta podataka iz skladišta.
+
+!tcap Tabela 4.2: Ocena uticaja tehnologija bar kodova, RFID i WMS-a na sledljivost i tačnost podataka
+
+!widths 22,6,11,10,12,10,11,9,11;20
+| Tvrdnja | N | Uopšte se ne slažem (%) | Ne slažem se (%) | Nemam mišljenje (%) | Slažem se (%) | Potpuno se slažem (%) | Prosek | Std. devijacija
+| Tehnologija bar kodova i/ili RFID omogućava tačnije praćenje kretanja robe. | 72 | 5,6 | 6,9 | 12,5 | 41,7 | 33,3 | 3,9 | 1,1
+| Upotreba ovih tehnologija smanjila je broj grešaka pri prijemu, skladištenju i otpremi robe. | 72 | 0,0 | 6,9 | 9,7 | 54,2 | 29,2 | 4,1 | 0,8
+| Podaci o zalihama su nakon uvođenja sistema WMS tačniji i lakše dostupni. | 72 | 1,4 | 2,8 | 12,5 | 44,4 | 38,9 | 4,2 | 0,9
+
+Na Slici 4.7 prikazan je uticaj tehnologija na sledljivost i tačnost podataka. Na osnovu odgovora ispitanika može se utvrditi da preovlađuje pozitivan odnos prema upotrebi tehnologija bar kodova i RFID u okviru skladišnog poslovanja. Najveći efekti su, prema mišljenju ispitanika, postignuti u smanjenju grešaka tokom izvođenja skladišnih procesa i povećanju tačnosti i raspoloživosti podataka o zalihama. Ispitanici su bili nešto uzdržaniji pri oceni tačnosti praćenja kretanja robe, što može biti posledica različitog stepena upotrebe ovih tehnologija u analiziranim preduzećima. Ipak, opšti zaključak pokazuje da integracija ovih tehnologija može obezbediti pouzdanije i efikasnije upravljanje skladišnim operacijama.
+
+!fig @SL/slika_4_7.png | 15.5 | Slika 4.7: Uticaj tehnologija na sledljivost i tačnost podataka
+
+U okviru grupe pitanja o integraciji informacionih tokova najpre je ispitivan pre svega nivo povezanosti WMS-a sa drugim sistemima u preduzeću (ERP, nabavka, prodaja ili transport). Stavovi ispitanika prikazani su na Slici 4.8 Najveći udeo ispitanika (62,5 %) naveo je da je WMS povezan sa drugim poslovnim sistemima u njihovom preduzeću. Sledi manji udeo ispitanika (26,4 %) koji navode da je sistem povezan samo delimično, dok je najmanji udeo ispitanika (11,1 %) ocenio da WMS nije povezan sa drugim poslovnim sistemima u preduzeću.
+
+!fig @SL/slika_4_8.png | 14 | Slika 4.8: Integracija WMS-a sa drugim poslovnim sistemima
+
+U Tabeli 4.3 prikazana je ocena uticaja integracije WMS-a na protok informacija i saradnju između odeljenja. Rezultati prikazani u tabeli pokazuju da su ispitanici uglavnom pozitivno ocenili uticaj integracije WMS-a na razmenu informacija između organizacionih jedinica u preduzeću. Ukupno 79,1 % ispitanika smatra da se informacije i podaci iz skladišta brže prosleđuju drugim organizacionim sektorima, dok njih 82 % navodi da je WMS doprineo poboljšanju komunikacije između skladišta i drugih organizacionih jedinica. Pored toga, 79,2 % ispitanika ocenjuje da je došlo do boljeg planiranja nabavke, prodaje i distribucije. Sve navedene tvrdnje imaju prosečnu ocenu 4,0, dok se standardne devijacije kreću između 0,9 i 1,0, što ukazuje na relativno ujednačene stavove ispitanika.
+
+!tcap Tabela 4.3: Ocena uticaja integracije WMS-a na protok informacija i saradnju između odeljenja
+
+!widths 22,6,11,10,12,10,11,9,11;20
+| Tvrdnja | N | Uopšte se ne slažem (%) | Ne slažem se (%) | Nemam mišljenje (%) | Slažem se (%) | Potpuno se slažem (%) | Prosek | Std. devijacija
+| Informacije iz skladišta se nakon uvođenja sistema WMS brže prosleđuju drugim odeljenjima. | 72 | 1,4 | 8,3 | 11,1 | 45,8 | 33,3 | 4,0 | 1,0
+| Sistem WMS je poboljšao komunikaciju između skladišta i drugih organizacionih jedinica. | 72 | 2,8 | 8,3 | 6,9 | 51,4 | 30,6 | 4,0 | 1,0
+| Integracija sistema WMS omogućava bolje planiranje nabavke, prodaje i distribucije. | 72 | 1,4 | 5,6 | 13,9 | 50,5 | 29,2 | 4,0 | 0,9
+
+Na Slici 4.9 prikazani su sažeti stavovi ispitanika o uticaju integracije WMS-a na protok informacija. Rezultati pokazuju da ispitanici pozitivno ocenjuju uticaj integracije WMS-a na razmenu informacija. Kao najveći efekat integracije ispitanici navode poboljšanje komunikacije između skladišta i drugih organizacionih jedinica.
+
+!fig @SL/slika_4_9.png | 15.5 | Slika 4.9: Uticaj integracije WMS-a na informacione tokove
+
+U Tabeli 4.4 prikazani su stavovi ispitanika o bezbednosti podataka koju obezbeđuje WMS. Rezultati iz tabele pokazuju da ispitanici pozitivno ocenjuju uticaj WMS-a na poboljšanje bezbednosti podataka. Najveće slaganje ispitanici su izrazili sa tvrdnjom da sistem omogućava bolji nadzor nad pristupom podacima, sa kojom se složilo ili potpuno složilo 88,9 % ispitanika. Ova tvrdnja dobila je najvišu prosečnu ocenu, i to 4,3.
+
+Sa tvrdnjom da su podaci u WMS-u bezbedniji u poređenju sa drugim načinima rada složilo se 73,6 % ispitanika, dok 75 % ispitanika prepoznaje mogućnost praćenja aktivnosti korisnika i smanjenja rizika od zloupotrebe podataka. Ipak, kod bezbednosti podataka i praćenja aktivnosti korisnika zabeležen je i visok udeo neutralnih odgovora, što može ukazivati na to da deo zaposlenih nema dovoljan uvid u tehničke i bezbednosne funkcije sistema.
+
+Prosečne ocene za navedene tvrdnje kreću se između 3,9 i 4,3, što potvrđuje da ispitanici generalno imaju pozitivan odnos prema uticaju WMS-a na bezbednost podataka.
+
+!tcap Tabela 4.4: Ocena uticaja WMS-a na bezbednost podataka i nadzor pristupa
+
+!widths 22,6,11,10,12,10,11,9,11;20
+| Tvrdnja | N | Uopšte se ne slažem (%) | Ne slažem se (%) | Nemam mišljenje (%) | Slažem se (%) | Potpuno se slažem (%) | Prosek | Std. devijacija
+| Sistem WMS omogućava bolji nadzor pristupa podacima. | 72 | 2,8 | 6,9 | 45,8 | 45,8 | 43,1 | 4,3 | 0,9
+| Podaci u sistemu WMS su bezbedniji nego pri prethodnom načinu rada. | 72 | 1,4 | 16,7 | 36,1 | 51,4 | 37,5 | 4,0 | 1,0
+| Sistem WMS omogućava praćenje aktivnosti korisnika i smanjuje mogućnost zloupotrebe podataka. | 72 | 2,8 | 15,3 | 43,1 | 50,5 | 31,9 | 3,9 | 1,0
+
+Na Slici 4.10 prikazani su stavovi ispitanika o uticaju WMS-a na bezbednost podataka i nadzor pristupa. Kao najveći doprinos bezbednosti podataka ispitanici navode bolji nadzor nad pristupom podacima. Stavovi ispitanika o opštoj bezbednosti podataka i praćenju aktivnosti korisnika takođe su uglavnom pozitivni, ali je kod ovih tvrdnji zabeležen nešto veći udeo neutralnih odgovora.
+
+!fig @SL/slika_4_10.png | 15.5 | Slika 4.10: Uticaj WMS-a na bezbednost podataka i upravljanje pristupom
+
+U Tabeli 4.5 prikazani su odgovori ispitanika o oceni ekonomskih i poslovnih efekata uvođenja WMS-a. Ispitanici su uglavnom pozitivno ocenili ekonomske i poslovne efekte uvođenja WMS-a u poslovanje preduzeća. Smanjenje operativnih troškova kao važan efekat navodi 76,4 % ispitanika, dok njih 72,2 % smatra da je uvođenje ovog sistema bilo ekonomski opravdano. Najbolje je ocenjen uticaj sistema na kvalitet usluga za korisnike, sa čime se složilo ili potpuno složilo 89 % ispitanika, pri čemu je ova tvrdnja dobila prosečnu ocenu 4,0. Najnižu prosečnu ocenu dobila je tvrdnja koja se odnosi na smanjenje nepotrebnih zaliha, i to 3,7, kod koje je zabeležen i najveći udeo neutralnih i negativnih odgovora ispitanika. Ipak, rezultati u celini potvrđuju da uvođenje WMS-a doprinosi smanjenju troškova, ekonomskoj opravdanosti i poboljšanju kvaliteta usluga.
+
+!tcap Tabela 4.5: Ocena ekonomskih i poslovnih efekata uvođenja WMS-a
+
+!widths 22,6,11,10,12,10,11,9,11;20
+| Tvrdnja | N | Uopšte se ne slažem (%) | Ne slažem se (%) | Nemam mišljenje (%) | Slažem se (%) | Potpuno se slažem (%) | Prosek | Std. devijacija
+| Uvođenje sistema WMS smanjilo je operativne troškove skladišnog poslovanja. | 72 | 2,8 | 9,7 | 11,1 | 50,0 | 26,4 | 3,9 | 1,0
+| Sistem WMS je doprineo smanjenju nepotrebnih zaliha. | 72 | 1,4 | 15,3 | 19,4 | 44,4 | 19,4 | 3,7 | 1,0
+| Uvođenje sistema WMS bilo je za preduzeće ekonomski opravdano. | 72 | 2,8 | 6,9 | 18,1 | 44,4 | 27,8 | 3,9 | 1,0
+| Sistem WMS je poboljšao kvalitet usluga za kupce. | 72 | 1,4 | 8,3 | 8,3 | 52,8 | 29,2 | 4,0 | 0,9
+
+Na Slici 4.11 prikazani su ekonomski i poslovni efekti uvođenja WMS-a prema mišljenju ispitanika. Kao najveću korist od uvođenja WMS-a ispitanici su naveli poboljšanje kvaliteta usluga za korisnike, dok su pozitivni efekti vidljivi i u smanjenju operativnih troškova i ekonomskoj opravdanosti uvođenja sistema.
+
+Ispitanici su bili nešto uzdržaniji pri oceni smanjenja nepotrebnih zaliha u skladištu, što pokazuje da to ne zavisi isključivo od upotrebe WMS-a, već i od planiranja nabavke, tražnje i integracije sa drugim poslovnim sistemima.
+
+!fig @SL/slika_4_11.png | 15.5 | Slika 4.11: Ekonomski i poslovni efekti uvođenja WMS-a
+
+## 4.5. Rezultati istraživanja
+
+Rezultati ankete pokazuju da ispitanici upotrebu WMS-a uglavnom ocenjuju pozitivno, naročito sa stanovišta poboljšanja efikasnosti, sledljivosti, protoka informacija i nadzora pristupa podacima. Efekti sistema na smanjenje nepotrebnih zaliha bili su nešto manje izraženi, ali ukupni rezultati potvrđuju njegovu ekonomsku i organizacionu opravdanost u analiziranim preduzećima.
+
+## 4.6. Analiza rezultata istraživanja u odnosu na postavljene hipoteze
+
+Ocena potvrđenosti hipoteza sprovedena je na osnovu deskriptivnih pokazatelja, i to na osnovu udela pozitivnih odgovora, prosečnih ocena i standardnih devijacija.
+
+Rezultati pokazuju da je opšta hipoteza H0 „Uvođenje WMS-a pozitivno utiče na efikasnost skladišnog poslovanja“ potvrđena, jer je između 78,1 % i 81,1 % ispitanika prepoznalo pozitivan uticaj WMS-a na brzinu obrade porudžbina, odnosno robe, organizaciju skladišnih kapaciteta i prostora, vreme prijema i otpreme robe i produktivnost zaposlenih. Prosečne ocene kod ovih tvrdnji iznosile su između 4,0 i 4,1, što je iznad neutralne vrednosti skale.
+
+Prva specifična hipoteza (H1) „WMS doprinosi bržem i tačnijem praćenju robe u skladištu“ takođe je potvrđena. Rezultati pokazuju da 79,7 % ispitanika smatra da je uvođenje WMS-a doprinelo skraćenju vremena prijema i otpreme robe, dok njih 75 % ocenjuje da su tehnologije bar kodova i RFID omogućile tačnije praćenje kretanja robe. Pored toga, 83,3 % ispitanika navelo je da su podaci o zalihama nakon uvođenja WMS-a bitno tačniji i lakše dostupni.
+
+83,3 % ispitanika složilo se ili potpuno složilo sa tvrdnjom da upotreba bar kodova i/ili tehnologije RFID smanjuje broj grešaka pri prijemu, skladištenju i otpremi robe, a prosečna ocena bila je 4,1. Pošto se pitanje odnosilo na bar kodove i/ili tehnologiju RFID zajedno, iz rezultata nije moguće utvrditi efekat pojedinačne tehnologije. Uprkos ovom ograničenju, visok udeo pozitivnih odgovora podržava drugu specifičnu hipotezu (H2) „Upotreba bar kodova i/ili tehnologije RFID smanjuje broj grešaka u skladišnim procesima“.
+
+Pri proveri hipoteze (H3) 62,5 % ispitanika navelo je da je WMS povezan sa drugim poslovnim sistemima u preduzeću, 26,4 % navelo je delimičnu povezanost, a 11,1 % navelo je da sistem nije povezan. Pozitivan uticaj WMS-a na brži prenos informacija između odeljenja prepoznalo je 79,1 % ispitanika, bolju komunikaciju između organizacionih jedinica 82 % ispitanika, a bolje planiranje nabavke, prodaje i distribucije 79,2 %. Na osnovu ovih rezultata podržana je treća specifična hipoteza (H3) „WMS doprinosi boljoj integraciji informacionih tokova između skladišta i drugih odeljenja preduzeća“. Među rezultatima istraživanja najveću podršku dobila je tvrdnja da WMS omogućavaju bolji nadzor nad pristupom podacima, sa kojom se složilo ili potpuno složilo 88,9 % ispitanika. Visok nivo bezbednosti podataka prepoznalo je 73,6 % ispitanika, dok njih 75 % smatra da sistem omogućava praćenje aktivnosti korisnika i smanjuje mogućnost zloupotrebe podataka. Na osnovu ovih rezultata potvrđena je četvrta posebna hipoteza (H4) „WMS povećava bezbednost i nadzor nad podacima u skladišnom poslovanju“.
+
+Peta, odnosno poslednja posebna hipoteza (H5) „Uvođenje WMS-a doprinosi smanjenju troškova i povećanju opšte efikasnosti skladišnog poslovanja“ takođe je potvrđena, ali uz nalaz da su efekti na zalihe manje izraženi u poređenju sa uticajem sistema na produktivnost, smanjenje troškova i kvalitet usluga. Smanjenje operativnih troškova prepoznalo je 76,4 % ispitanika, dok njih 72,2 % smatra da je uvođenje sistema bilo ekonomski opravdano. Pozitivan uticaj na kvalitet usluga navelo je 82 % ispitanika, dok je doprinos smanjenju nepotrebnih zaliha nešto slabije ocenjen, jer je dobio 63,8 % pozitivnih odgovora.
+
+Na osnovu svih dobijenih rezultata vidi se da su potvrđene sve hipoteze definisane u istraživanju. Najveću podršku dobila je tvrdnja o doprinosu WMS-a boljem nadzoru nad pristupom podacima i smanjenju broja grešaka, a najmanju podršku tvrdnja da sistem smanjuje količinu nepotrebnih zaliha. Ipak, rezultati celovito potvrđuju da WMS predstavlja važan alat za poboljšanje efikasnosti, sledljivosti, informacione integracije i bezbednosti skladišnog poslovanja.
+
+# 5. SWOT ANALIZA UPOTREBE WMS-a
+
+SWOT analiza predstavlja metodu strateškog planiranja koja omogućava prepoznavanje i sistematsko ocenjivanje unutrašnjih i spoljašnjih činilaca važnih za uspeh određenog projekta ili poslovanja. Skraćenica SWOT potiče od engleskih izraza *Strengths* (snage), *Weaknesses* (slabosti), *Opportunities* (prilike) i *Threats* (pretnje). Ova metoda omogućava celovitu ocenu resursa i ograničenja sa kojima se preduzeće suočava, kao i spoljašnjih činilaca koji mogu predstavljati prilike ili pretnje na tržištu (Stonehouse, 2018).
+
+SWOT analiza zasniva se na rezultatima anketnog istraživanja. Unutrašnji činioci predstavljeni su kroz snage i slabosti analiziranih preduzeća, dok razvojne mogućnosti i rizici obuhvataju prilike i pretnje. Pojedinačni pokazatelji definisani su na osnovu dobijenih rezultata istraživanja.
+
+## 5.1. Snage (Strengths)
+
+U Tabeli 5.1 prikazane su osnovne snage uvođenja WMS-a u poslovanje, zajedno sa odgovarajućim pokazateljima i njihovim opisima.
+
+!tcap Tabela 5.1: Snage
+
+!widths 30,70
+| Pokazatelj | Opis
+| Operativna brzina reagovanja | WMS ubrzava prijem, komisioniranje i otpremu robe.
+| Verodostojnost podataka | Zalihe, status i lokacija robe dostupni su sa većom tačnošću.
+| Digitalna sledljivost | Bar kodovi i RFID smanjuju greške pri evidentiranju premeštanja.
+| Usklađenost između odeljenja | Povezani informacioni tokovi poboljšavaju saradnju skladišta sa drugim odeljenjima.
+| Nadzor pristupa | Korisnička prava omogućavaju bolji nadzor nad osetljivim podacima.
+| Kvalitet usluga | Tačnije naručivanje i kraće vreme odziva poboljšavaju uslugu za korisnike.
+
+Najvažnije utvrđene snage su nadzor pristupa, tačnost podataka, digitalna sledljivost i povezivanje skladišta sa drugim odeljenjima. Operativna efikasnost povezana je sa sposobnošću WMS-a da ubrza prijem, skladištenje, komisioniranje i otpremu robe. Automatizacijom operacija skraćuje se vreme potrebno za izvođenje skladišnih aktivnosti.
+
+Pouzdanost podataka odnosi se na raspolaganje tačnim i ažurnim informacijama o količini, statusu i lokaciji robe. Na taj način se smanjuje mogućnost donošenja odluka na osnovu pogrešnih informacija. Digitalna sledljivost omogućava praćenje kretanja robe u realnom vremenu kroz sve faze skladišnog procesa. Upotreba tehnologija bar kodova i RFID olakšava identifikaciju artikala i smanjuje broj grešaka.
+
+Usklađenost između odeljenja odnosi se na kvalitet razmene informacija između različitih organizacionih jedinica, kao što su skladište, nabavka, prodaja, transport i druga odeljenja. Time se poboljšava usklađivanje svih poslovnih aktivnosti u organizaciji. Nadzor pristupa omogućava dodeljivanje korisničkih prava u skladu sa radnim zadacima pojedinih zaposlenih. Na taj način se ograničava neovlašćen pristup podacima i povećava odgovornost zaposlenih.
+
+Kvalitet usluga poboljšava se zbog tačnije obrade porudžbina, manjeg broja grešaka i kraćih rokova isporuke. To može značajno doprineti većem zadovoljstvu korisnika.
+
+## 5.2. Slabosti (Weaknesses)
+
+U Tabeli 5.2 prikazane su ključne utvrđene slabosti upotrebe WMS-a u poslovanju analiziranih preduzeća, zajedno sa odgovarajućim pokazateljima i njihovim opisima.
+
+!tcap Tabela 5.2: Slabosti
+
+!widths 35,65
+| Pokazatelj | Opis
+| Neujednačena upotreba RFID | RFID još nije standardno uveden u svim analiziranim preduzećima.
+| Delimična sistemska integracija | Informacioni tokovi nisu svuda potpuno povezani sa ERP-om i drugim rešenjima.
+| Ograničen uticaj na višak zaliha | Efekat WMS-a na smanjenje viška zaliha slabiji je od drugih efekata.
+| Zavisnost od kvaliteta podataka | Pogrešan unos, oznaka ili skeniranje mogu smanjiti pouzdanost celog sistema.
+| Obuka korisnika | Različit nivo digitalnih znanja može usporiti prihvatanje novih postupaka.
+| Troškovno opterećenje | Licence, oprema, održavanje i nadogradnje povećavaju ukupne troškove sistema.
+
+Slabosti analiziranih preduzeća uglavnom su povezane sa neujednačenim stepenom tehnološke zrelosti. Posebno se izdvajaju ograničena upotreba tehnologije RFID, delimična integracija sistema i nešto manji efekat WMS-a u smanjenju viška, odnosno nepotrebnih zaliha u skladištu. Što se tiče neujednačene upotrebe tehnologije RFID, ona nije jednako zastupljena u svim analiziranim preduzećima. Zbog toga deo skladišnih operacija još uvek zavisi od bar kodova ili ručnog evidentiranja.
+
+Delimična sistemska integracija znači da WMS nije u svim preduzećima potpuno povezan sa ERP rešenjima i drugim poslovnim aplikacijama koje su već uvedene. Posledica toga mogu biti sporiji protok podataka i potreba za njihovim ručnim unosom. Ograničen uticaj na smanjenje viška zaliha pokazuje da samo uvođenje WMS-a nije dovoljno za potpuno otklanjanje problema sa prekomernim zalihama u skladištu. Za postizanje boljih rezultata potrebno je kvalitetno planiranje tražnje i nabavke.
+
+Zavisnost od kvaliteta podataka znači da pogrešno uneti kodovi, količine ili lokacije mogu smanjiti pouzdanost sistema. WMS može efikasno da radi samo ako su podaci pravilno i tačno evidentirani. Obuka korisnika je neophodna, jer je sistem složen, a zaposleni imaju različit nivo znanja i osposobljenosti za rad sa digitalnim aplikacijama. Ako zaposleni nisu odgovarajuće obučeni, može doći do grešaka i neiskorišćenosti raspoloživih funkcionalnosti sistema.
+
+Troškovi uvođenja obuhvataju ulaganja u softver, opremu, licence, održavanje i nadogradnju funkcionalnosti sistema. Ovi troškovi mogu predstavljati posebno opterećenje za mala i srednja preduzeća, odnosno za preduzeća koja ne koriste sve mogućnosti WMS-a.
+
+## 5.3. Prilike (Opportunities)
+
+U Tabeli 5.3 prikazane su prilike za preduzeća pri upotrebi WMS-a u poslovanju, zajedno sa odgovarajućim pokazateljima i njihovim opisima.
+
+!tcap Tabela 5.3: Prilike
+
+!widths 40,60
+| Pokazatelj | Opis
+| Postepeno uvođenje RFID i IoT | Uvesti tehnologije najpre na kritičnim lokacijama i kod proizvoda sa većim rizikom od grešaka.
+| Prediktivna analitika zaliha | Podatke iz WMS-a koristiti za predviđanje tražnje, pravovremeno dopunjavanje i smanjenje mrtvih zaliha.
+| Integracija ERP–WMS–TMS (sistema za upravljanje transportom, engl. *Transportation Management System*; u nastavku: TMS) | Povezati skladišne, prodajne, nabavne i transportne podatke bez ručnog prepisivanja.
+| Pametna automatizacija | Proširiti upotrebu mobilnih terminala, senzora, automatskog usmeravanja i RPA rešenja.
+| Sajber otpornost | Razviti revizorske tragove, višefaktorsku prijavu, rezervne kopije i proverene planove oporavka.
+| Održivo upravljanje skladištem | Optimizovati putanje, energiju, ambalažu i iskorišćenje prostora na osnovu podataka iz WMS-a.
+
+Najveće prilike za razvoj analiziranih preduzeća predstavljaju šira upotreba tehnologija RFID i IoT, napredna analitika i potpuna integracija poslovnih sistema. Postepeno uvođenje tehnologija RFID i IoT odnosi se na povećanje stepena automatizacije, veću tačnost i efikasnije praćenje robe. Uvođenje ovih tehnologija može početi na kritičnim lokacijama ili kod proizvoda sa većim rizikom od nastanka grešaka.
+
+Prediktivna analitika zaliha obuhvata upotrebu podataka iz WMS-a za predviđanje buduće tražnje. Na taj način moguće je smanjiti nedostatak robe, ograničiti višak zaliha i smanjiti troškove skladištenja. Integracija sistema ERP–WMS–TMS omogućava jedinstven protok podataka između upravljanja resursima, skladišta i transporta. Potpuna integracija ovih sistema može smanjiti potrebu za ručnim radom i ubrzati proces donošenja odluka.
+
+Pametna automatizacija obuhvata upotrebu mobilnih uređaja, senzora, robota i automatizovanog usmeravanja radnih zadataka. Ove tehnologije mogu doprineti većoj produktivnosti i skratiti vreme obrade porudžbina.
+
+Sajber otpornost odnosi se na poboljšanje sposobnosti preduzeća da spreči sajber napade i obezbedi neprekidno poslovanje i nakon kritičnih događaja.
+
+Održivo upravljanje skladištem znači upotrebu podataka iz WMS-a za racionalnije korišćenje skladišnog prostora, energije, ambalaže i transportnih sredstava. Na taj način se smanjuju troškovi poslovanja i negativni uticaji na životnu sredinu.
+
+## 5.4. Pretnje (Threats)
+
+U Tabeli 5.4 prikazane su pretnje za preduzeća pri upotrebi WMS-a u poslovanju, zajedno sa odgovarajućim pokazateljima i njihovim opisima.
+
+!tcap Tabela 5.4: Pretnje
+
+!widths 35,65
+| Pokazatelj | Opis
+| Sajber napadi i ispadi | Napad ili nedostupnost sistema mogu zaustaviti ključne skladišne operacije.
+| Greške u matičnim podacima | Pogrešni kodovi, lokacije ili jedinice mere brzo se prenose kroz povezane procese.
+| Neuspešna integracija | Nadogradnje ili nekompatibilni interfejsi mogu prekinuti razmenu sa ERP/TMS rešenjima.
+| Otpor prema promenama | Nedovoljna upotreba funkcija smanjuje očekivane koristi i produžava povraćaj ulaganja.
+| Tehnološka zastarelost | Zavisnost od dobavljača i starih uređaja ograničava dalji razvoj sistema.
+| Slabija ekonomska opravdanost | Visoki troškovi bez optimizacije procesa mogu smanjiti isplativost projekta WMS.
+
+Najveće pretnje povezane su sa sve većom zavisnošću skladišnih operacija od raspoloživosti sistema i kvaliteta podataka koje sistem koristi. Među glavnim pretnjama i rizicima izdvajaju se sajber napadi i ispadi u radu sistema, koji mogu privremeno ili potpuno zaustaviti skladišne aktivnosti. Velika zavisnost skladišnih procesa od WMS-a zahteva da preduzeća obezbede rezervne kopije podataka i unapred pripreme planove za neprekidno poslovanje u slučaju takvih poremećaja.
+
+Greške u matičnim podacima mogu se preneti na povezane skladišne i druge poslovne procese. Pogrešni kodovi, lokacije ili jedinice mere mogu prouzrokovati probleme u upravljanju zalihama, porudžbinama i isporukama. Nepotpuna integracija sistema može prouzrokovati dalje poremećaje u razmeni podataka između WMS-a, ERP-a i drugih poslovnih aplikacija. Ovaj rizik je posebno izražen tokom nadogradnji sistema ili pri uvođenju novih tehnoloških rešenja.
+
+Otpor prema promenama predstavlja rizik kada zaposleni nisu dovoljno spremni da prihvate nove postupke, radne procese i načine rada. Ako funkcionalnosti sistema nisu u potpunosti iskorišćene, očekivane koristi od njegovog uvođenja mogu se značajno smanjiti. Tehnološka zastarelost predstavlja dodatnu pretnju zbog brzog razvoja softvera, uređaja i standarda. Preduzeća mogu postati zavisna od dobavljača ovih sistema i biti primorana na skupe nadogradnje njihovih funkcionalnosti.
+
+Slabija ekonomska opravdanost nastaje kada troškovi uvođenja i održavanja sistema premašuju koristi od njegove upotrebe. Zato je potrebno redovno pratiti pokazatelje uspešnosti i stepen iskorišćenosti funkcionalnosti WMS-a.
+
+## 5.5. Sažetak SWOT analize
+
+U Tabeli 5.5 prikazan je sažetak SWOT analize, koji objedinjuje najvažnije nalaze pojedinačnih analiza.
+
+!tcap Tabela 5.5: SWOT analiza
+
+!widths 50,50
+| SNAGE (S) | SLABOSTI (W)
+| Tačni podaci i pregled zaliha u realnom vremenu.<br>Brži procesi sa manje operativnih grešaka.<br>Digitalna sledljivost premeštanja robe.<br>Bolje povezivanje skladišta sa drugim odeljenjima.<br>Snažan nadzor pristupa i bolji kvalitet usluga. | Neujednačena rasprostranjenost tehnologije RFID.<br>Delimična integracija sa nekim poslovnim rešenjima.<br>Slabiji efekat na smanjenje viška zaliha.<br>Zavisnost od pravilnog unosa i osposobljenosti korisnika.<br>Troškovi licenci, opreme, podrške i nadogradnji.
+| **PRILIKE (O)** | **PRETNJE (T)**
+| Postepeno uvođenje RFID, IoT i pametne automatizacije.<br>Prediktivna analitika i dinamičko upravljanje zalihama.<br>Celovito povezivanje ERP–WMS–TMS.<br>Razvoj sajber otpornosti i revizorskih tragova.<br>Optimizacija energije, prostora i transportnih putanja. | Sajber napadi, ispadi sistema i prekid poslovanja.<br>Širenje grešaka zbog nekvalitetnih matičnih podataka.<br>Teškoće pri nadogradnjama i integraciji interfejsa.<br>Otpor zaposlenih i neiskorišćene funkcionalnosti.<br>Tehnološka zastarelost i zavisnost od dobavljača.
+
+Snage i prilike imaju veći strateški značaj u poređenju sa slabostima i pretnjama koje su utvrđene kod analiziranih preduzeća. Preduzeća koja već ostvaruju koristi od upotrebe WMS-a, pre svega u oblasti veće tačnosti, sledljivosti, bezbednosti i kvaliteta usluga, mogu dodatno da poboljšaju i razviju svoje poslovanje proširenjem upotrebe tehnologije RFID, uvođenjem prediktivne analitike i obezbeđivanjem potpune integracije poslovnih sistema.
+
+Prioritetni zadaci analiziranih preduzeća trebalo bi da budu fazni razvoj sistema, odgovarajuće sprovedena obuka korisnika i priprema planova za neprekidno poslovanje. Na taj način moguće je obezbediti da se pozitivni efekti upotrebe WMS-a održe i u slučaju tehničkih ili bezbednosnih incidenata.
+
+# 6. ZAKLJUČAK
+
+Savremeno skladištenje zahteva brzu, tačnu i pouzdanu obradu podataka, efikasno izvođenje skladišnih procesa i pravovremenu razmenu informacija između skladišta i drugih organizacionih jedinica preduzeća. Cilj rada bio je da se analizira efikasnost informacione podrške u skladišnom poslovanju uvođenjem WMS-a i da se utvrdi kako njegova upotreba utiče na efikasnost procesa, praćenje robe, smanjenje grešaka, integraciju informacionih tokova, bezbednost podataka i operativne troškove.
+
+Teorijska polazišta pokazala su da WMS predstavlja centralnu informacionu podršku za planiranje, izvođenje i nadzor procesa prijema, skladištenja i otpreme robe. Njegova efikasnost tesno je povezana sa upotrebom tehnologija za automatsku identifikaciju i prikupljanje podataka. Bar kod i RFID su tehnologije koje omogućavaju identifikaciju i praćenje robe, dok EPC predstavlja standardizovanu identifikacionu oznaku koja se može zapisati u bar kod ili na RFID oznaku. Efekti ovih tehnologija zavise od odgovarajuće integracije sa WMS-om, kvaliteta matičnih podataka, obuke korisnika i obezbeđivanja odgovarajuće informacione bezbednosti.
+
+Empirijsko istraživanje sprovedeno je na namernom uzorku od 79 ispitanika zaposlenih u preduzećima koja u svom skladišnom poslovanju koriste WMS. Rezultati se zasnivaju na deskriptivnoj analizi odgovora i subjektivnim ocenama ispitanika. Zato potvrda hipoteza u ovom radu znači da dobijeni rezultati podržavaju pojedinačnu hipotezu u okviru analiziranog uzorka, ali ne predstavljaju statistički dokaz uzročne veze niti mogućnost uopštavanja nalaza na sva preduzeća.
+
+Opšta hipoteza (H0) glasila je: „Uvođenje WMS-a pozitivno utiče na efikasnost skladišnog poslovanja.“ Rezultati istraživanja podržavaju ovu hipotezu, jer je između 78,1 % i 81,1 % ispitanika prepoznalo pozitivan uticaj WMS-a na brzinu obrade robe, organizaciju skladišnog prostora, vreme prijema i otpreme robe i produktivnost zaposlenih. Prosečne ocene navedenih tvrdnji bile su između 4,0 i 4,1. Na osnovu toga opšta hipoteza H0 može se potvrditi u okviru analiziranog uzorka.
+
+Prva specifična hipoteza (H1) glasila je: „WMS doprinosi bržem i tačnijem praćenju robe u skladištu.“ Hipotezu podržava nalaz da je 79,7 % ispitanika prepoznalo smanjenje vremena potrebnog za prijem i otpremu robe, 75 % njih pozitivno je ocenilo tačnost praćenja kretanja robe pomoću bar kodova i RFID, a 83,3 % navelo je da su podaci o zalihama nakon uvođenja WMS-a tačniji i lakše dostupni. Rezultati zato potvrđuju hipotezu (H1).
+
+Druga specifična hipoteza (H2) glasila je: „Upotreba tehnologije bar kodova i/ili RFID smanjuje broj grešaka u skladišnim procesima.“ 83,3 % ispitanika složilo se ili potpuno složilo sa tvrdnjom da upotreba navedenih tehnologija smanjuje broj grešaka pri prijemu, skladištenju i otpremi robe, a prosečna ocena iznosila je 4,1. Hipoteza (H2) je zato podržana. Pri tumačenju rezultata treba naglasiti da su bar kod i RFID u anketnom pitanju razmatrani zajedno, pa na osnovu prikupljenih podataka nije moguće odvojeno utvrditi efekat pojedinačne tehnologije.
+
+Treća specifična hipoteza (H3) glasila je: „WMS doprinosi boljoj integraciji informacionih tokova između skladišta i drugih odeljenja preduzeća.“ Povezanost sistema WMS sa drugim poslovnim sistemima potvrdilo je 62,5 % ispitanika, 26,4 % navelo je delimičnu povezanost, a 11,1 % navelo je da sistem nije povezan. Pozitivan uticaj WMS-a na brži prenos informacija između odeljenja prepoznalo je 79,1 % ispitanika, na bolju komunikaciju između organizacionih jedinica 82 %, a na kvalitetnije planiranje nabavke, prodaje i distribucije 79,2 % ispitanika. Rezultati potvrđuju hipotezu (H3), ali istovremeno pokazuju da u nekim analiziranim preduzećima još uvek postoje mogućnosti za poboljšanje povezanosti WMS-a sa ERP-om, TMS-om i drugim poslovnim rešenjima.
+
+Četvrta specifična hipoteza (H4) glasila je: „WMS poboljšava bezbednost podataka i nadzor nad pristupom podacima u skladišnom poslovanju.“ Čak 88,9 % ispitanika složilo se ili potpuno složilo da sistem omogućava bolji nadzor nad pristupom podacima. Veću bezbednost podataka prepoznalo je 73,6 % ispitanika, a 75 % njih smatra da sistem omogućava praćenje aktivnosti korisnika i smanjuje mogućnost zloupotrebe podataka. Na osnovu ovih rezultata hipoteza (H4) je potvrđena. Veći udeo neutralnih odgovora kod nekih tvrdnji vezanih za bezbednost pokazuje da svi zaposleni nemaju jednak uvid u bezbednosne funkcije sistema, pa su potrebne dodatne informacije i redovna obuka korisnika.
+
+Peta specifična hipoteza (H5) glasila je: „Uvođenje WMS-a doprinosi smanjenju operativnih troškova i povećanju ukupne efikasnosti skladišta.“ Smanjenje operativnih troškova prepoznalo je 76,4 % ispitanika, dok je 72,2 % ispitanika smatralo da je uvođenje sistema ekonomski opravdano. 82 % ispitanika navelo je pozitivan uticaj na kvalitet usluga. Uticaj sistema na smanjenje nepotrebnih zaliha ocenjen je nešto slabije, jer je zabeleženo 63,8 % pozitivnih odgovora. Hipoteza (H5) je ipak potvrđena, ali rezultati pokazuju da su efekti WMS-a izraženiji kod produktivnosti, kvaliteta usluga i smanjenja operativnih troškova nego kod neposrednog smanjenja zaliha.
+
+Na osnovu prikazanih rezultata može se zaključiti da su opšta hipoteza (H0) i specifične hipoteze (H1, H2, H3, H4, H5) podržane u okviru analiziranog uzorka. Rezultati potvrđuju da WMS predstavlja važnu informacionu podršku za poboljšanje efikasnosti, tačnosti, sledljivosti, integracije informacionih tokova, bezbednosti podataka i troškovne efikasnosti skladišnog poslovanja. Međutim, pozitivni rezultati nisu zagarantovani samo uvođenjem softverskog rešenja. Postignuti efekti zavise i od uređenosti poslovnih procesa, kvaliteta podataka, integracije informacionih sistema, podrške rukovodstva i spremnosti zaposlenih da koriste novi način rada.
+
+Rezultati rada mogu preduzećima poslužiti kao polazna osnova za planiranje uvođenja ili daljeg razvoja WMS-a. Pre uvođenja ili nadogradnje sistema preporučljivo je odrediti polazne vrednosti ključnih pokazatelja, kao što su vreme prijema i otpreme robe, tačnost zaliha, broj grešaka, produktivnost komisioniranja, iskorišćenost skladišnog prostora i logistički troškovi. Nakon uvođenja sistema iste pokazatelje treba ponovo izmeriti i uporediti ih sa početnim stanjem. Na taj način preduzeće može da proveri u kojim je oblastima sistem doneo očekivana poboljšanja i gde su potrebne dodatne mere.
+
+Svrsishodno je postepeno uvoditi nove funkcionalnosti. Preduzeće može najpre sprovesti pilot projekat u izabranom delu skladišta ili kod grupe proizvoda kod kojih se javlja najviše grešaka, kašnjenja ili problema sa sledljivošću. Na osnovu rezultata pilot projekta zatim se odlučuje o daljem širenju sistema. S obzirom na to da su bar kodovi u analiziranim preduzećima znatno rasprostranjeniji od RFID, uvođenje tehnologija RFID ne bi trebalo da bude samo sebi cilj. Njihova upotreba ima smisla pre svega onda kada analiza troškova i koristi pokaže da mogu poboljšati sledljivost, smanjiti potrebu za ručnim radom ili obezbediti podatke koje postojećim rešenjima nije moguće dovoljno efikasno dobiti.
+
+Posebnu pažnju treba posvetiti povezivanju WMS-a sa drugim informacionim rešenjima preduzeća. Celovitija integracija sa ERP-om, TMS-om i rešenjima u oblasti nabavke i prodaje može smanjiti ručni i ponovljeni unos istih podataka, ubrzati protok informacija i poboljšati kvalitet poslovnog odlučivanja. Pre tehnološke nadogradnje preduzeće mora da uredi i matične podatke, standardizuje pravila za označavanje robe i odredi odgovornosti za unos, proveru i ažuriranje podataka.
+
+Zaposleni i informaciona bezbednost takođe su važni za dugoročni uspeh sistema. Preduzeće mora da obezbedi redovnu obuku korisnika, jasno definiše njihove uloge i ovlašćenja i prati pravilnu upotrebu sistema. U oblasti bezbednosti preporučuje se upotreba nadzora pristupa na osnovu korisničkih uloga, beleženje aktivnosti korisnika, izrada rezervnih kopija podataka i redovna provera postupaka za oporavak sistema. Efekte WMS-a treba pratiti u redovnim vremenskim intervalima, a nalaze koristiti za dalje unapređivanje procesa.
+
+Ograničenja istraživanja odnose se pre svega na namerni uzorak, subjektivne ocene ispitanika, različite nivoe tehnološkog razvoja uključenih preduzeća i odsustvo objektivnih pokazatelja poslovanja pre i posle uvođenja WMS-a. Dalja istraživanja bi zato trebalo da obuhvate veći broj preduzeća iz različitih privrednih sektora, objektivne podatke o troškovima, vremenu izvođenja procesa, greškama i zalihama, kao i posebnu analizu efekata bar kodova, RFID i IoT rešenja. Svrsishodno bi bilo i longitudinalno istraživanje, koje bi omogućilo praćenje efekata sistema u dužem vremenskom periodu.
+
+Na kraju se može zaključiti da WMS predstavlja važnu osnovu za digitalni razvoj skladišnog poslovanja, ali njegova prava vrednost nastaje tek kada su tehnologija, procesi, podaci i zaposleni međusobno usklađeni. Rezultati rada mogu pomoći preduzećima da prepoznaju oblasti sa najvećim potencijalom za poboljšanja, odrede prioritetne mere i prate efekte uvedenih rešenja. Na taj način WMS nije samo alat za evidentiranje skladišnih aktivnosti, već predstavlja osnovu za efikasnije, bezbednije i na podacima zasnovano upravljanje celokupnim skladišnim poslovanjem.
+
+# IZVORI I LITERATURA
+
+!lit Andiyappillai, N. (2020). Factors influencing the successful implementation of the warehouse management system (WMS). *International Journal of Computer Applications, 177*(32), 21–25. https://doi.org/10.5120/ijca2020919787
+!lit Amini, M., & Abukari, A. M. (2020). ERP systems architecture for the modern age: A review of the state-of-the-art technologies. *Journal of Applied Intelligent Systems and Information Sciences, 1*(2), 70–90. https://doi.org/10.22034/jaisis.2020.232506.1009
+!lit Al Bashar, M. (2024). A roadmap to modern warehouse management system. *International Research Journal of Modernization in Engineering Technology and Science, 6*(5), 7004–7014. https://doi.org/10.56726/IRJMETS57356
+!lit Brzeziński, Ł. (2022). Robotic process automation in logistics—A case study of a production company. *European Research Studies Journal, 25*(Special Issue A), 307–315. https://doi.org/10.35808/ersj/2963
+!lit Bilić, S., Filipović, Z., & Muminović, M. (2024). Analiza učinka „Warehouse Management System (WMS)” sustava na društveno odgovorno poslovanje logističkog opskrbnog lanca – studija slučaja. U R. Kasagić (Ur.), *Zbornik radova 28. Međunarodne konferencije „Digitalizacijom, automatizacijom i umjetnom inteligencijom do efikasnijeg rada i poslovanja u budućnosti“* (str. 461–472). Internacionalni univerzitet Travnik. https://www.ceeol.com/search/article-detail?id=1317848
+!lit Christopher, M. (2016). *Logistics & supply chain management* (5th ed.). Pearson.
+!lit Cudahy, G. (2017). The impact of pricing on supply chains. In J. L. Gattorna (Ed.), *Gower handbook of supply chain management* (5th ed., pp. 80–93). Routledge. https://doi.org/10.4324/9781315253855
+!lit Chen, W., Qiu, X., Cai, T., Dai, H.-N., Zheng, Z., & Zhang, Y. (2021). Deep reinforcement learning for Internet of Things: A comprehensive survey. *IEEE Communications Surveys & Tutorials, 23*(3), 1659–1692. https://doi.org/10.1109/COMST.2021.3073036
+!lit Chen, Y. (2023). The past, present, and future of enterprise resource planning. *Journal of Enterprise and Business Intelligence, 3*(2), 65–74. https://doi.org/10.53759/5181/JEBI202303007
+!lit Chopra, S. (2025). *Supply chain management: Strategy, planning, and operation* (8th ed.). Pearson.
+!lit Dašić, M. (2022). Uticaj kvaliteta logističkih usluga na zadovoljstvo korisnika u Srbiji. *Oditor, 8*(2), 109–138. https://doi.org/10.5937/Oditor2202108D
+!lit Emmett, S. (2005). *Excellence in warehouse management: How to minimise costs and maximise value*. Wiley.
+!lit Frazelle, E. H. (2016). *World-class warehousing and material handling* (2nd ed.). McGraw-Hill Education.
+!lit Gumzej, R. (2013). *Logistika in e-poslovanje*. Fakulteta za logistiko, Univerza v Mariboru.
+!lit Gumzej, R. (2013). *Informacijska podpora logističnim sistemom*. Fakulteta za logistiko, Univerza v Mariboru.
+!lit GS1. (b. d.). RFID. https://www.gs1.org/standards/rfid
+!lit Glas, A. H., Hofmann, E., & Eßig, M. (2013). Performance-based logistics: A portfolio for contracting military supply. *International Journal of Physical Distribution & Logistics Management, 43*(2), 97–115. https://doi.org/10.1108/IJPDLM-12-2011-0229
+!lit Hasan, N., & Alam, M. (2021). Applications of big data analytics in supply-chain management. In K. Chaudhary and M. Alam (Eds.), *Big data analytics: Applications in business and marketing* (pp. 173–199). Auerbach Publications. https://doi.org/10.1201/9781003175711-10
+!lit Istiqomah, N. A., Sansabilla, P. F., Himawan, D., & Rifni, M. (2020). The implementation of barcode on warehouse management system for warehouse efficiency. *Journal of Physics: Conference Series, 1573*(1), Article 012038. https://doi.org/10.1088/1742-6596/1573/1/012038
+!lit Jeličić, D. (2019). *Razvoj modela logističkog kontrolinga u industrijskim sistemima* [Doktorska disertacija, Univerzitet u Novom Sadu, Fakultet tehničkih nauka]. NARDUS. https://nardus.mpn.gov.rs/handle/123456789/11420
+!lit Kynast, M., & Marjanovic, O. (2016). Big data in supply chain management—Applications, challenges and benefits. In *Proceedings of the 22nd Americas Conference on Information Systems (AMCIS 2016)* (Paper 24). Association for Information Systems. https://aisel.aisnet.org/amcis2016/DigitalComm/Presentations/24
+!lit Kayikci, Y. (2018). Sustainability impact of digitization in logistics. *Procedia Manufacturing, 21*, 782–789. https://doi.org/10.1016/j.promfg.2018.02.184
+!lit Kubáňová, J., Kubasáková, I., Čulík, K., & Štítik, L. (2022). Implementation of barcode technology to logistics processes of a company. *Sustainability, 14*(2), Article 790. https://doi.org/10.3390/su14020790
+!lit Kosovac, A., Muharemović, E., & Medić, A. (2023). Inovativna rješenja u optimizaciji skladišnih procesa. U V. Radojičić, N. Bojović, D. Marković i G. Marković (Ur.), *Zbornik radova XLI Simpozijuma o novim tehnologijama u poštanskom i telekomunikacionom saobraćaju – PosTel 2023* (str. 4–11). Univerzitet u Beogradu, Saobraćajni fakultet. https://doi.org/10.37528/FTTE/9788673954752/POSTEL.2023.001
+!lit Khan, M. Y., Ab-Rahim, R., & Yeng, S. K. (2025). A conceptual overview of enterprise resource planning systems. *International Journal of Academic Research in Business and Social Sciences, 15*(5), 1339–1363. https://doi.org/10.6007/IJARBSS/v15-i5/25490
+!lit Milenkov, M. A., Dronjak, M. Ž., & Parezanović, V. D. (2015). Prilog boljem razumevanju logistike. *Vojnotehnički glasnik/Military Technical Courier, 63*(4), 68–98. https://doi.org/10.5937/vojtehg63-6467
+!lit Maljković, D., & Pantelić, O. (2019). Komparativna analiza ERP sistema otvorenog koda. *STED Journal, 1*(1), 9–18. https://doi.org/10.7251/STED1901009M
+!lit Marmolejo-Saucedo, J. A., & Hartmann, S. (2020). Trends in digitization of the supply chain: A brief literature review. *EAI Endorsed Transactions on Energy Web, 7*(29), Article e8. https://doi.org/10.4108/eai.13-7-2018.164113
+!lit Pascoe, C., Quinn, S., & Scarfone, K. (2024). *The NIST Cybersecurity Framework (CSF) 2.0* (NIST CSWP 29). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.CSWP.29
+!lit Project Management Institute. (2025). *The standard for project management and a guide to the project management body of knowledge (PMBOK® guide)* (8th ed.). https://www.pmi.org/standards/pmbok
+!lit Ramaa, A., Subramanya, K. N., & Rangaswamy, T. M. (2012). Impact of warehouse management system in a supply chain. *International Journal of Computer Applications, 54*(1), 14–20. https://doi.org/10.5120/8530-2062
+!lit Ragin-Skorecka, K., Kmieć, H., & Żurawik, A. (2026). ERP system as a tool supporting sustainable development and lean transformation in manufacturing enterprises. In K. Antosz, J. Trojanowska, J. Machado, & D. Stadnicka (Eds.), *Advances in lean manufacturing, volume 1: LEAN in action: Digital transformation and sustainable practices* (pp. 301–322). Springer. https://doi.org/10.1007/978-3-032-09806-1_24
+!lit Regodić, D. (2024). *Logistika: Lanci snabdevanja*. Univerzitet „MB“.
+!lit Richards, G. (2017). *Warehouse management: A complete guide to improving efficiency and minimizing costs in the modern warehouse* (3rd ed.). Kogan Page.
+!lit Rushton, A., Croucher, P., & Baker, P. (2022). *The handbook of logistics and distribution management: Understanding the supply chain* (7th ed.). Kogan Page.
+!lit Stonehouse, D. (2018). SWOT: What is it all about and how do you use it. *British Journal of Healthcare Assistants, 12*(12), 617–619. https://doi.org/10.12968/bjha.2018.12.12.617
+!lit Ten Hompel, M., & Schmidt, T. (2007). *Warehouse management: Automation and organisation of warehouse and order picking systems*. Springer. https://doi.org/10.1007/978-3-540-35220-4
+!lit Tan, W. C. & Sidhu, M. S. (2022). Review of RFID and IoT integration in supply chain management. *Operations Research Perspectives*, *9*, 100229. https://doi.org/10.1016/j.orp.2022.100229
+!lit Tubis, A. A., & Rohman, J. (2023). Intelligent warehouse in Industry 4.0—Systematic literature review. *Sensors, 23*(8), Article 4105. https://doi.org/10.3390/s23084105
+!lit Tikwayo, L. N. & Mathaba, T. N. D. (2023). Applications of Industry 4.0 technologies in warehouse management: A systematic literature review. *Logistics*, *7*(2), Article 24. https://doi.org/10.3390/logistics7020024
+
+# PRILOG A: ANKETNI UPITNIK
+
+!left **I. Opšti podaci o preduzeću i ispitaniku**
+!left **1. Kojom delatnošću se bavi vaše preduzeće?**
+!left a) Proizvodnja
+!left b) Trgovina
+!left c) Logistika i distribucija
+!left d) Drugo
+
+!left **2. Koliko dugo preduzeće koristi sistem WMS?**
+!left a) Manje od 1 godine
+!left b) 1–3 godine
+!left c) 4–6 godina
+!left d) Više od 6 godina
+
+!left **3. Koje radno mesto obavljate u preduzeću?**
+!left a) Skladišni radnik
+!left b) Rukovodilac skladišta
+!left c) Menadžer logistike
+!left d) IT podrška
+!left e) Drugo
+
+!left **4. Da li ste neposredno uključeni u rad sa sistemom WMS?**
+!left a) Da
+!left b) Delimično
+!left c) Ne
+
+!left **II. Efikasnost sistema WMS**
+!left **5. Sistem WMS je ubrzao obradu robe u skladištu.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **6. Sistem WMS je doprineo boljoj organizaciji skladišnog prostora.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **7. Posle uvođenja sistema WMS skratilo se vreme prijema i otpreme robe.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **8. Sistem WMS je povećao produktivnost zaposlenih u skladištu.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **III. Bar kodovi, RFID i praćenje robe**
+!left **9. Da li se u preduzeću koristi tehnologija bar kodova za praćenje robe?**
+!left a) Da
+!left b) Ne
+!left c) Delimično
+
+!left **10. Da li se u preduzeću koristi tehnologija RFID?**
+!left a) Da
+!left b) Ne
+!left c) Uvođenje je planirano
+
+!left **11. Tehnologija bar kodova i/ili RFID omogućava preciznije praćenje kretanja robe.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **12. Upotreba ovih tehnologija smanjila je broj grešaka pri prijemu, skladištenju i otpremi robe.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **13. Podaci o stanju zaliha su posle uvođenja sistema WMS tačniji i dostupniji.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **IV. Integracija informacionih tokova**
+!left **14. Sistem WMS je povezan sa drugim sistemima u preduzeću, kao što su ERP, nabavka, prodaja ili transport.**
+!left a) Da
+!left b) Ne
+!left c) Delimično
+
+!left **15. Informacije iz skladišta se posle uvođenja sistema WMS brže prosleđuju drugim odeljenjima.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **16. Sistem WMS je poboljšao komunikaciju između skladišta i drugih organizacionih jedinica.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **17. Integracija sistema WMS omogućava bolje planiranje nabavke, prodaje i distribucije.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **V. Bezbednost podataka**
+!left **18. Sistem WMS omogućava bolji nadzor pristupa podacima.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **19. Podaci u sistemu WMS su bezbedniji nego kod prethodnog načina rada.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **20. Sistem WMS omogućava praćenje aktivnosti korisnika i smanjuje mogućnost zloupotrebe podataka.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **VI. Troškovi i isplativost**
+!left **21. Uvođenje sistema WMS smanjilo je operativne troškove skladišnog poslovanja.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **22. Sistem WMS je doprineo smanjenju nepotrebnih zaliha.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **23. Uvođenje sistema WMS bilo je isplativo za preduzeće.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
+
+!left **24. Sistem WMS je poboljšao kvalitet usluga za kupce.**
+!left 1 – Uopšte se ne slažem
+!left 2 – Ne slažem se
+!left 3 – Nemam mišljenje
+!left 4 – Slažem se
+!left 5 – Potpuno se slažem
