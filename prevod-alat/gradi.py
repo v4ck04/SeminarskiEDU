@@ -34,17 +34,22 @@ LANG = '<w:lang w:val="sr-Latn-RS"/>'
 def esc(t):
     return escape(t)
 
+fusnote = []
 def runs(text, base='', size=None):
     """Pretvara inline markup u w:r elemente."""
     out = []
     sz = f'<w:sz w:val="{size}"/><w:szCs w:val="{size}"/>' if size else ''
-    for part in re.split(r'(\*\*.+?\*\*|\[\[.+?\]\]|(?<![\w*])\*[^*\s][^*]*?\*(?![\w*]))', text):
+    for part in re.split(r'(\{\{fn:.+?\}\}|\*\*.+?\*\*|\[\[.+?\]\]|(?<![\w*])\*[^*\s][^*]*?\*(?![\w*]))', text):
         if not part:
             continue
         rpr = base
         hl = ''
+        if part.startswith('{{fn:') and part.endswith('}}'):
+            fid = len(fusnote) + 1
+            fusnote.append(part[5:-2].strip())
+            out.append(f'<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/>{LANG}</w:rPr><w:footnoteReference w:id="{fid}"/></w:r>'); continue
         if part.startswith('**') and part.endswith('**') and len(part) > 4:
-            part = part[2:-2]; rpr += '<w:b/>'
+            out.append(runs(part[2:-2], base + '<w:b/>', size)); continue
         elif part.startswith('[[') and part.endswith(']]'):
             part = '[' + part[2:-2] + ']'; hl = '<w:highlight w:val="yellow"/>'
         elif len(part) > 2 and part.startswith('*') and part.endswith('*'):
@@ -179,7 +184,7 @@ for b in blocks:
         bm = f'_Fig{seq["f"]:03d}'
         figs.append((cap, bm)); placeholders[bm] = cap
         body.append(f'<w:p><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/></w:pPr>{image_xml(path, wcm)}</w:p>')
-        body.append(f'<w:p><w:pPr><w:pStyle w:val="Caption"/>{CAP_PPR}{"<w:keepNext/>" if izvor else ""}</w:pPr>{bookmark(bm, runs(cap, CAP_R, 22))}</w:p>')
+        body.append(f'<w:p><w:pPr><w:pStyle w:val="Caption"/>{"<w:keepNext/>" if izvor else ""}{CAP_PPR}</w:pPr>{bookmark(bm, runs(cap, CAP_R, 22))}</w:p>')
         if izvor:
             body.append(para(izvor, '<w:spacing w:after="200" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/>', CAP_R, 22))
     elif first.startswith('!tcap '):
@@ -225,8 +230,12 @@ for b in blocks:
     elif first.startswith('!center '):
         body.append(para(b[8:].replace('\n', ' '), '<w:spacing w:after="120" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/>'))
     elif first.startswith('- '):
-        items = re.split(r'\n(?=- )', b)
+        items = re.split(r'\n(?=- |  - )', b)
         for it in items:
+            if it.startswith('  - '):
+                t = it[4:].replace('\n', ' ').strip()
+                body.append(para(t, '<w:numPr><w:ilvl w:val="1"/><w:numId w:val="90"/></w:numPr><w:spacing w:after="60" w:line="240" w:lineRule="auto"/><w:ind w:left="1440" w:hanging="360"/><w:jc w:val="both"/>'))
+                continue
             t = it[2:].replace('\n', ' ').strip()
             body.append(para(t, '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="90"/></w:numPr><w:spacing w:after="60" w:line="240" w:lineRule="auto"/><w:ind w:left="1080" w:hanging="360"/><w:jc w:val="both"/>'))
         body[-1] = body[-1].replace('<w:spacing w:after="60"', '<w:spacing w:after="120"', 1)
@@ -379,6 +388,14 @@ if 'Extension="jpg"' not in ct:
 files['[Content_Types].xml'] = ct.encode('utf-8')
 
 # zaglavlje: ime i broj indeksa
+if fusnote:
+    fn = files['word/footnotes.xml'].decode('utf-8')
+    body_fn = ''.join(
+        f'<w:footnote w:id="{i}"><w:p><w:pPr><w:pStyle w:val="FootnoteText"/><w:spacing w:after="0" w:line="240" w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="both"/></w:pPr>'
+        f'<w:r><w:rPr><w:rStyle w:val="FootnoteReference"/>{LANG}</w:rPr><w:footnoteRef/></w:r><w:r><w:rPr>{LANG}</w:rPr><w:t xml:space="preserve"> </w:t></w:r>{runs(t, "", 20)}</w:p></w:footnote>'
+        for i, t in enumerate(fusnote, 1))
+    fn = fn.replace('</w:footnotes>', body_fn + '</w:footnotes>')
+    files['word/footnotes.xml'] = fn.encode('utf-8')
 hdr = files['word/header1.xml'].decode('utf-8')
 p0 = hdr.index('<w:p '); p1 = hdr.index('</w:p>') + 6
 H = meta['zaglavlje']
@@ -409,7 +426,8 @@ files['word/styles.xml'] = sty.encode('utf-8')
 num = files['word/numbering.xml'].decode('utf-8')
 if 'w:abstractNumId="90"' not in num:
     absn = ('<w:abstractNum w:abstractNumId="90"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/>'
-            '<w:lvlText w:val=""/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="1080" w:hanging="360"/></w:pPr><w:rPr><w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:hint="default"/></w:rPr></w:lvl></w:abstractNum>')
+            '<w:lvlText w:val=""/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="1080" w:hanging="360"/></w:pPr><w:rPr><w:rFonts w:ascii="Symbol" w:hAnsi="Symbol" w:hint="default"/></w:rPr></w:lvl>'
+            '<w:lvl w:ilvl="1"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="‒"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="1440" w:hanging="360"/></w:pPr><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:hint="default"/></w:rPr></w:lvl></w:abstractNum>')
     first_num = num.index('<w:num ')
     num = num[:first_num] + absn + num[first_num:]
     num = num.replace('</w:numbering>', '<w:num w:numId="90"><w:abstractNumId w:val="90"/></w:num></w:numbering>')
