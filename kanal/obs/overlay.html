@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="sr"><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.badge{position:absolute;left:40px;top:40px}
+.b1{background:#F2EDE3;color:#111;font:900 46px/1 "Inter Display",Inter,Arial;padding:14px 22px;letter-spacing:.5px}
+.b2{display:inline-flex;align-items:center;gap:12px;background:#D63B22;color:#fff;font:800 34px/1 Inter,Arial;padding:10px 18px;margin-top:6px;letter-spacing:2px}
+.dot{width:14px;height:14px;border-radius:50%;background:#fff;animation:p 1.2s infinite}
+@keyframes p{50%{opacity:.2}}
+.src{font:600 20px Inter,Arial;color:#fff;margin-top:8px;text-shadow:0 2px 6px #000}
+.logo{position:absolute;right:40px;top:36px;display:flex;align-items:center;gap:14px;background:rgba(17,18,20,.85);padding:10px 18px 10px 10px}
+.logo img{width:70px;height:70px}
+.logo b{font:900 38px "Inter Display",Inter,Arial;color:#F2EDE3}.logo b i{color:#D63B22;font-style:normal}
+.clock{position:absolute;right:40px;top:130px;font:700 44px "JetBrains Mono",Consolas,monospace;color:#fff;text-shadow:0 3px 10px #000}
+.bar{position:absolute;left:0;right:0;bottom:0;height:92px;display:flex;background:rgba(17,18,20,.92);border-top:4px solid #D63B22}
+.tag{flex:none;background:#D63B22;color:#fff;font:900 34px/92px Inter,Arial;padding:0 26px;letter-spacing:1px}
+.tick{flex:1;overflow:hidden;position:relative}
+.tick span{position:absolute;white-space:nowrap;font:700 38px/88px Inter,Arial;color:#F2EDE3;animation:t 60s linear infinite}
+@keyframes t{from{transform:translateX(1700px)}to{transform:translateX(-100%)}}
+</style></head><body>
+<div class="badge"><div class="b1">NARODNA SKUPŠTINA</div><div class="b2"><div class="dot"></div>UŽIVO</div><div class="src">Izvor: Narodna skupština Republike Srbije</div></div>
+<div class="logo"><img src="logo.png"><b>ŠPIJUNKA<i>.</i></b></div>
+<div class="clock" id="c"></div>
+<div class="bar"><div class="tag" id="tg">ŠPIJUNKA</div><div class="tick"><span id="tx"></span></div></div>
+<script>
+const q=new URLSearchParams(location.search);
+document.getElementById('tx').textContent=q.get('tekst')||'Pratite sednicu uživo na kanalu ŠPIJUNKA  •  Pišite svoje mišljenje u komentarima  •  🙏 Pomozite Bariču: SMS na 7763 (200 din)  •  Pretplatite se i uključite zvonce';
+if(q.get('oznaka'))document.getElementById('tg').textContent=q.get('oznaka');
+const c=document.getElementById('c');setInterval(()=>{const d=new Date();c.textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')},1000);
+</script></body></html>

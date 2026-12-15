@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="sr"><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,FPS=30,DUR=61.2;const FRAMES=Math.round(DUR*FPS);
+const ctx=document.getElementById('c').getContext('2d');
+const CAP=[["Milica Tešić,", 0.0, 1.04], ["major policije,", 1.38, 2.46], ["38 godina.", 2.9, 4.1], ["Završila je Fakultet", 4.74, 5.78], ["bezbednosti.", 5.78, 6.58], ["U Žandarmeriju je", 7.04, 7.86], ["došla 2013.", 7.86, 8.88], ["i radila je", 8.88, 10.42], ["u Komandi Žandarmerije", 10.42, 11.56], ["kao oficir za", 11.56, 12.74], ["operativno planiranje.", 12.74, 14.04], ["Živela je u", 14.58, 15.16], ["Bariču sa suprugom", 15.16, 16.62], ["i dvojicom sinova.", 16.62, 17.7], ["U subotu 12.", 18.38, 19.52], ["decembra eksplozija u", 19.7, 21.3], ["fabrici „Prva iskra\"", 21.3, 22.56], ["pogodila je i", 22.56, 23.84], ["njenu kuću.", 23.84, 24.6], ["Prema pisanju medija,", 24.6, 26.26], ["Milica je u", 26.68, 27.18], ["tom trenutku legla", 27.18, 28.64], ["preko svoje dece", 28.64, 29.58], ["da ih zaštiti.", 29.58, 30.58], ["Zvanično to nije", 31.24, 32.64], ["potvrđeno.", 32.64, 33.26], ["Milica nije preživela.", 33.88, 35.68], ["Ministarstvo unutrašnjih poslova", 36.28, 37.88], ["oprostilo se od", 37.88, 38.96], ["nje rečima.", 38.96, 39.54], ["Draga Milice,", 40.18, 41.16], ["hvala ti za sve", 41.66, 42.64], ["što si bila,", 42.64, 43.3], ["za sve što", 43.72, 44.36], ["si pružila i", 44.36, 45.6], ["za dobrotu koju", 45.6, 46.78], ["si ostavila iza", 46.78, 47.76], ["sebe.", 47.76, 48.14], ["Milica Tešić i", 48.8, 50.24], ["Vladimir Garić,", 50.24, 51.38], ["dvoje ljudi koji", 51.8, 52.78], ["su služili drugima.", 52.78, 53.94], ["Oboje su stradali", 53.94, 55.5], ["u Bariču.", 55.5, 56.16], ["U opisu je", 56.64, 57.38], ["kako možete da", 57.38, 58.26], ["pomognete porodicama iz", 58.26, 59.6], ["Bariča.", 59.6, 60.2]];
+const C={ink:'#ECE6DA',mute:'#A9A49A',red:'#C3341D',amber:'#D9A21B',gold:'#C9A55A'};
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(a,b,p)=>a+(b-a)*p,eOut=p=>1-Math.pow(1-p,3),eIO=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const pr=(t,a,b)=>clamp((t-a)/(b-a)),E=(t,at,d=.7)=>eOut(pr(t,at,at+d));
+const IMG={};const SRC={uni:'media/uniforma.jpg',majka:'media/majka.jpg',port:'media/milica-portret.jpg',noc:'media/hitna-noc.jpg',vlad:'media/vladimir.jpg'};
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
+function cover(img,a=1,o={}){if(!img||a<=0)return;const{z=1,dim=0,gray=0,blur=0,fx=.5,fy=.5}=o;const s=Math.max(W/img.width,H/img.height)*z,w=img.width*s,h=img.height*s;
+ ctx.save();ctx.globalAlpha=a;ctx.filter=`grayscale(${gray}) blur(${blur}px) brightness(${1-dim})`;ctx.drawImage(img,(W-w)*fx,(H-h)*fy,w,h);ctx.restore();}
+function box(img,x,y,w,h,a=1,o={}){if(!img||a<=0)return;const{gray=1,z=1,fx=.5,fy=.5,border=C.gold}=o;const s=Math.max(w/img.width,h/img.height)*z,iw=img.width*s,ih=img.height*s;
+ ctx.save();ctx.globalAlpha=a;ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=50;ctx.fillStyle='#000';ctx.fillRect(x,y,w,h);ctx.shadowBlur=0;
+ ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.filter=`grayscale(${gray})`;ctx.drawImage(img,x+(w-iw)*fx,y+(h-ih)*fy,iw,ih);ctx.restore();
+ if(border){ctx.save();ctx.globalAlpha=a;ctx.strokeStyle=border;ctx.lineWidth=5;ctx.strokeRect(x,y,w,h);ctx.restore();}}
+function txt(s,x,y,o={}){const{size=56,w=700,font='Inter',col=C.ink,a=1,align='center',ls=0,italic=false}=o;if(a<=0)return;
+ ctx.save();ctx.globalAlpha=a;ctx.font=`${italic?'italic ':''}${w} ${size}px ${font}`;ctx.fillStyle=col;ctx.textAlign=align;if(ls)ctx.letterSpacing=ls+'px';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=20;ctx.fillText(s,x,y);ctx.restore();}
+function wrap(s,maxW,size,w=700,font='Inter',italic=false){ctx.font=`${italic?'italic ':''}${w} ${size}px ${font}`;const out=[];let cur='';for(const word of s.split(' ')){const t=cur?cur+' '+word:word;if(ctx.measureText(t).width>maxW&&cur){out.push(cur);cur=word}else cur=t}if(cur)out.push(cur);return out}
+function para(s,x,y,o={}){const{size=56,w=700,font='Inter',maxW=900,lh=1.25,italic=false}=o;wrap(s,maxW,size,w,font,italic).forEach((l,i)=>txt(l,x,y+i*size*lh,o));}
+function tag(s,x,y,a,col=C.amber){if(a<=0)return;ctx.save();ctx.globalAlpha=a;ctx.font='700 32px "JetBrains Mono"';const w=ctx.measureText(s).width+40;ctx.fillStyle=col;ctx.fillRect(x-w/2,y-40,w,56);ctx.fillStyle='#111';ctx.textAlign='center';ctx.fillText(s,x,y);ctx.restore();}
+function shade(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,.6)');g.addColorStop(.45,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,.9)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+const S=[];const sc=(a,b,f)=>S.push({a,b,f});
+sc(0,7.0,(t,l)=>{cover(IMG.uni,1,{blur:28,dim:.6,gray:.6,z:1.1});box(IMG.uni,60,230,960,600,E(l,.2,1.2),{z:lerp(1.05,1.12,l/7),gray:.35});
+ txt('MILICA TEŠIĆ',W/2,1000,{size:104,w:800,font:'"Inter Display"',a:E(l,.4)});txt('MAJOR POLICIJE · ŽANDARMERIJA',W/2,1075,{size:34,w:700,font:'"JetBrains Mono"',col:C.gold,ls:3,a:E(l,1.3)});
+ txt('1987 – 2026',W/2,1160,{size:52,w:600,font:'"JetBrains Mono"',col:C.ink,a:E(l,2.9)});txt('Fakultet bezbednosti, Beograd',W/2,1250,{size:40,w:500,col:C.mute,a:E(l,4.7)});});
+sc(7.0,14.4,(t,l)=>{cover(IMG.uni,1,{z:lerp(1.6,1.75,l/7.4),fx:.5,fy:.25,dim:.35,gray:.5});shade();
+ txt('ŽANDARMERIJA',W/2,1000,{size:40,w:700,font:'"JetBrains Mono"',col:C.gold,ls:4,a:E(l,.2)});txt('od 2013.',W/2,1110,{size:110,w:800,font:'"Inter Display"',a:E(l,1.1)});
+ para('Komanda Žandarmerije · oficir za operativno planiranje',W/2,1200,{size:42,w:600,maxW:880,a:E(l,3.5),col:C.ink});});
+sc(14.4,18.2,(t,l)=>{cover(IMG.majka,1,{blur:30,dim:.65,gray:1,z:1.2});box(IMG.majka,140,150,800,1066,1,{z:lerp(1,1.05,l/4),border:null});
+ txt('Barič',W/2,1330,{size:96,w:800,font:'"Inter Display"',a:E(l,.6)});txt('suprug i dva sina',W/2,1400,{size:46,w:500,col:C.mute,a:E(l,1.8)});});
+sc(18.2,24.4,(t,l)=>{cover(IMG.noc,1,{z:lerp(1.05,1.18,l/6),dim:.3});shade();
+ txt('SUBOTA, 12. 12. 2026.',W/2,700,{size:40,w:700,font:'"JetBrains Mono"',col:C.amber,ls:3,a:E(l,.4)});txt('03:14',W/2,900,{size:220,w:800,font:'"Inter Display"',a:E(l,.9)});
+ para('Eksplozija u fabrici „Prva iskra" pogodila je i njenu kuću.',W/2,1030,{size:46,w:600,maxW:860,a:E(l,4.2)});});
+sc(24.4,33.7,(t,l)=>{cover(IMG.majka,1,{dim:.72,gray:1,blur:3,z:lerp(1.1,1.2,l/9)});
+ tag('NEZVANIČNO · PREMA PISANJU MEDIJA',W/2,560,E(l,.3));
+ para('Legla je preko svoje dece, da ih zaštiti.',W/2,760,{size:78,w:800,font:'"Inter Display"',maxW:900,a:E(l,3.4)});
+ txt('Zvanično to nije potvrđeno.',W/2,1080,{size:46,w:600,col:C.amber,a:E(l,6.8)});});
+sc(33.7,36.0,(t,l)=>{ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);txt('Milica nije preživela.',W/2,900,{size:76,w:700,font:'"Inter Display"',a:E(l,.3,1)});});
+sc(36.0,48.4,(t,l)=>{ctx.fillStyle='#0d0d0f';ctx.fillRect(0,0,W,H);box(IMG.port,240,130,600,800,E(l,.2,1.2),{z:lerp(1,1.04,l/12),fy:.2});
+ txt('MUP SRBIJE',W/2,1050,{size:36,w:700,font:'"JetBrains Mono"',col:C.gold,ls:4,a:E(l,.6)});
+
+ para('Draga Milice, hvala ti za sve što si bila, za sve što si pružila i za dobrotu koju si ostavila iza sebe.',W/2,1170,{size:54,w:600,italic:true,maxW:860,a:E(l,4.2,1.2)});});
+sc(48.4,56.4,(t,l)=>{ctx.fillStyle='#0d0d0f';ctx.fillRect(0,0,W,H);
+ box(IMG.uni,60,260,460,620,E(l,.3,1),{fx:.5,fy:.1,z:1.5});box(IMG.vlad,560,260,460,620,E(l,1.8,1),{fy:.2});
+ txt('Milica Tešić',290,950,{size:46,w:700,a:E(l,.6)});txt('Vladimir Garić',790,950,{size:46,w:700,a:E(l,2.1)});
+ txt('Žandarmerija',290,1000,{size:32,w:500,col:C.mute,a:E(l,.8)});txt('vatrogasac-spasilac',790,1000,{size:32,w:500,col:C.mute,a:E(l,2.3)});
+ para('Dvoje ljudi koji su služili drugima.',W/2,1170,{size:60,w:800,font:'"Inter Display"',maxW:900,a:E(l,3.4)});
+ txt('Oboje su stradali u Bariču.',W/2,1350,{size:46,w:600,col:C.gold,a:E(l,5.6)});});
+sc(56.4,DUR,(t,l)=>{ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);const a=E(l,.2)*(1-pr(t,DUR-.8,DUR));
+ ctx.save();ctx.globalAlpha=a;ctx.fillStyle='rgba(17,18,20,.95)';ctx.strokeStyle=C.red;ctx.lineWidth=5;ctx.fillRect(90,620,900,420);ctx.strokeRect(90,620,900,420);ctx.fillStyle=C.red;ctx.fillRect(90,620,900,90);ctx.restore();
+ txt('POMOZITE BARIČU',W/2,682,{size:46,w:800,ls:2,a});txt('SMS na 7763 (200 din)',W/2,810,{size:60,w:700,a});
+ txt('Račun: 160-0000000279491-71',W/2,900,{size:40,w:600,font:'"JetBrains Mono"',a});txt('namena: „Za Barič" · Srbi za Srbe',W/2,970,{size:36,w:500,col:C.mute,a});
+ txt('🕯',W/2,1250,{size:90,a});txt('ŠPIJUNKA',W/2,1420,{size:44,w:700,font:'"JetBrains Mono"',ls:6,col:C.mute,a});});
+function caption(t){if((t>40&&t<48.3)||(t>33.6&&t<36.1)||t>56.3)return;const c=CAP.find(c=>t>=c[1]-.05&&t<c[2]+.25);if(!c)return;
+ ctx.save();ctx.font='700 54px Inter';const w=ctx.measureText(c[0]).width+56;ctx.fillStyle='rgba(0,0,0,.62)';ctx.beginPath();ctx.roundRect(W/2-w/2,1490,w,84,16);ctx.fill();ctx.restore();
+ txt(c[0],W/2,1550,{size:54,w:700,col:'#FFFFFF'});}
+async function draw(f){const t=f/FPS;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);const i=S.findIndex(s=>t>=s.a&&t<s.b);if(i<0)return;const cur=S[i],prev=S[i-1],d=.9,p=pr(t,cur.a,cur.a+d);
+ if(prev&&p<1){if(p<.5){prev.f(t,t-prev.a);ctx.fillStyle=`rgba(0,0,0,${eIO(p*2)})`;ctx.fillRect(0,0,W,H)}else{cur.f(t,t-cur.a);ctx.fillStyle=`rgba(0,0,0,${1-eIO((p-.5)*2)})`;ctx.fillRect(0,0,W,H)}}else cur.f(t,t-cur.a);
+ if(t<56.3)txt('Foto: društvene mreže i mediji',W-40,60,{size:22,w:500,col:'rgba(236,230,218,.6)',align:'right'});caption(t);}
+window.FPS=FPS;window.FRAMES=FRAMES;window.draw=draw;
+window.READY=(async()=>{await Promise.all(['700 40px Inter','italic 600 40px Inter','800 40px "Inter Display"','700 40px "JetBrains Mono"','500 40px Inter','600 40px Inter'].map(f=>document.fonts.load(f,'ČĆŠŽĐčćšžđ„"')));for(const[k,v]of Object.entries(SRC))IMG[k]=await load(v);return true})();
+</script></body></html>

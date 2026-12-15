@@ -1,0 +1,17 @@
+baric-kragujevac/audio/*.wav
+baric-kragujevac/izlaz/
+baric-dan2/frames/
+baric-dan2/izlaz/
+baric-dan2/media/tiktok.mp4
+vatrogasac/izlaz/
+vesti-13dec/izlaz/
+# Local secrets written by `elevenlabs onboard`
+/.env
+baric-dan3/dron/
+baric-dan3/izlaz/
+baric-dan3/vo/*.wav
+milica/izlaz/
+milica/vo/*.wav
+mica/frames/
+mica/izlaz/
+mica/vo/*.wav

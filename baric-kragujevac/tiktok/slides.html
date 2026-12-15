@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;font-family:Inter}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden;display:none;background:#15171A}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.sh{position:absolute;inset:0}
+.brand{position:absolute;left:70px;top:150px;display:flex;align-items:center;gap:18px;font:900 46px 'Inter Display';color:#F2EDE3;letter-spacing:-1px}
+.n{position:absolute;right:70px;top:170px;font:700 34px 'JetBrains Mono';color:#F2EDE3;opacity:.8}
+.chip{display:inline-block;padding:12px 26px 14px;font:800 44px 'JetBrains Mono';color:#fff;background:#D63B22;border-radius:8px}
+.h{font:900 132px/0.95 'Inter Display';color:#fff;letter-spacing:-4px;text-shadow:0 8px 40px rgba(0,0,0,.8)}
+.p{font:600 54px/1.3 Inter;color:#F2EDE3;text-shadow:0 4px 20px #000}
+.r{color:#FF5A2B}
+.box{position:absolute;left:70px;right:70px}
+.cta{position:absolute;left:70px;right:70px;bottom:330px;background:#D63B22;border-radius:18px;padding:34px 40px;display:flex;align-items:center;gap:30px}
+.play{width:96px;height:68px;background:#fff;border-radius:18px;flex:none;position:relative}
+.play:after{content:'';position:absolute;left:38px;top:19px;border-left:30px solid #D63B22;border-top:15px solid transparent;border-bottom:15px solid transparent}
+</style></head><body>
+
+<div class="s" id="s1">
+ <div class="bg" style="background-image:url(vatra.png);filter:brightness(.75) contrast(1.15)"></div>
+ <div class="sh" style="background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 30%,rgba(0,0,0,.85) 72%)"></div>
+ <div class="n">1/4</div>
+ <div class="box" style="bottom:360px">
+  <div class="chip">03:14 · BARIČ</div>
+  <br><div class="chip" style="background:#fff;color:#D63B22;margin-top:14px">09:45 · KRAGUJEVAC</div>
+  <div class="h" style="margin-top:44px">Isti dan.<br>Dve državne<br>fabrike.<br><span class="r">Slučajnost?</span></div>
+ </div>
+</div>
+
+<div class="s" id="s2">
+ <div class="bg" style="background-image:url(rusevine.png);filter:brightness(.6) contrast(1.15)"></div>
+ <div class="sh" style="background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.3) 35%,rgba(0,0,0,.9) 70%)"></div>
+ <div class="n">2/4</div>
+ <div class="box" style="bottom:330px">
+  <div class="chip">03:14 · BARIČ</div>
+  <div class="h" style="margin-top:40px;font-size:118px">„Prva iskra"</div>
+  <div class="p" style="margin-top:36px">Serija eksplozija u fabrici eksploziva.<br><b class="r">11 mrtvih</b>, više od <b class="r">1.600 povređenih</b>.<br>Ista fabrika imala je smrtne nesreće i 1996. i 2006.</div>
+ </div>
+</div>
+
+<div class="s" id="s3">
+ <div class="bg" style="background-image:url(zgrada.png);filter:brightness(.55) contrast(1.1)"></div>
+ <div class="sh" style="background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.35) 30%,rgba(0,0,0,.92) 62%)"></div>
+ <div class="n">3/4</div>
+ <div class="box" style="top:640px">
+  <div class="chip" style="background:#fff;color:#D63B22">09:45 · KRAGUJEVAC</div>
+  <div class="h" style="margin-top:40px;font-size:112px">Požar u<br>„Zastava Tervu"</div>
+  <div class="p" style="margin-top:36px">6 i po sati kasnije. VBA: <b>„Nemamo pokazatelja da postoji veza."</b><br>Ministar odbrane: <b class="r">diverzija se ne isključuje.</b></div>
+ </div>
+ <div class="cta"><div class="play"></div><div style="font:800 50px/1.15 'Inter Display';color:#fff">Za više pogledajte<br>ceo klip na YouTube-u</div></div>
+</div>
+
+<div class="s" id="s4">
+ <div class="bg" style="background-image:url(baric-iz-vazduha.jpg);filter:grayscale(1) brightness(.4) contrast(1.2)"></div>
+ <div class="sh" style="background:radial-gradient(ellipse at 50% 45%,rgba(21,23,26,.3),rgba(21,23,26,.95) 75%)"></div>
+ <div class="n" style="top:110px">4/4</div>
+ <div style="position:absolute;left:70px;right:70px;top:190px;text-align:center"><img src="yt-snimak.jpg" style="width:940px;border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.7)"></div>
+ <div style="position:absolute;left:0;right:0;top:1085px;text-align:center">
+  <div class="h" style="font-size:84px;letter-spacing:-2px">Šta znamo, <span class="r">a šta ne?</span></div>
+  <div class="p" style="margin-top:26px;color:#C9C3B8;font-size:48px">Sat po sat, sa izvorima.<br>Činjenice odvojene od nagađanja.</div>
+ </div>
+ <div class="cta" style="flex-direction:column;align-items:center;gap:22px;text-align:center;bottom:300px">
+  <div style="display:flex;align-items:center;gap:26px"><div class="play"></div><div style="font:900 56px 'Inter Display';color:#fff;white-space:nowrap">CEO KLIP NA YOUTUBE-U</div></div>
+  <div style="font:700 50px 'JetBrains Mono';color:#fff">@spijunka</div>
+ </div>
+</div>
+</body></html>
