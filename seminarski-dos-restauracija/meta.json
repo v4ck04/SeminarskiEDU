@@ -1,0 +1,9 @@
+{"autor":"Владица Ризић","naslov_dok":"Савремене технике рестаурације – Вајнеров филтер и регуларизационе методе","sadrzaj":"САДРЖАЈ:",
+ "putanje":{"@S":"/home/user/SeminarskiEDU/seminarski-dos-restauracija/slike"},
+ "naslovna":{"univerzitet":"УНИВЕРЗИТЕТ У ПРИШТИНИ","fakultet":"ПРИРОДНО-МАТЕМАТИЧКИ ФАКУЛТЕТ","odsek":"Одсек за информатику",
+ "naslov":"САВРЕМЕНЕ ТЕХНИКЕ РЕСТАУРАЦИЈЕ – ВАЈНЕРОВ ФИЛТЕР И РЕГУЛАРИЗАЦИОНЕ МЕТОДЕ","zadatak":"Пројектни задатак: Дигитална обрада сигнала, слике и говора",
+ "mentor_l":"Ментор:","mentor":"Милија Павловић, асистент","kandidat_l":"Кандидат:","kandidat":"Владица Ризић","mesto":"Косовска Митровица, децембар 2026. године","ukloni_prazne":4},
+ "zaglavlje":{"levo":"Владица Ризић","desno":"Број индекса: 175/26"},
+ "listing":{"folder":"/home/user/SeminarskiEDU/seminarski-dos-restauracija/kod","naslov":"Датотека",
+  "datoteke":["napravi_degradaciju.m","psnr_db.m","ssim_mera.m","inverzni_filtar.m","vajner_filtar.m","regularizovani_filtar.m","cls_iterativno.m","lucy_richardson.m","tv_admm.m","sacuvaj_sliku.m","upisi_tabelu.m",
+   "primer1_degradacija.m","primer2_inverzni.m","primer3_vajner.m","primer4_regularizacija.m","primer5_lucy_richardson.m","primer6_tv.m","primer7_poredjenje.m","primer8_stvarna_slika.m"]}}

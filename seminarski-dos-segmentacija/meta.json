@@ -1,0 +1,49 @@
+{
+ "autor": "Владица Ризић",
+ "naslov_dok": "Методе сегментације слике – детекција ивица, прагови, раст региона и watershed",
+ "sadrzaj": "САДРЖАЈ:",
+ "putanje": {
+  "@S": "/home/user/SeminarskiEDU/seminarski-dos-segmentacija/slike"
+ },
+ "naslovna": {
+  "univerzitet": "УНИВЕРЗИТЕТ У ПРИШТИНИ",
+  "fakultet": "ПРИРОДНО-МАТЕМАТИЧКИ ФАКУЛТЕТ",
+  "odsek": "Одсек за информатику",
+  "naslov": "МЕТОДЕ СЕГМЕНТАЦИЈЕ СЛИКЕ – ДЕТЕКЦИЈА ИВИЦА, ПРАГОВИ, РАСТ РЕГИОНА И WATERSHED",
+  "zadatak": "Пројектни задатак: Дигитална обрада сигнала, слике и говора",
+  "mentor_l": "Ментор:",
+  "mentor": "Милија Павловић, асистент",
+  "kandidat_l": "Кандидат:",
+  "kandidat": "Владица Ризић",
+  "mesto": "Косовска Митровица, децембар 2026. године",
+  "ukloni_prazne": 4
+ },
+ "zaglavlje": {
+  "levo": "Владица Ризић",
+  "desno": "Број индекса: 175/26"
+ },
+ "listing": {
+  "folder": "/home/user/SeminarskiEDU/seminarski-dos-segmentacija/kod",
+  "naslov": "Датотека",
+  "datoteke": [
+   "sinteticka_slika.m",
+   "ocena_ivica.m",
+   "sobel_gradijent.m",
+   "globalni_prag.m",
+   "otsu_prag.m",
+   "lokalni_prag.m",
+   "rast_regiona.m",
+   "watershed_rastojanje.m",
+   "sacuvaj_sliku.m",
+   "upisi_tabelu.m",
+   "primer1_ivice.m",
+   "primer2_ivice_sum.m",
+   "primer3_globalni_prag.m",
+   "primer4_sum_zagladjivanje.m",
+   "primer5_lokalni_prag.m",
+   "primer6_rast_regiona.m",
+   "primer7_watershed_binarni.m",
+   "primer8_watershed_gradijent.m"
+  ]
+ }
+}
