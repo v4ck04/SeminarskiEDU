@@ -7,7 +7,7 @@ Prevod diplomskog rada Milice Škopić (Univerza v Mariboru, Fakulteta za logist
 - Tekst: Times New Roman 12, prored 1, obostrano poravnanje.
 - Literatura je preneta u originalu, bez prevoda.
 - Izostavljeni su originalna naslovna strana, Izjava i Zahvala.
-- Za dopunu (žuto): naziv predmeta na naslovnoj strani i broj indeksa u zaglavlju.
+- Predmet: Blokčejn tehnologije; broj indeksa 175/26 (u zaglavlju).
 - Slike 2.1–2.3 ostale su kao u originalu (slovenački natpisi). Grafikoni ankete su ponovo nacrtani sa srpskim natpisima (`grafikoni.py`).
 - Greške iz originala prenete su kako jesu: nesaglasnost u tabeli 4.4, „Strenghts“, „H1, H1, H3“, „Ramaa et a.,2012“.
 
