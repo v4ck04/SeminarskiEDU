@@ -1,6 +1,6 @@
 # Dugi video: „Struja poskupljuje 22%? Koliki će biti TVOJ račun"
 
-Format: YouTube 16:9, 1920×1080 · procena trajanja: 8–9 min (oko 1.150 reči) · glas: Ivan
+Format: YouTube 16:9, 1920×1080 · procena trajanja: oko 5 min (oko 700 reči glasa) · glas: Ivan
 Stanje činjenica: 16. 12. 2026. Pre snimanja proveriti da li je AERS doneo odluku.
 
 ---
