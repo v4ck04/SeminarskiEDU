@@ -9,7 +9,7 @@ Stanje činjenica: 16. 12. 2026. Pre snimanja proveriti da li je AERS doneo odlu
 [EKRAN: račun za struju, iznos se „vrti" naviše; crveni natpis +21,8%]
 
 VO:
-Ako ovog meseca za struju plaćate tri i po hiljade dinara, sledeće godine biste mogli da plaćate četiri hiljade dvesta.
+Ako ovog meseca za struju plaćate tri hiljade četiristo dinara, sledeće godine biste mogli da plaćate četiri hiljade sto.
 Elektroprivreda Srbije traži da struja za domaćinstva poskupi dvadeset jedan i osam desetih odsto.
 Država kaže da do toga neće doći. Elektroprivreda kaže da bez novca neće moći da izdrži.
 U ovom videu: ko je u pravu, zašto se ovo dešava baš sada, i koliki bi tačno bio vaš račun.
