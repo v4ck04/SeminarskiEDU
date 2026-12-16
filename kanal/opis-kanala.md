@@ -20,4 +20,4 @@ Saradnja i dojave: [vaš e-mail]
 
 ## Ključne reči kanala (YouTube Studio → Podešavanja → Kanal)
 
-ŠPIJUNKA špijunka "vesti Srbija" "vesti iz Srbije" "istraživačko novinarstvo" "šta se desilo" "šta znamo" analiza "analiza vesti" "Srbija danas" "aktuelno Srbija" "afere Srbija" "istraga Srbija" hronologija "provera činjenica" činjenice dokumentarac "dokumentarac Srbija" Balkan region "Republika Srpska" "Crna Gora" "nesreća Srbija" "eksplozija Srbija" Barič "Prva iskra" Kragujevac politika "srpske vesti" "objašnjeno" "bez cenzure"
+ŠPIJUNKA špijunka "vesti Srbija" "vesti iz Srbije" "Srbija danas" "aktuelno Srbija" "analiza vesti" "istraživačko novinarstvo" "provera činjenica" "šta se desilo" "šta znamo" objašnjeno "afere Srbija" "istraga Srbija" "dokumentarac Srbija" "ekonomija Srbija" "cene u Srbiji" poskupljenja "poskupljenje struje" "račun za struju" EPS "novac Srbija" "politika Srbija" "srpske vesti" Balkan "vesti Balkan" "Republika Srpska" "Crna Gora" "nesreća Srbija" Barič "Prva iskra"
