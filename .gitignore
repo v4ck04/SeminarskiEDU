@@ -19,3 +19,6 @@ struja/media/*.mp4
 struja/media/*.jpg
 struja/frames/
 struja/izlaz/
+struja/audio/*.wav
+struja/audio/*.m4a
+struja/vo/*.mp3
