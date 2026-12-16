@@ -1,0 +1,6 @@
+node_modules/
+out/
+public/media/
+public/vo.mp3
+public/music.wav
+public/mix.wav
