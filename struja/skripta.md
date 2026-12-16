@@ -140,7 +140,7 @@ VO:
 Dok se čeka odluka, ima nekoliko stvari koje pomažu.
 Ako imate dvotarifno brojilo, noćna struja je četiri puta jeftinija. Bojler, veš i sudove pustite noću.
 Pratite da ne pređete trista pedeset kilovat-sati. To je granica posle koje svaki kilovat košta oko pedeset odsto više.
-Noćna tarifa važi i vikendom, a tačne sate za vaš grad možete proveriti na sajtu EPS-a ili na poleđini računa.
+Tačno vreme jeftinije tarife proverite na sajtu EPS-a, jer se razlikuje leti i zimi.
 
 ## 7:39 ZAKLJUČAK
 [EKRAN: račun, pa logo ŠPIJUNKA]
