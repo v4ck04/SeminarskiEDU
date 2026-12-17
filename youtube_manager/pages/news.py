@@ -153,7 +153,7 @@ def gallery_viewer(app: AppContext, images: list[NewsImageItem], start: int) -> 
         return ft.Container(width=860, content=ft.Column(controls, tight=True, spacing=Space.SM))
 
     app.show_dialog(
-        ft.AlertDialog(
+        lambda: ft.AlertDialog(
             content=Viewer(),
             content_padding=Space.MD,
             actions=[ft.TextButton(content=t("action.close"), on_click=lambda _: app.close_dialog())],

@@ -42,6 +42,7 @@ class AppContext:
     session_token: str | None = None
     closed: bool = False
     oauth_purpose: str | None = None  # "youtube" while an administrator connects the channel
+    renderer: Any = None  # Flet renderer of the root component; needed to build component dialogs
 
     # --- navigation --------------------------------------------------------
     def navigate(self, route: str) -> None:
@@ -142,11 +143,24 @@ class AppContext:
             log.exception("Unexpected error", exc_info=exc)
             self.toast(t("errors.generic"), error=True)
 
-    def show_dialog(self, dialog: ft.DialogControl) -> None:
+    def show_dialog(self, dialog: ft.DialogControl | Callable[[], ft.DialogControl]) -> None:
+        """Open a dialog. Pass a builder (a function returning the dialog) when its content is an
+        @ft.component: components can only be created while a renderer is active, and event
+        handlers run outside of it, so the builder is run inside the root renderer."""
+        if callable(dialog) and not isinstance(dialog, ft.DialogControl):
+            dialog = self.renderer.render(dialog) if self.renderer is not None else dialog()
         self.page.show_dialog(dialog)
 
     def close_dialog(self) -> None:
         self.page.pop_dialog()
+
+    def close_all_dialogs(self) -> None:
+        """Called on every route change: a dialog belongs to the page that opened it."""
+        try:
+            while self.page.pop_dialog() is not None:
+                pass
+        except Exception:  # noqa: BLE001 - nothing to close (or page already gone)
+            return
 
     # --- background work ---------------------------------------------------
     async def run(self, fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:

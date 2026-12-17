@@ -204,17 +204,15 @@ def SettingsPage() -> ft.Control:
                     [
                         title(t("settings.appearance")),
                         muted(t("settings.theme"), size=14),
-                        ft.Row(
-                            [
-                                ft.SegmentedButton(
-                                    selected=["dark" if app.state.dark_mode else "light"],
-                                    segments=[
-                                        ft.Segment(value="dark", label=ft.Text(t("nav.theme_dark")), icon=ft.Icon(ft.Icons.DARK_MODE_OUTLINED)),
-                                        ft.Segment(value="light", label=ft.Text(t("nav.theme_light")), icon=ft.Icon(ft.Icons.LIGHT_MODE_OUTLINED)),
-                                    ],
-                                    on_change=lambda e: app.toggle_theme() if (e.control.selected[0] == "dark") != app.state.dark_mode else None,
-                                ),
-                            ]
+                        # A radio group instead of SegmentedButton: its labels get cut off on phones.
+                        ft.RadioGroup(
+                            value="dark" if app.state.dark_mode else "light",
+                            on_change=lambda e: app.toggle_theme() if (e.control.value == "dark") != app.state.dark_mode else None,
+                            content=ft.Column(
+                                [ft.Radio(value="dark", label=t("nav.theme_dark")), ft.Radio(value="light", label=t("nav.theme_light"))],
+                                spacing=0,
+                                tight=True,
+                            ),
                         ),
                     ]
                 ),

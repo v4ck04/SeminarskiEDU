@@ -177,7 +177,7 @@ def open_list_form(app: AppContext, existing: ListSummary | None, on_saved: Call
             ),
         )
 
-    app.show_dialog(ft.AlertDialog(content=ListForm(), content_padding=Space.LG))
+    app.show_dialog(lambda: ft.AlertDialog(content=ft.Container(content=ListForm()), content_padding=Space.LG))
 
 
 def open_share_list(app: AppContext, summary: ListSummary, on_changed: Callable[[ListSummary], None]) -> None:
@@ -292,7 +292,7 @@ def open_add_to_list(app: AppContext, video_id: int) -> None:
         )
 
     app.show_dialog(
-        ft.AlertDialog(
+        lambda: ft.AlertDialog(
             content=Chooser(),
             content_padding=Space.LG,
             actions=[primary_button(t("action.done"), lambda _: app.close_dialog())],

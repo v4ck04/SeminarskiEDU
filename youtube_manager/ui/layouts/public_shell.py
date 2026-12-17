@@ -281,4 +281,5 @@ def public_frame(app: AppContext, location: str, page_content: ft.Control) -> ft
 def PublicShell() -> ft.Control:
     app = use_app()
     location = ft.use_route_location() or R.HOME
+    ft.use_effect(app.close_all_dialogs, [location])
     return public_frame(app, location, ft.use_route_outlet())

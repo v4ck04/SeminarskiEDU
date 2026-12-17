@@ -162,6 +162,7 @@ def _admin_header(app: AppContext) -> ft.Container:
 def AdminShell() -> ft.Control:
     app = use_app()
     location = ft.use_route_location() or R.ADMIN
+    ft.use_effect(app.close_all_dialogs, [location])
     outlet = ft.use_route_outlet()
 
     if not app.state.is_authenticated:

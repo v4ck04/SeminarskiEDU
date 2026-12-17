@@ -384,7 +384,7 @@ def open_category_form(app: AppContext, existing: CategoryRow | None, on_saved) 
             ),
         )
 
-    app.show_dialog(ft.AlertDialog(content=Form(), content_padding=Space.LG))
+    app.show_dialog(lambda: ft.AlertDialog(content=ft.Container(content=Form()), content_padding=Space.LG))
 
 
 @ft.component

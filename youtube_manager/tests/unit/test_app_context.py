@@ -40,3 +40,38 @@ def test_absolute_url(page_url, public_url, expected):
 )
 def test_embedded_player_support(web, platform, embedded):
     assert make_context("ws://x", web=web, platform=platform).supports_embedded_player is embedded
+
+
+class FakeDialogPage:
+    def __init__(self) -> None:
+        self.shown: list = []
+        self.open: list = []
+
+    def show_dialog(self, dialog) -> None:  # noqa: ANN001
+        self.shown.append(dialog)
+        self.open.append(dialog)
+
+    def pop_dialog(self):  # noqa: ANN201
+        return self.open.pop() if self.open else None
+
+
+class FakeRenderer:
+    def __init__(self) -> None:
+        self.calls = 0
+
+    def render(self, build):  # noqa: ANN001, ANN201
+        self.calls += 1
+        return build()
+
+
+def test_dialog_builders_run_inside_the_renderer_and_route_change_closes_all():
+    import flet as ft
+
+    page, renderer = FakeDialogPage(), FakeRenderer()
+    app = AppContext(page=page, state=None, services=None, prefs=None, renderer=renderer)  # type: ignore[arg-type]
+    built = ft.AlertDialog(title=ft.Text("Naslov"))
+    app.show_dialog(lambda: built)  # a builder: component content must be created by the renderer
+    app.show_dialog(ft.AlertDialog(title=ft.Text("Drugi")))  # a ready dialog is shown as is
+    assert renderer.calls == 1 and page.shown[0] is built and len(page.shown) == 2
+    app.close_all_dialogs()
+    assert page.open == []

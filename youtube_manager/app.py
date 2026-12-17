@@ -35,6 +35,9 @@ SERBIAN = ft.Locale("sr", "RS", "Latn")
 
 @ft.component
 def App(app: AppContext) -> ft.Control:
+    from flet.components.utils import current_renderer
+
+    app.renderer = current_renderer()  # used by AppContext.show_dialog for component dialogs
     return provide_app(app, lambda: ft.Router(ROUTES, not_found=NotFoundRoute))
 
 

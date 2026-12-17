@@ -295,7 +295,7 @@ def open_new_conversation(app: AppContext, on_created: Callable[[int], None], ta
             ),
         )
 
-    app.show_dialog(ft.AlertDialog(content=Form(), content_padding=Space.LG))
+    app.show_dialog(lambda: ft.AlertDialog(content=ft.Container(content=Form()), content_padding=Space.LG))
 
 
 # --- pages ---------------------------------------------------------------------------------
