@@ -528,7 +528,8 @@ def AdminNewsEditPage() -> ft.Control:
 
     result = use_async(app, load, deps=[news_id, user_id])
     if news_id is None:
-        return NewsEditor(None)
+        # A key per article so the "new" form never keeps the state of the last edited one.
+        return NewsEditor(None, key="new")
     if isinstance(result.error, NotFoundError):
         return empty_state(t("news.not_found"), None, icon=ft.Icons.ARTICLE_OUTLINED,
                            action_label=t("admin.news.back"), on_action=lambda _: app.navigate(R.ADMIN_NEWS))
@@ -536,7 +537,7 @@ def AdminNewsEditPage() -> ft.Control:
         return error_state(on_retry=lambda _: result.reload())
     if result.data is None or result.data.id != news_id:
         return loading_state()
-    return NewsEditor(result.data)
+    return NewsEditor(result.data, key=f"news-{result.data.id}")
 
 
 __all__ = ["AdminNewsEditPage", "AdminNewsPage"]

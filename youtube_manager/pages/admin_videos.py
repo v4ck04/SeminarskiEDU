@@ -336,7 +336,8 @@ def AdminVideoEditPage() -> ft.Control:
 
     result = use_async(app, load, deps=[video_id])
     if video_id is None:
-        return VideoEditor(None, "")
+        # A key per video: without it the "new" form would keep the state of the last edited video.
+        return VideoEditor(None, "", key="new")
     if isinstance(result.error, NotFoundError):
         return empty_state(t("videos.not_found"), None, icon=ft.Icons.VIDEOCAM_OFF_OUTLINED,
                            action_label=t("admin.videos.back"), on_action=lambda _: app.navigate(R.ADMIN_VIDEOS))
@@ -345,7 +346,7 @@ def AdminVideoEditPage() -> ft.Control:
     if result.data is None or result.data[0].id != video_id:
         return loading_state()
     row, description = result.data
-    return VideoEditor(row, description)
+    return VideoEditor(row, description, key=f"video-{row.id}")
 
 
 # --- categories ----------------------------------------------------------------------------
