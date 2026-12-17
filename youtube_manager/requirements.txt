@@ -1,0 +1,11 @@
+flet[all]==1.1.4
+flet-webview==1.1.4
+SQLAlchemy>=2.1,<2.2
+alembic>=1.16
+bcrypt>=4.2
+cryptography>=44
+httpx>=0.28
+uvicorn>=0.30
+Pillow>=11
+python-dotenv>=1.0
+pytest>=8
