@@ -159,7 +159,7 @@ def load_settings(env_file: Path | None = None) -> Settings:
     database_url = _env("DATABASE_URL", f"sqlite:///{PROJECT_ROOT / 'data' / 'vackoyt.db'}")
 
     return Settings(
-        app_name=_env("APP_NAME", "VackoYT") or "VackoYT",
+        app_name=_env("APP_NAME", "JutjubAnaliza") or "JutjubAnaliza",
         env=env,
         debug=_env_bool("APP_DEBUG", env != "production"),
         secret_key=secret_key,

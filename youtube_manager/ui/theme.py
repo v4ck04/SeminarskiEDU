@@ -1,7 +1,7 @@
-"""VackoYT design tokens and Flet theme construction.
+"""JutjubAnaliza design tokens and Flet theme construction.
 
 Brand: near-black navy ground, chrome silver, emerald green glow (from the
-VackoYT logo). Components never use literal colors for surfaces or text;
+logo). Components never use literal colors for surfaces or text;
 they use Material color-scheme roles (ft.Colors.SURFACE, PRIMARY, …) which
 `build_theme()` maps to these tokens, so light and dark themes both work.
 """

@@ -1,6 +1,6 @@
-# VackoYT
+# JutjubAnaliza
 
-VackoYT is a YouTube channel management app built with Python, Flet and SQLAlchemy.
+JutjubAnaliza is a YouTube channel management app built with Python, Flet and SQLAlchemy.
 It is a web app for the channel's visitors, registered users and administrators.
 
 The user interface is entirely in Serbian (Latin script, `sr-Latn-RS`). The code and

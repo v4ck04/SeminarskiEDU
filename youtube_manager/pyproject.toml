@@ -1,7 +1,7 @@
 [project]
-name = "vackoyt"
+name = "jutjubanaliza"
 version = "0.1.0"
-description = "VackoYT – YouTube channel management application (Flet + SQLAlchemy)."
+description = "JutjubAnaliza – YouTube channel management application (Flet + SQLAlchemy)."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -21,10 +21,10 @@ dependencies = [
 dev = ["pytest>=8"]
 
 [tool.flet]
-org = "com.vackoyt"
-product = "VackoYT"
-company = "VackoYT"
-copyright = "© VackoYT"
+org = "com.jutjubanaliza"
+product = "JutjubAnaliza"
+company = "JutjubAnaliza"
+copyright = "© JutjubAnaliza"
 
 [tool.flet.app]
 path = "."

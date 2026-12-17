@@ -79,7 +79,7 @@ def DesignPreviewPage() -> ft.Control:
         ft.Column(
             spacing=Space.XL,
             controls=[
-                page_header("Dizajn sistem", "Pregled komponenti sa primerima. Stranica postoji samo u razvojnom režimu.", overline="VackoYT"),
+                page_header("Dizajn sistem", "Pregled komponenti sa primerima. Stranica postoji samo u razvojnom režimu.", overline="JutjubAnaliza"),
                 section_header(t("home.latest_videos"), t("action.view_all"), lambda _: None),
                 card_grid(videos),
                 section_header(t("home.latest_news")),

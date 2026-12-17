@@ -1,4 +1,4 @@
-"""Initialize the VackoYT database.
+"""Initialize the JutjubAnaliza database.
 
     python -m scripts.init_db            # migrate + create administrators + default categories
     python -m scripts.init_db --reset-admin-passwords
@@ -106,7 +106,7 @@ def ensure_categories() -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Initialize the VackoYT database.")
+    parser = argparse.ArgumentParser(description="Initialize the JutjubAnaliza database.")
     parser.add_argument("--reset-admin-passwords", action="store_true", help="set admin passwords from env again")
     parser.add_argument("--skip-categories", action="store_true", help="do not create default categories")
     args = parser.parse_args(argv)

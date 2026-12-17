@@ -7,18 +7,18 @@ tuples of three forms (one, few, many) and are resolved with `tp()`.
 Rules for this file:
 - Serbian Latin only (č, ć, š, ž, đ), no Croatian/Bosnian variants
   (e.g. "video snimak", "informacija", "nedelja", "uspešno").
-- No English in visible text except brand names (YouTube, Google, VackoYT).
+- No English in visible text except brand names (YouTube, Google, JutjubAnaliza).
 """
 
 from __future__ import annotations
 
 STRINGS: dict[str, str | tuple[str, str, str]] = {
     # --- App -------------------------------------------------------------
-    "app.name": "VackoYT",
-    "app.tagline": "Video snimci, vesti i zajednica kanala VackoYT",
+    "app.name": "JutjubAnaliza",
+    "app.tagline": "Video snimci, vesti i zajednica kanala JutjubAnaliza",
     "app.loading": "Učitavanje…",
     "app.starting": "Aplikacija se pokreće…",
-    "app.footer": "© {year} VackoYT. Sva prava zadržana.",
+    "app.footer": "© {year} JutjubAnaliza. Sva prava zadržana.",
     # --- Navigation --------------------------------------------------------
     "nav.home": "Početna",
     "nav.videos": "Video snimci",
@@ -111,7 +111,7 @@ STRINGS: dict[str, str | tuple[str, str, str]] = {
     "home.subscribe": "Pretplati se na YouTube-u",
     # --- Videos ------------------------------------------------------------
     "videos.title": "Video snimci",
-    "videos.subtitle": "Svi video snimci kanala VackoYT na jednom mestu.",
+    "videos.subtitle": "Svi video snimci kanala JutjubAnaliza na jednom mestu.",
     "videos.empty": "Nema dostupnih video snimaka",
     "videos.empty_hint": "Novi video snimci pojaviće se ovde čim budu objavljeni.",
     "videos.views": ("{count} pregled", "{count} pregleda", "{count} pregleda"),
@@ -161,7 +161,7 @@ STRINGS: dict[str, str | tuple[str, str, str]] = {
     "about.mission": "Naša misija",
     "about.creators": "Autori kanala",
     "about.links": "Pratite nas",
-    "about.intro": "VackoYT je mesto gde se okuplja zajednica kanala: svi video snimci, vesti i razgovori sa autorima na jednom mestu.",
+    "about.intro": "JutjubAnaliza je mesto gde se okuplja zajednica kanala: svi video snimci, vesti i razgovori sa autorima na jednom mestu.",
     "about.mission_text": "Pravimo sadržaj koji je zanimljiv, iskren i koristan. Ovde možete lako pronaći svaki video, sačuvati omiljene, napraviti sopstvene liste i podeliti ih sa prijateljima, a sa nama razgovarati direktno, bez posrednika.",
     "about.offer_title": "Šta vas čeka ovde",
     "about.offer_videos": "Ceo katalog video snimaka sa pretragom i kategorijama",

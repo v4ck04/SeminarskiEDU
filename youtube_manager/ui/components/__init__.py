@@ -1,4 +1,4 @@
-"""Reusable VackoYT UI components."""
+"""Reusable JutjubAnaliza UI components."""
 
 from ui.components.buttons import danger_button, ghost_button, icon_button, primary_button, secondary_button
 from ui.components.feedback import (

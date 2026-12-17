@@ -1,7 +1,7 @@
 """Minimal YouTube Data API v3 client (read-only).
 
 Authenticates with either an API key (public channel data) or an OAuth access
-token (the connected channel). Only the fields VackoYT stores are requested.
+token (the connected channel). Only the fields JutjubAnaliza stores are requested.
 """
 
 from __future__ import annotations

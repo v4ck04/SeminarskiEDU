@@ -7,7 +7,7 @@ from config.settings import SettingsError, load_settings
 
 def test_defaults_are_serbian_and_safe():
     s = load_settings()
-    assert s.app_name == "VackoYT"
+    assert s.app_name == "JutjubAnaliza"
     assert s.locale == "sr-Latn-RS"
     assert s.timezone == "Europe/Belgrade"
     assert not s.is_production

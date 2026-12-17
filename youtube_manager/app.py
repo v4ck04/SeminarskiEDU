@@ -1,4 +1,4 @@
-"""VackoYT entry point.
+"""JutjubAnaliza entry point.
 
 Run (web, recommended):   python app.py            -> http://127.0.0.1:8550
 Run (desktop window):     python app.py --desktop
@@ -143,5 +143,5 @@ if __name__ == "__main__":
     else:
         import uvicorn
 
-        log.info("VackoYT: http://%s:%s", settings.host, settings.port)
+        log.info("JutjubAnaliza: http://%s:%s", settings.host, settings.port)
         uvicorn.run(create_web_app(), host=settings.host, port=settings.port, log_level="warning")

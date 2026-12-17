@@ -1,4 +1,4 @@
-"""Text helpers implementing the VackoYT type scale.
+"""Text helpers implementing the JutjubAnaliza type scale.
 
 Scale (px): display 40 · h1 32 · h2 24 · h3 20 · title 16 · body 15 · small 13 · caption 12.
 Display/heading text uses Sora; everything else uses Inter.

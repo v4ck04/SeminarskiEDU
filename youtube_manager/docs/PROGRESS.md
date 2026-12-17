@@ -1,4 +1,4 @@
-# VackoYT – development progress
+# JutjubAnaliza – development progress
 
 Plan and UI preview: see the published plan artifact (architecture, design system, schema, phases).
 
@@ -22,12 +22,12 @@ Plan and UI preview: see the published plan artifact (architecture, design syste
 - `i18n/`: full Serbian (Latin) string catalog, Serbian plural rules, sr-Latn-RS number/date/relative-time formatting (Europe/Belgrade).
 - `core/`: enums, typed exceptions carrying i18n keys, logging.
 - `database/`: SQLAlchemy 2.1 base with naming conventions, timestamp mixins, engine/session scope (SQLite FK + WAL, PostgreSQL-ready), Alembic environment.
-- Assets: VackoYT logo (512/128/favicon), Sora + Inter fonts (OFL, verified č ć š ž đ).
+- Assets: logo (512/128/favicon), Sora + Inter fonts (OFL, verified č ć š ž đ).
 - `app.py`: branded start screen, sr-Latn locale, verified running with `flet run --web`.
 - Tests: 30 passing (settings, i18n, database session).
 
 ## Phase 2 – done
-- `ui/theme.py`: VackoYT tokens (dark + light palettes), Material color-scheme mapping, component themes; WCAG contrast covered by tests.
+- `ui/theme.py`: JutjubAnaliza tokens (dark + light palettes), Material color-scheme mapping, component themes; WCAG contrast covered by tests.
 - `ui/components/`: typography scale, buttons, empty/loading/error states, status chips, count badge, confirm dialog, text field, search, dropdown, paginator, thumbnail, video card, news card, avatar, favorite toggle, responsive card grid.
 - `ui/layouts/`: PublicShell (top bar, user menu, unread badge, footer, phone bottom navigation, compact menu) and AdminShell (side rail with sections and badges, compact menu on phones).
 - `ui/navigation/`: Serbian URL routes, `safe_next` (no open redirects), `require_user` / `require_admin` guards; AdminShell protects the whole `/admin` tree.
