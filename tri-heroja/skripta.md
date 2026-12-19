@@ -10,6 +10,6 @@ Ljudi su spavali. Životinje su znale.
 Tri priče iz Bariča.
 Prva. Papagaj Lufi osetio je prvi udar i probudio Stefana. Stefan je izašao iz kuće, a onda se kuća urušila. Lufija od tada nema.
 Druga. Mačak koji uvek spava pored Srđanovih nogu napravio je takvu buku da ga je probudio. Petnaest sekundi kasnije, sve se zatreslo. Dva dana kasnije, mačak ga je čekao kod kuće koje više nema.
-Treća. Kada su popucali prozori, papagaj jedne devojke izleteo je napolje. Porodica je bežala da spase živote. Kada su se vratili, posle skoro deset sati, on je bio tu.
+Treća. Kada su popucali prozori, papagaj jedne devojke izleteo je napolje. Kada su se vratili, posle skoro deset sati, on je bio tu.
 „Ne znam kako, ali znam da je ovo pravo malo čudo."
-Koja vas je priča najviše dirnula? Pišite u komentarima. A ako ste videli Lufija, javite se.
+Koja vas je priča najviše dirnula? Pišite u komentarima.

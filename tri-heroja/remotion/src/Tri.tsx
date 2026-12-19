@@ -5,7 +5,7 @@ import W from './words.json';
 
 // Vertikalni Short 1080×1920: tri životinje iz Bariča.
 export const FPS = 30;
-export const DUR = 65.0;
+export const DUR = 50.6;
 const WORDS = W as {w: string; st: number; en: number; li: number}[];
 
 const Captions: React.FC = () => {
@@ -123,8 +123,8 @@ const Quote: React.FC = () => {
 
 const Count: React.FC = () => {
   const f = useCurrentFrame();
-  const n = Math.max(0, 15 - Math.floor(f / 6.5));
-  const s = 1 + 0.08 * Math.exp(-((f % 6.5) / 2));
+  const n = Math.max(0, 15 - Math.floor(f / 5.4));
+  const s = 1 + 0.08 * Math.exp(-((f % 5.4) / 2));
   return (
     <AbsoluteFill style={{background: '#0A0A0C', alignItems: 'center', justifyContent: 'center'}}>
       <div style={{marginTop: -260, textAlign: 'center'}}>
@@ -177,9 +177,9 @@ const FlyOut: React.FC = () => {
 
 const Clock: React.FC = () => {
   const f = useCurrentFrame();
-  const h = interpolate(f, [0, 95], [3 + 10 / 60, 13], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
+  const h = interpolate(f, [0, 70], [3 + 10 / 60, 13], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)});
   const hh = Math.floor(h), mm = Math.floor((h - hh) * 60);
-  const land = spring({frame: f - 120, fps: FPS, config: {damping: 13, stiffness: 120}});
+  const land = spring({frame: f - 78, fps: FPS, config: {damping: 13, stiffness: 120}});
   const pad = (n: number) => String(n).padStart(2, '0');
   return (
     <>
@@ -187,8 +187,8 @@ const Clock: React.FC = () => {
         <div style={{fontFamily: F.disp, fontWeight: 900, fontSize: 250, color: C.white, fontVariantNumeric: 'tabular-nums', textShadow: '0 10px 40px rgba(0,0,0,.8)'}}>{pad(hh)}:{pad(mm)}</div>
         <div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 44, letterSpacing: 6, color: C.volt}}>SKORO 10 SATI</div>
       </div>
-      <div style={{position: 'absolute', left: 410, top: interpolate(land, [0, 1], [-300, 1040]), opacity: f > 118 ? 1 : 0}}>
-        <BirdShape flap={f < 150 ? Math.sin(f / 2.2) * 35 : 0} />
+      <div style={{position: 'absolute', left: 410, top: interpolate(land, [0, 1], [-300, 1040]), opacity: f > 76 ? 1 : 0}}>
+        <BirdShape flap={f < 105 ? Math.sin(f / 2.2) * 35 : 0} />
       </div>
     </>
   );
@@ -222,17 +222,16 @@ const T = 'Foto: Telegraf';
 type Beat = {s: number; e: number; el: React.ReactNode};
 const B: Beat[] = [
   {s: 0, e: 5.6, el: <><Video src="media/dron-b.mp4" dur={5.6} dim={0.55} /><Head k="BARIČ" a="LJUDI SU SPAVALI." b="ŽIVOTINJE SU ZNALE." size={100} now /><Trio d={-40} top={700} /></>},
-  {s: 5.6, e: 11.7, el: <><Photo src="media/lufi.jpg" dur={6.1} full y={8} credit={LK} /><Head k="1 · LUFI" a="PROBUDIO" b="STEFANA" size={150} /></>},
-  {s: 11.7, e: 16.4, el: <Shake><Photo src="media/krov.jpg" dur={4.7} credit="Foto: Kurir / privatna arhiva" /><Head a="KUĆA SE" b="URUŠILA" size={150} now /></Shake>},
-  {s: 16.4, e: 18.7, el: <><Photo src="media/lufi.jpg" dur={2.3} full gray={1} y={8} /><Head a="OD TADA" b="GA NEMA" size={150} now /><Stamp t="NESTAO" d={4} /></>},
-  {s: 18.7, e: 26.3, el: <><Photo src="media/macak-krug.jpg" dur={7.6} full y={10} credit={K} /><Head k="2 · MAČAK" a="PROBUDIO" b="SRĐANA" size={150} /></>},
-  {s: 26.3, e: 30.0, el: <Count />},
-  {s: 30.0, e: 35.5, el: <><Photo src="media/zagrljaj1.jpg" dur={5.5} full credit={T} /><Head k="2 DANA KASNIJE" a="ČEKAO" b="GA JE" size={160} /></>},
-  {s: 35.5, e: 42.0, el: <><Photo src="media/krov-tg.jpg" dur={6.5} full credit="Foto: Telegraf (ilustracija ptice)" /><Dark o={0.35} /><Head k="3 · PAPAGAJ" a="IZLETEO JE" b="NAPOLJE" size={140} /><FlyOut /></>},
-  {s: 42.0, e: 45.4, el: <><Video src="media/dron-d.mp4" dur={3.4} dim={0.5} /><Head a="BEŽALI SU" b="DA SE SPASU" size={140} now /></>},
-  {s: 45.4, e: 50.9, el: <><Photo src="media/krov-tg.jpg" dur={5.5} full credit={T} /><Dark o={0.55} /><Head k="KADA SU SE VRATILI" a="ON JE" b="BIO TU" size={150} /><Clock /></>},
-  {s: 50.9, e: 55.8, el: <><Photo src="media/krov-tg.jpg" dur={4.9} full credit={T} /><Dark o={0.65} /><Quote /></>},
-  {s: 55.8, e: DUR, el: <><Photo src="media/zagrljaj2.jpg" dur={9.2} full y={20} credit={T} /><Dark o={0.6} /><Head k="PIŠITE U KOMENTARIMA" a="KOJA VAS JE" b="DIRNULA?" size={130} /><Trio d={6} top={640} /><End /></>},
+  {s: 5.6, e: 10.8, el: <><Photo src="media/lufi.jpg" dur={5.2} full y={8} credit={LK} /><Head k="1 · LUFI" a="PROBUDIO" b="STEFANA" size={150} /></>},
+  {s: 10.8, e: 15.0, el: <Shake><Photo src="media/krov.jpg" dur={4.2} credit="Foto: Kurir / privatna arhiva" /><Head a="KUĆA SE" b="URUŠILA" size={150} now /></Shake>},
+  {s: 15.0, e: 17.3, el: <><Photo src="media/lufi.jpg" dur={2.3} full gray={1} y={8} /><Head a="OD TADA" b="GA NEMA" size={150} now /><Stamp t="NESTAO" d={4} /></>},
+  {s: 17.3, e: 24.4, el: <><Photo src="media/macak-krug.jpg" dur={7.1} full y={10} credit={K} /><Head k="2 · MAČAK" a="PROBUDIO" b="SRĐANA" size={150} /></>},
+  {s: 24.4, e: 27.2, el: <Count />},
+  {s: 27.2, e: 32.2, el: <><Photo src="media/zagrljaj1.jpg" dur={5.0} full credit={T} /><Head k="2 DANA KASNIJE" a="ČEKAO" b="GA JE" size={160} /></>},
+  {s: 32.2, e: 37.8, el: <><Photo src="media/krov-tg.jpg" dur={5.6} full credit="Foto: Telegraf (ilustracija ptice)" /><Dark o={0.35} /><Head k="3 · PAPAGAJ" a="IZLETEO JE" b="NAPOLJE" size={140} /><FlyOut /></>},
+  {s: 37.8, e: 42.0, el: <><Photo src="media/krov-tg.jpg" dur={4.2} full credit={T} /><Dark o={0.55} /><Head k="KADA SU SE VRATILI" a="ON JE" b="BIO TU" size={150} /><Clock /></>},
+  {s: 42.0, e: 46.1, el: <><Photo src="media/krov-tg.jpg" dur={4.1} full credit={T} /><Dark o={0.65} /><Quote /></>},
+  {s: 46.1, e: DUR, el: <><Photo src="media/zagrljaj2.jpg" dur={4.5} full y={20} credit={T} /><Dark o={0.6} /><Head k="PIŠITE U KOMENTARIMA" a="KOJA VAS JE" b="DIRNULA?" size={130} /><Trio d={6} top={640} /><End /></>},
 ];
 
 const X = 6;
