@@ -7,7 +7,7 @@
 
 ## Opis (za kopiranje)
 
-Vladimir Garić (41), vatrogasac-spasilac iz Obrenovca, poginuo je 12. decembra 2026. u eksploziji u fabrici „Prva iskra" u Bariču. Ovo je cela priča o njemu: ko je bio, njegova poslednja smena, noć kada je Barič goreo, reč „Bežite!" kojom je upozorio kolege i pitanja na koja još nema odgovora.
+Vladimir Garić (41), vatrogasac-spasilac iz Obrenovca, poginuo je 12. decembra 2026. u eksploziji u fabrici „Prva iskra" u Bariču. Ovo je cela priča o njemu: ko je bio, njegova poslednja smena, noć kada je Barič goreo, ventil koji je, prema rečima kolega, išao da zatvori, reč „Bežite!" kojom je upozorio kolege i pitanja na koja još nema odgovora.
 
 🙏 POMOĆ PORODICAMA IZ BARIČA
 Republika Srbija (namenski račun): 840-593845-95
@@ -18,17 +18,18 @@ POGLAVLJA
 00:38 Ko je bio Vlada
 01:26 Poslednja smena
 01:45 Noć kada je Barič goreo
-02:20 „Bežite"
-03:03 Pet heroja
-03:38 Šta su spasli
-04:30 Pitanja bez odgovora
-05:12 Sirene
-05:50 Hvala ti, Vlado
+02:20 Ventil
+02:53 „Bežite"
+03:36 Pet heroja
+04:11 Šta su spasli
+05:03 Pitanja bez odgovora
+05:45 Sirene
+06:23 Hvala ti, Vlado
 
-Činjenice u videu su iz zvaničnih izjava i medijskih izveštaja (RTS, N1, Kurir). Reči njegove majke prenete su kako ih je ona izjavila za Kurir. Tvrdnja da je ekipama rečeno da je ulazak bezbedan nije zvanično potvrđena i istraga je u toku. Šema blokova A i B je ilustracija, ne mapa terena. Neki snimci su ilustracija (Pixabay) i označeni su u videu.
+Činjenice u videu su iz zvaničnih izjava i medijskih izveštaja (RTS, N1, Kurir). Reči njegove majke prenete su kako ih je ona izjavila za Kurir. Tvrdnje da je išao da zatvori ventil (kolege iz bataljona Voždovac, Mondo) i da je ekipama rečeno da je ulazak bezbedan nisu zvanično potvrđene i istraga je u toku. Šema blokova A i B je ilustracija, ne mapa terena. Neki snimci su ilustracija (Pixabay) i označeni su u videu.
 
 Izvori:
-Kurir, N1, RTS, MUP Srbije (izjava Luke Čaušića), Wikipedia (broj poginulih)
+Kurir, N1, RTS, Mondo, MUP Srbije (izjava Luke Čaušića), Wikipedia (broj poginulih)
 
 #Barič #VladimirGarić #vatrogasci
 

@@ -5,7 +5,7 @@ import SUBS from './subs.json';
 
 // Dugi video 1920×1080: Vladimir Garić, vatrogasac iz Bariča.
 export const FPS = 30;
-export const DUR = 380;
+export const DUR = 414;
 const W = 1920;
 const H = 1080;
 const RED = '#D0392B';
@@ -258,6 +258,38 @@ const Counter: React.FC<{to: number; d?: number; label: string; plus?: boolean; 
   );
 };
 
+
+// ventil: točak koji se zatvara, i pravci širenja požara
+const Valve: React.FC = () => {
+  const f = useCurrentFrame();
+  const rot = interpolate(f, [10, 200], [0, -540], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const a = fadeIn(f, 0, 14);
+  const dir = (at: number, t: string, y: number) => {
+    const s = spring({frame: f - sec(at), fps: FPS, config: {damping: 14, stiffness: 160}});
+    return (
+      <div style={{position: 'absolute', left: 1050, top: y, display: 'flex', alignItems: 'center', gap: 24, opacity: s, transform: `translateX(${(1 - s) * 80}px)`}}>
+        <div style={{width: 160 * s, height: 12, background: `linear-gradient(90deg, ${FIRE}, ${RED})`}} />
+        <div style={{width: 0, height: 0, borderTop: '22px solid transparent', borderBottom: '22px solid transparent', borderLeft: `30px solid ${RED}`}} />
+        <div style={{fontFamily: F.disp, fontWeight: 900, fontSize: 70, color: WHITE, textShadow: '0 6px 30px #000'}}>{t}</div>
+      </div>
+    );
+  };
+  return (
+    <AbsoluteFill style={{opacity: a}}>
+      <div style={{position: 'absolute', left: 260, top: 250, width: 560, height: 560, transform: `rotate(${rot}deg)`, filter: 'drop-shadow(0 0 40px rgba(242,90,30,.6))'}}>
+        <svg width={560} height={560} viewBox="0 0 200 200">
+          <circle cx={100} cy={100} r={88} fill="none" stroke={RED} strokeWidth={14} />
+          {[0, 60, 120].map((d) => <rect key={d} x={94} y={14} width={12} height={172} fill={RED} transform={`rotate(${d} 100 100)`} />)}
+          <circle cx={100} cy={100} r={22} fill="#7a1c14" stroke={RED} strokeWidth={6} />
+        </svg>
+      </div>
+      <div style={{position: 'absolute', left: 1050, top: 230}}><Kicker t="CILJ" /><div style={{fontFamily: F.disp, fontWeight: 900, fontSize: 110, color: WHITE, lineHeight: 1, marginTop: 14, letterSpacing: -2, textShadow: '0 8px 40px #000'}}>ZATVORITI<br /><span style={{color: FIRE}}>VENTIL</span></div></div>
+      {dir(4.6, 'BLOK B', 600)}
+      {dir(6.4, 'KUĆE U BARIČU', 700)}
+    </AbsoluteFill>
+  );
+};
+
 const Accounts: React.FC<{d?: number}> = ({d = 0}) => {
   const f = useCurrentFrame();
   const row = (i: number, a: string, b: string) => {
@@ -334,8 +366,8 @@ const B: Beat[] = [
   {s: 19.5, e: 29.5, tr: 'fade', el: <><Photo src="media/vatrogasci-baric.jpg" dur={10} dim={0.7} gray={0.4} credit={KU} /><Big k="DOK SVI BEŽE" a="PETORICA KREĆU KA VATRI" size={84} top={150} /><Five d={0.3} hurtAt={4.6} goneAt={7.3} /></>},
   {s: 29.5, e: 38.3, tr: 'flash', el: <><Photo src="media/portret.jpg" dur={8.8} fit="contain" dim={0.1} zoom={[1.0, 1.08]} credit={IG} /><Shade /><Big a="VLADIMIR GARIĆ" b="KRENUO JE KA VATRI" size={110} top={640} d={0.4} /></>},
   // 2 KO JE BIO VLADA
-  {s: 38.3, e: 49.0, tr: 'zoom', el: <><Photo src="media/garic-kurir.jpg" dur={10.7} pos="30% 30%" credit={KU} /><Shade /><Chapter n="01" t="KO JE BIO VLADA" /><Lower a="Vladimir Garić (41)" b="vatrogasac-spasilac · vođa grupe od 2012. · Obrenovac" d={1} /></>},
-  {s: 49.0, e: 53.9, tr: 'fade', el: <><Photo src="media/sa-kolegom.jpg" dur={4.9} fit="contain" credit={IG} /><Shade /></>},
+  {s: 38.3, e: 49, tr: 'zoom', el: <><Photo src="media/garic-kurir.jpg" dur={10.7} pos="30% 30%" credit={KU} /><Shade /><Chapter n="01" t="KO JE BIO VLADA" /><Lower a="Vladimir Garić (41)" b="vatrogasac-spasilac · vođa grupe od 2012. · Obrenovac" d={1} /></>},
+  {s: 49, e: 53.9, tr: 'fade', el: <><Photo src="media/sa-kolegom.jpg" dur={4.9} fit="contain" credit={IG} /><Shade /></>},
   {s: 53.9, e: 60.6, tr: 'burn', el: <><Video src="media/poplava.mp4" dur={6.7} dim={0.35} credit={PX} /><Big k="2014" a="POPLAVA U OBRENOVCU" b="BIO JE U PRVIM REDOVIMA" size={84} top={300} /><Burn /></>},
   {s: 60.6, e: 72.9, tr: 'fade', el: <><Video src="media/kamion-noc.mp4" dur={12.3} dim={0.45} rate={0.6} credit={PX} /><Big k="OBRENOVČANI PAMTE" a="I MALE STVARI" size={120} top={330} /></>},
   {s: 72.9, e: 80.9, tr: 'fade', el: <><Photo src="media/garic-kurir.jpg" dur={8} dim={0.6} gray={0.3} pos="30% 30%" /><Quote t="Tada sam shvatila kako izgleda herojstvo na delu." who="žena iz Obrenovca, za Kurir" /></>},
@@ -347,49 +379,54 @@ const B: Beat[] = [
   {s: 105.1, e: 109.7, tr: 'black', el: <><Video src="media/zar.mp4" dur={4.6} dim={0.2} /><Chapter n="03" t="NOĆ KADA JE BARIČ GOREO" /><Clock t="03:14" date="12. DECEMBAR" /></>},
   {s: 109.7, e: 117.4, tr: 'fade', el: <><Video src="media/rotacija.mp4" dur={7.7} dim={0.5} start={1} /><Big k="DOJAVA · 03:14" a="EKSPLOZIJA" b="U BLOKU A" size={140} top={300} /></>},
   {s: 117.4, e: 122.8, tr: 'zoom', el: <><Photo src="media/vatrogasci-baric.jpg" dur={5.4} credit={KU} /><Shade /><Lower a="Ekipa iz Obrenovca" b="među prvima na mestu eksplozije" d={0.4} /></>},
-  {s: 122.8, e: 128.0, tr: 'fade', el: <><Photo src="media/kuce.jpg" dur={5.2} credit={IG} /><Shade /></>},
-  {s: 128.0, e: 131.7, tr: 'flash', el: <><Photo src="media/vatra-krst.jpg" dur={3.7} zoom={[1.1, 1.25]} credit={IG} /></>},
+  {s: 122.8, e: 128, tr: 'fade', el: <><Photo src="media/kuce.jpg" dur={5.2} credit={IG} /><Shade /></>},
+  {s: 128, e: 131.7, tr: 'flash', el: <><Photo src="media/vatra-krst.jpg" dur={3.7} zoom={[1.1, 1.25]} credit={IG} /></>},
   {s: 131.7, e: 136.3, tr: 'fade', el: <><Photo src="media/gasenje.jpg" dur={4.6} fit="contain" credit={IG} /><Shade /></>},
   {s: 136.3, e: 139.9, tr: 'flash', el: <Shake at={0.05} amp={40}><Photo src="media/vatra.png" dur={3.6} fit="contain" zoom={[1.15, 1.3]} credit={IG} /><Stamp t="NOVA EKSPLOZIJA" d={0.3} /></Shake>},
+  // 4b VENTIL
+  {s: 139.9, e: 149.7, tr: 'burn', el: <Shake at={0.5} amp={14}><Video src="media/zgrada-gasenje.mp4" dur={9.8} dim={0.45} credit={PX} /><Chapter n="04" t="VENTIL" /><Big k="PREMA REČIMA KOLEGA" a="ULAZI U NAJOPASNIJU" b="ZONU" size={110} top={330} d={5.1} /></Shake>},
+  {s: 149.7, e: 158.5, tr: 'zoom', el: <><Video src="media/plamen.mp4" dur={8.8} dim={0.75} start={8} /><Valve /></>},
+  {s: 158.5, e: 165.8, tr: 'fade', el: <><Photo src="media/baric-vatrogasci.jpg" dur={7.3} credit={KU} /><Shade /><Lower a="Vatrogasci bataljona Voždovac" b="i oni su čuli da je išao da zatvori ventil" d={0.4} /></>},
+  {s: 165.8, e: 173.72, tr: 'fade', el: <><Photo src="media/portret.jpg" dur={7.9} fit="contain" gray={0.7} dim={0.5} /><Stamp t="NIJE ZVANIČNO POTVRĐENO" d={0.4} top={200} size={56} rot={-3} /><Big a="ONI U TO" b="NE SUMNJAJU." size={120} top={520} center d={3.2} /></>},
   // 5 BEŽITE
-  {s: 139.9, e: 148.0, tr: 'burn', el: <><Photo src="media/secanje-cb.png" dur={8.1} fit="contain" gray={1} dim={0.35} /><Chapter n="04" t="„BEŽITE“" /><Note t="PREMA REČIMA NJEGOVE MAJKE" d={2.5} /></>},
-  {s: 148.0, e: 153.2, tr: 'fade', el: <><Video src="media/plamen.mp4" dur={5.2} dim={0.5} start={20} /><Big k="UPOZORENJE" kc={GOLD} a="SLEDI JAČA" b="DETONACIJA" size={130} top={330} /></>},
-  {s: 153.2, e: 155.8, tr: 'cut', el: <Shake><AbsoluteFill style={{background: '#0a0000'}} /><Big a="BEŽITE!" size={300} top={300} center /></Shake>},
-  {s: 155.8, e: 161.7, tr: 'flash', el: <Shake amp={18}><Photo src="media/noc.jpg" dur={5.9} gray={0.7} dim={0.45} zoom={[1.2, 1.1]} /><Big a="ON JE PAO." size={120} top={400} d={0.3} /></Shake>},
-  {s: 161.7, e: 168.2, tr: 'black', el: <><AbsoluteFill style={{background: '#000'}} /><Quote t="Otkopčajte mi košulju. Mnogo mi je vruće." who="Vladimirove reči, prema majci" typed d={0.6} size={92} /></>},
-  {s: 168.2, e: 175.7, tr: 'fade', el: <><Video src="media/zar.mp4" dur={7.5} dim={0.1} /><Big k="POSLOVOĐA" a="POKRIO GA JE" b="SVOJIM TELOM" size={120} top={320} /></>},
-  {s: 175.7, e: 178.0, tr: 'fade', el: <><Photo src="media/hitna-noc.jpg" dur={2.3} gray={0.8} dim={0.55} credit={IG} /></>},
-  {s: 178.0, e: 183.0, tr: 'fade', el: <><Video src="media/sveca-gasi.mp4" dur={5} start={2} dim={0.2} credit={PX} /></>},
+  {s: 173.72, e: 181.82, tr: 'burn', el: <><Photo src="media/secanje-cb.png" dur={8.1} fit="contain" gray={1} dim={0.35} /><Chapter n="05" t="„BEŽITE“" /><Note t="PREMA REČIMA NJEGOVE MAJKE" d={2.5} /></>},
+  {s: 181.82, e: 187.02, tr: 'fade', el: <><Video src="media/plamen.mp4" dur={5.2} dim={0.5} start={20} /><Big k="UPOZORENJE" kc={GOLD} a="SLEDI JAČA" b="DETONACIJA" size={130} top={330} /></>},
+  {s: 187.02, e: 189.62, tr: 'cut', el: <Shake><AbsoluteFill style={{background: '#0a0000'}} /><Big a="BEŽITE!" size={300} top={300} center /></Shake>},
+  {s: 189.62, e: 195.52, tr: 'flash', el: <Shake amp={18}><Photo src="media/noc.jpg" dur={5.9} gray={0.7} dim={0.45} zoom={[1.2, 1.1]} /><Big a="ON JE PAO." size={120} top={400} d={0.3} /></Shake>},
+  {s: 195.52, e: 202.02, tr: 'black', el: <><AbsoluteFill style={{background: '#000'}} /><Quote t="Otkopčajte mi košulju. Mnogo mi je vruće." who="Vladimirove reči, prema majci" typed d={0.6} size={92} /></>},
+  {s: 202.02, e: 209.52, tr: 'fade', el: <><Video src="media/zar.mp4" dur={7.5} dim={0.1} /><Big k="POSLOVOĐA" a="POKRIO GA JE" b="SVOJIM TELOM" size={120} top={320} /></>},
+  {s: 209.52, e: 211.82, tr: 'fade', el: <><Photo src="media/hitna-noc.jpg" dur={2.3} gray={0.8} dim={0.55} credit={IG} /></>},
+  {s: 211.82, e: 216.82, tr: 'fade', el: <><Video src="media/sveca-gasi.mp4" dur={5} start={2} dim={0.2} credit={PX} /></>},
   // 6 PET HEROJA
-  {s: 183.0, e: 198.3, tr: 'black', el: <><Photo src="media/vatrogasci-baric.jpg" dur={15.3} dim={0.78} gray={0.6} /><Chapter n="05" t="PET HEROJA" /><Names times={[0.0, 1.4, 3.2, 4.9, 6.8]} /></>},
-  {s: 198.3, e: 211.7, tr: 'zoom', el: <><Photo src="media/aleksandar.jpg" dur={13.4} pos="30% 30%" credit={KU} /><Shade /><Lower a="Aleksandar Urošević" b="iščašeno koleno · isečena leđa" d={0.6} /><Big a="IZNEO MAJKU" b="I DVOJE DECE" size={96} top={150} left={1000} d={7.0} /></>},
-  {s: 211.7, e: 217.9, tr: 'fade', el: <><Video src="media/vatrogasac-kaciga.mp4" dur={6.2} dim={0.2} credit={PX} /><Big k="OTAC I DEDA" a="VATROGASCI" size={130} top={360} left={980} /></>},
+  {s: 216.82, e: 232.12, tr: 'black', el: <><Photo src="media/vatrogasci-baric.jpg" dur={15.3} dim={0.78} gray={0.6} /><Chapter n="06" t="PET HEROJA" /><Names times={[0.0, 1.4, 3.2, 4.9, 6.8]} /></>},
+  {s: 232.12, e: 245.52, tr: 'zoom', el: <><Photo src="media/aleksandar.jpg" dur={13.4} pos="30% 30%" credit={KU} /><Shade /><Lower a="Aleksandar Urošević" b="iščašeno koleno · isečena leđa" d={0.6} /><Big a="IZNEO MAJKU" b="I DVOJE DECE" size={96} top={150} left={1000} d={7.0} /></>},
+  {s: 245.52, e: 251.72, tr: 'fade', el: <><Video src="media/vatrogasac-kaciga.mp4" dur={6.2} dim={0.2} credit={PX} /><Big k="OTAC I DEDA" a="VATROGASCI" size={130} top={360} left={980} /></>},
   // 7 ŠTA SU SPASLI
-  {s: 217.9, e: 235.7, tr: 'zoom', el: <><Blocks mode="saved" /><Chapter n="06" t="ŠTA SU SPASLI" /><Lower a="Luka Čaušić" b="načelnik Sektora za vanredne situacije MUP-a" d={0.3} /><Stamp t="ZAŠTIĆEN" c="#3FB27F" d={15.2} top={200} size={90} /></>},
-  {s: 235.7, e: 242.4, tr: 'flash', el: <><Photo src="media/pretraga.jpg" dur={6.7} dim={0.6} credit={KU} /><Counter to={48} label="SPASENIH" d={0.1} /></>},
-  {s: 242.4, e: 246.2, tr: 'fade', el: <><Video src="media/hitna-noc.mp4" dur={3.8} dim={0.6} credit={PX} /><Counter to={1700} plus label="POVREĐENIH U BOLNICAMA" d={0} /></>},
-  {s: 246.2, e: 252.8, tr: 'fade', el: <><AbsoluteFill style={{background: '#0b0606'}} /><Counter to={26} suf=" s" label="NOVI PACIJENT, PRVIH 12 SATI" d={0.2} c={FIRE} /></>},
-  {s: 252.8, e: 255.2, tr: 'black', el: <><Video src="media/sveca.mp4" dur={2.4} dim={0.55} /><Counter to={16} label="POGINULIH" d={0} /></>},
-  {s: 255.2, e: 260.1, tr: 'fade', el: <Blocks mode="question" />},
-  {s: 260.1, e: 270.0, tr: 'burn', el: <><Photo src="media/portret.jpg" dur={9.9} fit="contain" dim={0.55} gray={0.4} /><Quote t={<>Sprečio je katastrofu nezamislivih razmera. <span style={{color: FIRE}}>I platio je to najvećom cenom.</span></>} who="kolege vatrogasci-spasioci, na sahrani" d={2.6} size={70} /><Burn /></>},
+  {s: 251.72, e: 269.52, tr: 'zoom', el: <><Blocks mode="saved" /><Chapter n="07" t="ŠTA SU SPASLI" /><Lower a="Luka Čaušić" b="načelnik Sektora za vanredne situacije MUP-a" d={0.3} /><Stamp t="ZAŠTIĆEN" c="#3FB27F" d={15.2} top={200} size={90} /></>},
+  {s: 269.52, e: 276.22, tr: 'flash', el: <><Photo src="media/pretraga.jpg" dur={6.7} dim={0.6} credit={KU} /><Counter to={48} label="SPASENIH" d={0.1} /></>},
+  {s: 276.22, e: 280.02, tr: 'fade', el: <><Video src="media/hitna-noc.mp4" dur={3.8} dim={0.6} credit={PX} /><Counter to={1700} plus label="POVREĐENIH U BOLNICAMA" d={0} /></>},
+  {s: 280.02, e: 286.62, tr: 'fade', el: <><AbsoluteFill style={{background: '#0b0606'}} /><Counter to={26} suf=" s" label="NOVI PACIJENT, PRVIH 12 SATI" d={0.2} c={FIRE} /></>},
+  {s: 286.62, e: 289.02, tr: 'black', el: <><Video src="media/sveca.mp4" dur={2.4} dim={0.55} /><Counter to={16} label="POGINULIH" d={0} /></>},
+  {s: 289.02, e: 293.92, tr: 'fade', el: <Blocks mode="question" />},
+  {s: 293.92, e: 303.82, tr: 'burn', el: <><Photo src="media/portret.jpg" dur={9.9} fit="contain" dim={0.55} gray={0.4} /><Quote t={<>Sprečio je katastrofu nezamislivih razmera. <span style={{color: FIRE}}>I platio je to najvećom cenom.</span></>} who="kolege vatrogasci-spasioci, na sahrani" d={2.6} size={70} /><Burn /></>},
   // 8 PITANJA
-  {s: 270.0, e: 274.3, tr: 'zoom', el: <><Photo src="media/posledice.jpg" dur={4.3} dim={0.55} credit={KU} /><Chapter n="07" t="PITANJA BEZ ODGOVORA" /></>},
-  {s: 274.3, e: 285.0, tr: 'fade', el: <><Video src="media/dron-c.mp4" dur={10.7} dim={0.7} /><Quote t="Ekipama na ulazu rečeno je da je bezbedno da uđu i gase." who="Dragan Miković, komandant beogradskih vatrogasaca (prema njegovim informacijama)" size={66} d={0.8} /><Stamp t="NIJE ZVANIČNO POTVRĐENO" d={4} top={860} size={44} rot={-3} /></>},
-  {s: 285.0, e: 300.5, tr: 'fade', el: <><Photo src="media/secanje-cb.png" dur={15.5} fit="contain" gray={1} dim={0.6} /><Quote t="Požar gase vatrogasci. A ovo su trebalo da rade stručna lica." who="Vladimirova majka" size={66} d={9.4} top={500} /><Big a="„NISU REKLI" b="DA JE EKSPLOZIV.“" size={96} top={110} d={1} /></>},
-  {s: 300.5, e: 306.3, tr: 'fade', el: <><Video src="media/dron-b.mp4" dur={5.8} dim={0.5} /><Stamp t="ISTRAGA U TOKU" d={0.4} /></>},
-  {s: 306.3, e: 312.0, tr: 'black', el: <><AbsoluteFill style={{background: '#050505'}} /><Big a="KO JE ZNAO" b="ŠTA JE U FABRICI?" size={110} top={200} center /><Big a="KO IM JE REKAO" b="DA UĐU?" size={110} top={560} center d={2.0} /></>},
+  {s: 303.82, e: 308.12, tr: 'zoom', el: <><Photo src="media/posledice.jpg" dur={4.3} dim={0.55} credit={KU} /><Chapter n="08" t="PITANJA BEZ ODGOVORA" /></>},
+  {s: 308.12, e: 318.82, tr: 'fade', el: <><Video src="media/dron-c.mp4" dur={10.7} dim={0.7} /><Quote t="Ekipama na ulazu rečeno je da je bezbedno da uđu i gase." who="Dragan Miković, komandant beogradskih vatrogasaca (prema njegovim informacijama)" size={66} d={0.8} /><Stamp t="NIJE ZVANIČNO POTVRĐENO" d={4} top={860} size={44} rot={-3} /></>},
+  {s: 318.82, e: 334.32, tr: 'fade', el: <><Photo src="media/secanje-cb.png" dur={15.5} fit="contain" gray={1} dim={0.6} /><Quote t="Požar gase vatrogasci. A ovo su trebalo da rade stručna lica." who="Vladimirova majka" size={66} d={9.4} top={500} /><Big a="„NISU REKLI" b="DA JE EKSPLOZIV.“" size={96} top={110} d={1} /></>},
+  {s: 334.32, e: 340.12, tr: 'fade', el: <><Video src="media/dron-b.mp4" dur={5.8} dim={0.5} /><Stamp t="ISTRAGA U TOKU" d={0.4} /></>},
+  {s: 340.12, e: 345.82, tr: 'black', el: <><AbsoluteFill style={{background: '#050505'}} /><Big a="KO JE ZNAO" b="ŠTA JE U FABRICI?" size={110} top={200} center /><Big a="KO IM JE REKAO" b="DA UĐU?" size={110} top={560} center d={2.0} /></>},
   // 9 SIRENE
-  {s: 312.0, e: 316.1, tr: 'black', el: <><Video src="media/sveca.mp4" dur={4.1} dim={0.35} /><Chapter n="08" t="SIRENE" /><Clock t="14:00" date="17. DECEMBAR" /></>},
-  {s: 316.1, e: 321.6, tr: 'burn', el: <><Photo src="media/memorijal.jpg" dur={5.5} fit="contain" dim={0.15} credit={IG} /><Lower a="Novo obrenovačko groblje" b="hiljade ljudi na ispraćaju" d={0.5} /></>},
-  {s: 321.6, e: 326.3, tr: 'flash', el: <><Video src="media/kamion-noc.mp4" dur={4.7} dim={0.2} credit={PX} /><Big a="SIRENE" b="ŠIROM SRBIJE" size={150} top={300} /></>},
-  {s: 326.3, e: 332.6, tr: 'fade', el: <><Video src="media/rotacija.mp4" dur={6.3} dim={0.25} credit={PX} /><Big a="SVAKI KAMION." b="SVAKA STANICA." size={120} top={330} d={3.3} /></>},
-  {s: 332.6, e: 336.3, tr: 'fade', el: <><Video src="media/sveca.mp4" dur={3.7} start={10} dim={0.3} /><Big a="KAPELA JE BILA" b="PREMALA" size={120} top={360} /></>},
-  {s: 336.3, e: 349.8, tr: 'burn', el: <><Photo src="media/sa-kolegom.jpg" dur={13.5} fit="contain" gray={1} dim={0.55} /><Quote t={<>Tvoje mesto u stroju ostaje prazno. <span style={{color: FIRE}}>Ali tvoje ime i tvoja dela živeće zauvek.</span></>} who="kolege vatrogasci-spasioci" size={70} d={1.2} /></>},
+  {s: 345.82, e: 349.92, tr: 'black', el: <><Video src="media/sveca.mp4" dur={4.1} dim={0.35} /><Chapter n="09" t="SIRENE" /><Clock t="14:00" date="17. DECEMBAR" /></>},
+  {s: 349.92, e: 355.42, tr: 'burn', el: <><Photo src="media/memorijal.jpg" dur={5.5} fit="contain" dim={0.15} credit={IG} /><Lower a="Novo obrenovačko groblje" b="hiljade ljudi na ispraćaju" d={0.5} /></>},
+  {s: 355.42, e: 360.12, tr: 'flash', el: <><Video src="media/kamion-noc.mp4" dur={4.7} dim={0.2} credit={PX} /><Big a="SIRENE" b="ŠIROM SRBIJE" size={150} top={300} /></>},
+  {s: 360.12, e: 366.42, tr: 'fade', el: <><Video src="media/rotacija.mp4" dur={6.3} dim={0.25} credit={PX} /><Big a="SVAKI KAMION." b="SVAKA STANICA." size={120} top={330} d={3.3} /></>},
+  {s: 366.42, e: 370.12, tr: 'fade', el: <><Video src="media/sveca.mp4" dur={3.7} start={10} dim={0.3} /><Big a="KAPELA JE BILA" b="PREMALA" size={120} top={360} /></>},
+  {s: 370.12, e: 383.62, tr: 'burn', el: <><Photo src="media/sa-kolegom.jpg" dur={13.5} fit="contain" gray={1} dim={0.55} /><Quote t={<>Tvoje mesto u stroju ostaje prazno. <span style={{color: FIRE}}>Ali tvoje ime i tvoja dela živeće zauvek.</span></>} who="kolege vatrogasci-spasioci" size={70} d={1.2} /></>},
   // 10 KRAJ
-  {s: 349.8, e: 357.7, tr: 'black', el: <><Video src="media/dron-d.mp4" dur={7.9} dim={0.55} /><Big a="PET JE KRENULO" b="KA VATRI." size={130} top={300} /><Big a="JEDAN SE NIJE VRATIO." size={80} top={640} d={4.7} /></>},
-  {s: 357.7, e: 365.6, tr: 'fade', el: <><Photo src="media/portret.jpg" dur={7.9} fit="contain" gray={1} dim={0.2} zoom={[1.0, 1.1]} /></>},
-  {s: 365.6, e: 373.9, tr: 'fade', el: <><Video src="media/sveca.mp4" dur={8.3} dim={0.6} start={20} /><Accounts d={0.3} /></>},
-  {s: 373.9, e: DUR, tr: 'black', el: <><Photo src="media/portret.jpg" dur={6.1} fit="contain" gray={1} dim={0.7} /><End d={0.1} /></>},
+  {s: 383.62, e: 391.52, tr: 'black', el: <><Video src="media/dron-d.mp4" dur={7.9} dim={0.55} /><Big a="PET JE KRENULO" b="KA VATRI." size={130} top={300} /><Big a="JEDAN SE NIJE VRATIO." size={80} top={640} d={4.7} /></>},
+  {s: 391.52, e: 399.42, tr: 'fade', el: <><Photo src="media/portret.jpg" dur={7.9} fit="contain" gray={1} dim={0.2} zoom={[1.0, 1.1]} /></>},
+  {s: 399.42, e: 407.72, tr: 'fade', el: <><Video src="media/sveca.mp4" dur={8.3} dim={0.6} start={20} /><Accounts d={0.3} /></>},
+  {s: 407.72, e: DUR, tr: 'black', el: <><Photo src="media/portret.jpg" dur={6.1} fit="contain" gray={1} dim={0.7} /><End d={0.1} /></>},
 ];
 
 const X = 8;

@@ -41,6 +41,10 @@ Ono što zatiču teško je opisati. Krvavi ljudi beže iz kuća. Krovovi su sru�
 Vatrogasci istovremeno gase plamen i izvlače ljude iz ruševina.
 A onda dolazi nova eksplozija.
 
+### 4b. VENTIL (dodato)
+Ventil. Dok u pogonu i dalje odjekuju naknadne detonacije, Vlada, prema rečima kolega, ulazi u najopasniju zonu. Ide da zatvori jedan od ventila. Da zaustavi širenje požara. Da vatra ne krene dalje, ka Bloku B, ka kućama Bariča. Vatrogasci iz bataljona Voždovac kažu da su i oni čuli isto: Garić je išao da zatvori ventil. Zvanične potvrde za to još nema. Ali ljudi koji su te noći bili pored njega, u to ne sumnjaju.
+(Izvor: Mondo, Mirko Milojković, VSČ bataljona Voždovac; nije zvanično potvrđeno.)
+
 ### 5. „BEŽITE"
 Ono što se dogodilo sledećih minuta, znamo iz reči njegove majke, kojoj su kolege ispričale tu noć.
 Kada je stigla upozorenje da sledi jača detonacija, Vlada je viknuo kolegama: „Bežite!"
