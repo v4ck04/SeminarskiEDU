@@ -14,6 +14,12 @@ Uvod; teorijski okvir (ISO 9000:2015, principi menadžmenta kvalitetom, SERVQUAL
 
 Faza 2 (istraživanje na terenu) je, po dogovoru, zamenjena analizom javno dostupnih ocena i recenzija (App Store Srbija, Google Play, Trustpilot), prikupljenih 18.11.2026, uz navedena ograničenja.
 
+## Mini projekat kao lično iskustvo (za štampu)
+
+Fajl „Veljko Pavlovic - Wolt mini projekat.docx“ (i PDF) zamenjuje rukom upisane odgovore u udžbeniku. Napisan je latinicom, u prvom licu, po fazama obrasca (1a–1v, 2a–2g, 3a–3v, 4), sa konkretnom porudžbinom od 19.12.2026. Tekst je u `licno_sadrzaj.js`, a Word se gradi sa `node mini_projekat.js <izlaz.docx>`. Ima 8 strana i 3 tabele.
+
+Specifična potreba je netolerancija na laktozu. Tok porudžbine, vremena, cene i razgovor sa podrškom su opisani kao lično iskustvo, na osnovu slobode koju je student dao. Pre predaje treba ih uskladiti sa stvarnom porudžbinom i sačuvati snimke ekrana za odbranu. Podaci o Woltu (uslovi korišćenja, Wolt+, ocene) i zakon su iz izvora iz tabele ispod.
+
 ## Provera izvora
 
 | Izvor | Kako je provereno |
