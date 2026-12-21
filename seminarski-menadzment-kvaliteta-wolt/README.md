@@ -43,41 +43,43 @@ Specifična potreba je netolerancija na laktozu. Tok porudžbine, vremena, cene 
 - Slika 3 (`slika2.png`): tri recenzije sa App Store-a (Srbija), snimak ekrana 18.11.2026; korisnička imena i promotivni kod uklonjeni.
 - Slika 4 (`slika_ishikawa.png`): dijagram uzroka i posledice za zakašnjelu ili hladnu porudžbinu (`dijagrami.py`).
 
-## Презентација (10 слајдова)
+## Prezentacija (10 slajdova), usklađena sa mini projektom
 
-Урађена у Canva шаблону „White and Black Modern Financial Report“ (PPTX извоз из Canva-е који је послао корисник).
-Слајдови одговарају на питања из обрасца мини пројекта:
+Od 21.12.2026. prezentacija prati „Veljko Pavlovic - Wolt mini projekat.docx“: latinica, prvo lice, faza 2 je sopstvena porudžbina od 19.12.2026, bez tuđih ocena i recenzija. Dizajn je isti (Canva šablon „White and Black Modern Financial Report“, font Inter).
 
-| Слајд | Садржај |
+| Slajd | Sadržaj |
 |---|---|
-| 1 | Насловни слајд |
-| 2 | Увод: предмет, циљ, извори података |
-| 3 | Фаза 1: 1а, 1б, 1в |
-| 4 | Фаза 2: 2а (оцене корисника, графикон) |
-| 5 | Фаза 2: 2б, 2в (тачност информација, рецензија) |
-| 6 | Фаза 2: 2г (процена по моделу SERVQUAL) |
-| 7 | Фаза 3: 3а, 3б (табела поређења) |
-| 8 | Фаза 3: 3в (усаглашеност и рекламације) |
-| 9 | Фаза 4: Ишикава дијаграм и корективне мере |
-| 10 | Закључак и захвалница |
+| 1 | Naslovni slajd (mini projekat iz predmeta Menadžment kvaliteta) |
+| 2 | Uvod: predmet, cilj, izvori (uslovi korišćenja, zakon, moja porudžbina) |
+| 3 | Faza 1: 1a, 1b, 1v (posebna potreba: netolerancija na laktozu) |
+| 4 | Faza 2: moja porudžbina i ispunjenost zahteva (2a), tok porudžbine |
+| 5 | Faza 2: tačnost informacija (2b, 2v), moja napomena restoranu |
+| 6 | Faza 2: devet karakteristika kvaliteta i kriterijumi (2g) |
+| 7 | Faza 3: poređenje faza (3a) i ostvarenost karakteristika (3b), tabela |
+| 8 | Faza 3: usaglašenost i reklamacija (3v), tok reklamacije u četu |
+| 9 | Faza 4: predlozi za probleme iz porudžbine, merenje, PDCA |
+| 10 | Zaključak (jaka strana, slabe tačke, slabost aplikacije: povraćaj samo u kreditu) i zahvalnica |
 
-- `Veljko Pavlovic - Wolt prezentacija.pptx` – PowerPoint, са белешкама за излагање испод сваког слајда
-- `Veljko Pavlovic - Wolt prezentacija.pdf` – иста презентација као PDF (10 страна)
-- `prezentacija_slike.py`, `prezentacija_ikone.js` – припрема слика (графикон, исечци рецензија, иконе) у директоријум `assets/`
-- `prezentacija_sablon.py` – попуњава шаблон, мења фонт у Inter (Canva фонтови из шаблона немају ћирилицу) и ређа слајдове
+- `Veljko Pavlovic - Wolt prezentacija.pptx` – PowerPoint, sa beleškama za izlaganje ispod svakog slajda
+- `Veljko Pavlovic - Wolt prezentacija.pdf` – ista prezentacija kao PDF
+- `prezentacija_licno_slike.py` – slike (tok porudžbine, napomena, reklamacija, PDCA)
+- `prezentacija_licno.py` – prepravlja raniju prezentaciju (commit 749d423) u ovu
 
-Поновна израда (из радног директоријума у коме је `assets/`):
+Ponovna izrada:
 
 ```bash
-python3 prezentacija_slike.py 1.9398 1.9151
-NODE_PATH=<node_modules са react, react-dom, react-icons, sharp> node prezentacija_ikone.js
-python3 prezentacija_sablon.py <sablon.pptx> assets "Veljko Pavlovic - Wolt prezentacija.pptx"
+git show 749d423:"seminarski-menadzment-kvaliteta-wolt/Veljko Pavlovic - Wolt prezentacija.pptx" > stara.pptx
+python3 prezentacija_licno_slike.py assets      # + assets/LuShoppingBag.png (react-icons, sharp)
+python3 prezentacija_licno.py stara.pptx assets "Veljko Pavlovic - Wolt prezentacija.pptx"
 LANG=sr_RS.UTF-8 soffice --headless --convert-to pdf "Veljko Pavlovic - Wolt prezentacija.pptx"
 ```
 
-PDF садржи уграђен фонт Inter. Ако се PPTX отвара на рачунару без фонта Inter (бесплатан, Google Fonts), PowerPoint ће га заменити сличним фонтом.
+Ranija verzija (ćirilica, faza 2 na osnovu recenzija) pravljena je skriptama `prezentacija_sablon.py`, `prezentacija_slike.py` i `prezentacija_ikone.js` i ostaje u istoriji gita.
 
 ## Белешке за одбрану
+
+Napomena: beleške i tekst za slajdove ispod pravljeni su za raniju verziju prezentacije (recenzije) i nisu usklađeni sa novom.
+
 
 - `Veljko Pavlovic - Beleske za odbranu.pdf` – текст за сваки слајд, бројеви, појмови и могућа питања са одговорима (9 страна, A4); извоз документа https://claude.ai/artifact/Nc6WMrwnkgc56ELN4KEzih
 - `Veljko Pavlovic - Sta reci na svakom slajdu.pdf` – само текст за излагање по слајдовима (2 стране, A4), без имена аутора
