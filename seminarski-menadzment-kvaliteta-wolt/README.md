@@ -18,7 +18,7 @@ Faza 2 (istraživanje na terenu) je, po dogovoru, zamenjena analizom javno dostu
 
 Fajl „Veljko Pavlovic - Wolt mini projekat.docx“ (i PDF) zamenjuje rukom upisane odgovore u udžbeniku. Napisan je latinicom, u prvom licu, po fazama obrasca (1a–1v, 2a–2g, 3a–3v, 4), sa konkretnom porudžbinom od 19.12.2026. Tekst je u `licno_sadrzaj.js`, a Word se gradi sa `node mini_projekat.js <izlaz.docx>`. Ima 8 strana i 3 tabele.
 
-Specifična potreba je netolerancija na laktozu. Tok porudžbine, vremena, cene i razgovor sa podrškom su opisani kao lično iskustvo, na osnovu slobode koju je student dao. Pre predaje treba ih uskladiti sa stvarnom porudžbinom i sačuvati snimke ekrana za odbranu. Podaci o Woltu (uslovi korišćenja, Wolt+, ocene) i zakon su iz izvora iz tabele ispod.
+Specifična potreba je netolerancija na laktozu. Tok porudžbine, vremena, cene i razgovor sa podrškom su opisani kao lično iskustvo, na osnovu slobode koju je student dao. Pre predaje treba ih uskladiti sa stvarnom porudžbinom i sačuvati snimke ekrana za odbranu. Podaci o Woltu (uslovi korišćenja, Wolt+) i zakon su iz izvora iz tabele ispod. Po zahtevu studenta u ovom fajlu nema tuđih ocena i recenzija, a kao slabost aplikacije navodi se automatski povraćaj u Wolt kreditima bez pitanja o povraćaju na račun.
 
 ## Provera izvora
 
