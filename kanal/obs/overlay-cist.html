@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="sr"><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:transparent;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.shade{position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.badge{position:absolute;left:44px;top:40px;display:flex;align-items:stretch;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.live{display:flex;align-items:center;gap:12px;background:#D63B22;color:#fff;font:900 30px/1 Inter,Arial;letter-spacing:3px;padding:0 22px}
+.dot{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.txt{background:rgba(17,18,20,.92);padding:12px 24px 12px 20px;border-left:4px solid #F2EDE3}
+.t1{font:900 36px/1.05 "Inter Display",Inter,Arial;color:#F2EDE3;letter-spacing:.5px}
+.t2{font:600 17px/1 Inter,Arial;color:#A9A49A;margin-top:7px;letter-spacing:1.5px;text-transform:uppercase}
+.logo{position:absolute;right:44px;top:40px;display:flex;align-items:center;gap:12px;background:rgba(17,18,20,.92);padding:8px 20px 8px 8px;box-shadow:0 8px 30px rgba(0,0,0,.45);border-bottom:3px solid #D63B22}
+.logo img{width:58px;height:58px}
+.logo b{font:900 32px "Inter Display",Inter,Arial;color:#F2EDE3;letter-spacing:.5px}.logo b i{color:#D63B22;font-style:normal}
+</style></head><body>
+<div class="shade"></div>
+<div class="badge"><div class="live"><div class="dot"></div>UŽIVO</div>
+<div class="txt"><div class="t1" id="n">NARODNA SKUPŠTINA</div><div class="t2">Izvor: Narodna skupština Republike Srbije</div></div></div>
+<div class="logo"><img src="logo.png"><b>ŠPIJUNKA<i>.</i></b></div>
+<script>const n=new URLSearchParams(location.search).get('naslov');if(n)document.getElementById('n').textContent=n</script>
+</body></html>

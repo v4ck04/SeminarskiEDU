@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="sr"><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#26211a 0%,#0b0b0c 60%,#000 100%);font-family:Inter;color:#ECE6DA}
+.row{position:absolute;top:330px;left:0;right:0;display:flex;justify-content:center;gap:44px}
+.card{width:440px;text-align:center}
+.ph{width:440px;height:600px;border:5px solid #C9A55A;box-shadow:0 20px 70px #000;overflow:hidden}.ph div{width:100%;height:100%;background-size:cover;filter:grayscale(1) contrast(1.05)}
+.n{font:800 50px "Inter Display";margin-top:34px}
+.y{font:600 34px "JetBrains Mono";color:#C9A55A;margin-top:10px}
+.r{font:500 30px Inter;color:#A9A49A;margin-top:8px}
+.top{position:absolute;top:170px;left:0;right:0;text-align:center;font:700 34px "JetBrains Mono";letter-spacing:8px;color:#C9A55A}
+.glow{position:absolute;left:50%;top:1250px;width:520px;height:520px;margin-left:-260px;background:radial-gradient(circle,rgba(255,170,60,.28),transparent 65%)}
+.candle{position:absolute;left:50%;top:1330px;margin-left:-22px;width:44px;height:120px;background:linear-gradient(#f3ead6,#cfc3a6);border-radius:6px}
+.flame{position:absolute;left:50%;top:1262px;margin-left:-16px;width:32px;height:62px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fff6d0 0%,#ffc65a 45%,#ff7a1a 80%,transparent 100%);filter:blur(1px)}
+.t1{position:absolute;top:1520px;left:0;right:0;text-align:center;font:800 76px "Inter Display";color:#ECE6DA}
+.t2{position:absolute;top:1620px;left:0;right:0;text-align:center;font:italic 500 54px Inter;color:#C9A55A}
+.c{position:absolute;bottom:40px;right:40px;font:500 22px Inter;color:rgba(236,230,218,.5)}
+</style></head><body>
+<div class="top">BARIČ · 12. 12. 2026.</div>
+<div class="row">
+ <div class="card"><div class="ph"><div style="background-image:url(../media/uniforma.jpg);background-size:auto 150%;background-position:52% 8%"></div></div><div class="n">Milica Tešić</div><div class="y">1987 – 2026</div><div class="r">major policije · Žandarmerija</div></div>
+ <div class="card"><div class="ph"><div style="background-image:url(../media/vladimir.jpg);background-position:50% 20%"></div></div><div class="n">Vladimir Garić</div><div class="y">1985 – 2026</div><div class="r">vatrogasac-spasilac</div></div>
+</div>
+<div class="glow"></div><div class="flame"></div><div class="candle"></div>
+<div class="t1" id="t1"></div>
+<div class="t2">hvala vam, divni ljudi.</div>
+<div class="c">Foto: društvene mreže i mediji</div>
+<script>document.getElementById("t1").textContent=decodeURIComponent(location.hash.slice(1))||"Slava Bogu,"</script></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1280px;height:720px;overflow:hidden;background:#000;font-family:Inter}
+.t{position:relative;width:1280px;height:720px;overflow:hidden}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.grade{position:absolute;inset:0}
+.chip{display:inline-flex;align-items:baseline;gap:14px;padding:10px 20px 12px;font:800 46px "JetBrains Mono";color:#fff;background:#C3341D;border-radius:6px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.chip small{font:800 30px "Inter Display";letter-spacing:1px}
+.big{font:900 168px/0.9 "Inter Display";color:#fff;letter-spacing:-5px;text-shadow:0 8px 40px rgba(0,0,0,.8)}
+.q{color:#FF5A2B}
+</style></head><body>
+<!-- A -->
+<div class="t" id="a" style="display:none">
+ <div class="bg" style="background-image:url(kolaz.png);filter:brightness(.6) contrast(1.1) saturate(.9)"></div>
+ <div class="grade" style="background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 55%)"></div>
+ <div class="grade" style="background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,.15) 75%)"></div>
+ <div style="position:absolute;left:56px;top:58px;display:flex;flex-direction:column;gap:16px">
+  <div class="chip">03:14 <small>BARIČ</small></div>
+  <div class="chip" style="background:#fff;color:#C3341D">09:45 <small>KRAGUJEVAC</small></div>
+ </div>
+ <div class="big" style="position:absolute;left:50px;bottom:70px;font-size:150px">SLUČAJNOST<span class="q">?</span></div><div style="position:absolute;left:58px;bottom:228px;font:800 44px Inter Display;color:#fff;letter-spacing:1px;text-shadow:0 4px 20px #000">ISTI DAN, DVE FABRIKE</div>
+</div>
+<!-- B -->
+<div class="t" id="b" style="display:none">
+ <div class="bg" style="background-image:url(kolaz.png);filter:brightness(.45) contrast(1.1)"></div>
+ <div class="grade" style="background:linear-gradient(180deg,rgba(195,52,29,.15),rgba(120,20,10,.55));mix-blend-mode:multiply"></div>
+ <div class="grade" style="background:radial-gradient(ellipse at 50% 55%,transparent 20%,rgba(0,0,0,.75) 80%)"></div>
+ <div style="position:absolute;left:0;right:0;top:120px;display:flex;justify-content:center;align-items:center;gap:40px">
+  <div style="text-align:center"><div style="font:800 150px 'JetBrains Mono';color:#fff;text-shadow:0 8px 40px #000">03:14</div><div class="chip" style="margin-top:6px">BARIČ</div></div>
+  <div style="font:900 190px 'Inter Display';color:#FF5A2B;text-shadow:0 8px 40px #000">?</div>
+  <div style="text-align:center"><div style="font:800 150px 'JetBrains Mono';color:#fff;text-shadow:0 8px 40px #000">09:45</div><div class="chip" style="margin-top:6px;background:#fff;color:#C3341D">KRAGUJEVAC</div></div>
+ </div>
+ <div style="position:absolute;left:0;right:0;bottom:70px;text-align:center;font:900 92px 'Inter Display';color:#fff;letter-spacing:-2px;text-shadow:0 6px 30px #000">ISTI DAN. <span class="q">SLUČAJNOST?</span></div>
+</div>
+</body></html>

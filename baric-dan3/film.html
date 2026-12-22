@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Barič, treći dan</title>
+<style>html,body{margin:0;background:#111}canvas{display:block;width:100vw;height:auto;max-width:1920px;margin:0 auto}</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Barič, treći dan (14. 12. 2026.). draw(frame) je čista funkcija frejma.
+// Vremena prate voiceover (vo/align.json).
+const W = 1920, H = 1080, FPS = 30, DUR = 436.4;
+const FRAMES = Math.round(DUR * FPS);
+const cv = document.getElementById('c'); const ctx = cv.getContext('2d');
+const C = { night: '#111214', ink: '#ECE6DA', mute: '#8C877E', red: '#C3341D', amber: '#D9A21B', paper: '#ECE6DA', pInk: '#1A1C1F', pMute: '#6F6A61', line: '#3A3C40' };
+const SANS = 'Inter', DISP = '"Inter Display"', MONO = '"JetBrains Mono"';
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const eOut = p => 1 - Math.pow(1 - p, 3);
+const eIO = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const pr = (t, a, b) => clamp((t - a) / (b - a));
+const E = (t, at, d = .6) => eOut(pr(t, at, at + d));
+
+// ---------- slike ----------
+const SRC = {
+  portret: 'media/portret.jpg', memorijal: 'media/memorijal.jpg', secanje: 'media/secanje-cb.png',
+  kolege: 'media/baric-vatrogasci.jpg', pas: 'media/pas.jpg', noc: 'media/noc.jpg',
+  hitna: 'media/hitna-noc.jpg', reka: 'media/noc-reka.jpg', vatrakrst: 'media/vatra-krst.jpg',
+  vatrogasci: 'media/vatrogasci-baric.jpg', krst: 'media/crveni-krst.jpg', kuce: 'media/kuce.jpg',
+  magacin: 'media/krst-magacin.jpg', iskra: 'media/prva-iskra-2015.jpg', vazduh: 'media/baric-iz-vazduha.jpg', vatra: 'media/vatra.png'
+};
+const CRED = {
+  iskra: 'Foto: Bjoertvedt, Wikimedia Commons, CC BY 4.0',
+  vazduh: 'Foto: Bjoertvedt, Wikimedia Commons, CC BY-SA 4.0',
+  memorijal: 'Ilustracija', dron: 'Snimak: društvene mreže'
+};
+const DEF_CRED = 'Foto: društvene mreže i mediji';
+const IMG = {}; const DRON = { b: [], c: [], d: [] }; const DN = { b: 191, c: 128, d: 156 };
+const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+
+// ---------- osnovni crteži ----------
+function cover(img, a = 1, o = {}) {
+  if (!img || a <= 0) return;
+  const { z = 1, dx = 0, dy = 0, dim = 0, gray = 0, blur = 0, fx = .5, fy = .5 } = o;
+  const s = Math.max(W / img.width, H / img.height) * z;
+  const w = img.width * s, h = img.height * s;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.filter = `${gray ? `grayscale(${gray})` : ''} ${blur ? `blur(${blur}px)` : ''} brightness(${1 - dim})`.trim() || 'none';
+  ctx.drawImage(img, (W - w) * fx + dx, (H - h) * fy + dy, w, h);
+  ctx.restore();
+}
+// mala slika (niska rezolucija): mutna pozadina + oštra slika u sredini
+function framed(img, a = 1, o = {}) {
+  if (!img || a <= 0) return;
+  const { z = 1, dim = 0, gray = 0, maxH = 860, x = W / 2, y = H / 2 } = o;
+  cover(img, a, { blur: 30, dim: .6 + dim * .3, gray, z: 1.1 });
+  const s = Math.min(maxH / img.height, 1500 / img.width) * z;
+  const w = img.width * s, h = img.height * s;
+  ctx.save(); ctx.globalAlpha = a; ctx.filter = `${gray ? `grayscale(${gray})` : ''} brightness(${1 - dim})`.trim();
+  ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 40;
+  ctx.drawImage(img, x - w / 2, y - h / 2, w, h); ctx.restore();
+}
+function dron(L, t0, t, a = 1, o = {}) {
+  const n = DN[L]; const i = Math.min(n - 1, Math.max(0, Math.floor((t - t0) * 15) % n));
+  cover(DRON[L][i], a, o);
+}
+function vign(a = .55) {
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * 1.05);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${a})`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function shade(a, dir = 'left') {
+  const g = dir === 'left' ? ctx.createLinearGradient(0, 0, W, 0) : ctx.createLinearGradient(0, H, 0, 0);
+  g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.6, `rgba(0,0,0,${a * .45})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+function txt(s, x, y, o = {}) {
+  const { size = 48, w = 700, font = SANS, col = C.ink, a = 1, align = 'left', ls = 0, base = 'alphabetic', rise = 0 } = o;
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.font = `${w} ${size}px ${font}`; ctx.fillStyle = col;
+  ctx.textAlign = align; ctx.textBaseline = base; if (ls) ctx.letterSpacing = ls + 'px';
+  ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18;
+  ctx.fillText(s, x, y + (1 - a) * rise); ctx.restore();
+}
+function wrap(s, maxW, size, w = 700, font = SANS) {
+  ctx.font = `${w} ${size}px ${font}`; const out = []; let cur = '';
+  for (const word of s.split(' ')) { const tr = cur ? cur + ' ' + word : word; if (ctx.measureText(tr).width > maxW && cur) { out.push(cur); cur = word; } else cur = tr; }
+  if (cur) out.push(cur); return out;
+}
+function para(s, x, y, o = {}) {
+  const { size = 48, w = 700, font = SANS, maxW = 1200, lh = 1.22 } = o;
+  wrap(s, maxW, size, w, font).forEach((l, i) => txt(l, x, y + i * size * lh, o));
+}
+function kicker(s, x, y, a, col = C.red) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.fillRect(x, y - 30, 8 + 0 * a, 38); ctx.restore();
+  txt(s, x + 26, y, { size: 30, w: 700, font: MONO, a, ls: 3 });
+}
+function cred(s, a) { txt(s || DEF_CRED, W - 40, H - 32, { size: 20, w: 500, col: 'rgba(236,230,218,.75)', align: 'right', a }); }
+function stat(n, label, x, y, a, o = {}) {
+  const { size = 150, col = C.ink } = o;
+  txt(n, x, y, { size, w: 800, font: DISP, a, col, rise: 30 });
+  para(label, x, y + 64, { size: 38, w: 600, a, col: C.ink, maxW: o.maxW || 900 });
+}
+function quote(q, who, role, x, y, a, o = {}) {
+  const { size = 62, maxW = 1300 } = o;
+  txt('„', x - 10, y - 10, { size: 160, w: 800, font: DISP, col: C.red, a });
+  const lines = wrap(q, maxW, size, 700, DISP);
+  lines.forEach((l, i) => txt(l, x, y + 80 + i * size * 1.2, { size, w: 700, font: DISP, a, rise: 20 }));
+  const yy = y + 80 + lines.length * size * 1.2 + 30;
+  txt(who, x, yy, { size: 34, w: 700, a: a * E(a, .3), col: C.ink });
+  if (role) txt(role, x, yy + 44, { size: 28, w: 500, a, col: C.mute });
+}
+function tag(s, x, y, a, col = C.amber) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.font = `700 24px ${MONO}`; const w = ctx.measureText(s).width + 32;
+  ctx.fillStyle = col; ctx.fillRect(x, y - 30, w, 42); ctx.fillStyle = '#111'; ctx.fillText(s, x + 16, y - 1); ctx.restore();
+}
+function donation(x, y, a) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(17,18,20,.9)'; ctx.strokeStyle = C.red; ctx.lineWidth = 4;
+  ctx.fillRect(x, y, 760, 250); ctx.strokeRect(x, y, 760, 250); ctx.fillStyle = C.red; ctx.fillRect(x, y, 760, 62); ctx.restore();
+  txt('POMOZITE BARIČU', x + 30, y + 44, { size: 32, w: 800, a, ls: 2 });
+  txt('SMS na 7763  (200 din)', x + 30, y + 118, { size: 38, w: 700, a });
+  txt('Račun: 160-0000000279491-71', x + 30, y + 172, { size: 32, w: 600, font: MONO, a });
+  txt('namena: „Za Barič" · Srbi za Srbe', x + 30, y + 220, { size: 28, w: 500, a, col: C.mute });
+}
+
+// ---------- scene ----------
+// svaka scena: [od, do, crtež(t, lokalno t), opcije]
+const S = [];
+const sc = (a, b, f, o = {}) => S.push({ a, b, f, ...o });
+
+// 1. VLADIMIR
+sc(0, 15.6, (t, l) => {
+  framed(IMG.portret, E(t, .4, 2.2), { z: lerp(1, 1.08, l / 15), gray: 1, maxH: 760, x: 1280 });
+  shade(.85);
+  txt('VLADIMIR GARIĆ', 140, 470, { size: 104, w: 800, font: DISP, a: E(t, 1.2, 1.2), rise: 20 });
+  txt('1985 – 2026', 140, 550, { size: 48, w: 500, font: MONO, a: E(t, 2.4, 1), col: C.amber });
+  txt('vatrogasac-spasilac od 2012.', 140, 640, { size: 40, w: 600, a: E(t, 5.8), col: C.ink });
+  txt('Košutnjak  →  Obrenovac  ·  vođa grupe', 140, 700, { size: 40, w: 600, a: E(t, 10.1), col: C.mute });
+  cred('', E(t, 1.2));
+}, { tr: 'black' });
+sc(15.6, 27.5, (t, l) => {
+  cover(IMG.hitna, 1, { z: lerp(1.05, 1.15, l / 12), dim: .25 }); vign(.7);
+  txt('SUBOTA, 12. 12. 2026.', 140, 420, { size: 40, w: 700, font: MONO, a: E(l, .6), ls: 3, col: C.amber });
+  txt('03:14', 130, 600, { size: 210, w: 800, font: DISP, a: E(l, 1.4), rise: 30 });
+  txt('„Prva iskra", Barič', 140, 690, { size: 52, w: 700, a: E(l, 7.4) });
+  cred('', 1);
+});
+sc(27.5, 30.6, (t, l) => {
+  cover(IMG.vatrakrst, 1, { z: lerp(1.05, 1.12, l / 3), dim: .2 }); vign(.6);
+  txt('Među prvima na mestu eksplozije.', 140, 940, { size: 54, w: 700, a: E(l, .2) });
+  cred('', 1);
+});
+sc(30.6, 38.7, (t, l) => {
+  cover(IMG.kolege, 1, { z: lerp(1, 1.08, l / 8), dim: .55, gray: 1 }); shade(.7);
+  txt('Vladimir se nije vratio.', 140, 430, { size: 72, w: 800, font: DISP, a: E(l, .3) });
+  txt('Poginuo je na samom početku intervencije.', 140, 520, { size: 44, w: 600, a: E(l, 2.7) });
+  txt('5', 140, 700, { size: 150, w: 800, font: DISP, a: E(l, 5.9), col: C.red });
+  txt('kolega povređeno', 260, 690, { size: 48, w: 600, a: E(l, 6.1) });
+  cred('', 1);
+});
+sc(38.7, 41.8, (t, l) => {
+  framed(IMG.secanje, 1, { maxH: 980, z: lerp(1, 1.05, l / 3) });
+  txt('Iza njega: supruga i dvoje dece.', W / 2, 1000, { size: 46, w: 700, align: 'center', a: E(l, .3) });
+}, { tr: 'black' });
+sc(41.8, 50.5, (t, l) => {
+  cover(IMG.pas, 1, { dim: .7, gray: 1, z: 1.1 }); vign(.8);
+  txt('KOLEGE', 160, 260, { size: 30, w: 700, font: MONO, ls: 4, col: C.amber, a: E(l, .3) });
+  quote('Dok su drugi bežali, on je išao ka opasnosti.', 'Kolege iz Vatrogasno-spasilačke brigade', '', 160, 360, E(l, 4), { size: 76 });
+  cred('', 1);
+});
+sc(50.5, 62.0, (t, l) => {
+  cover(IMG.vatrogasci, 1, { z: lerp(1.02, 1.1, l / 11), dim: .5 }); shade(.85);
+  txt('MUP SRBIJE', 160, 260, { size: 30, w: 700, font: MONO, ls: 4, col: C.amber, a: E(l, .3) });
+  quote('Biti vatrogasac-spasilac znači biti spreman da kreneš tamo odakle drugi beže.', 'Ministarstvo unutrašnjih poslova', 'oproštaj od Vladimira Garića', 160, 360, E(l, 3.6), { size: 64, maxW: 1250 });
+  cred('Foto: vatrogasci u Bariču · društvene mreže i mediji', 1);
+});
+sc(62.0, 71.6, (t, l) => {
+  dron('d', 62, t, 1, { dim: .45, z: lerp(1, 1.06, l / 10) }); vign(.7);
+  txt('BARIČ,', W / 2, 500, { size: 150, w: 800, font: DISP, align: 'center', a: E(l, .3), rise: 20 });
+  txt('TREĆI DAN', W / 2, 640, { size: 150, w: 800, font: DISP, align: 'center', a: E(l, .7), col: C.red, rise: 20 });
+  txt('Šta znamo, a šta još ne znamo.', W / 2, 740, { size: 46, w: 600, align: 'center', a: E(l, 5.6) });
+  cred(CRED.dron, 1);
+}, { tr: 'flash' });
+
+// 2. ŽRTVE
+sc(71.6, 83.2, (t, l) => {
+  dron('b', 71.6, t, 1, { dim: lerp(.3, .6, E(l, 8.6)) }); shade(.7);
+  kicker('NEDELJA, 14. 12.', 140, 250, E(l, .3));
+  txt('Spasioci pronalaze još tela.', 140, 360, { size: 60, w: 700, a: E(l, .8) });
+  stat('14', 'poginulih · potvrdio ministar Ivica Dačić', 140, 700, E(l, 9.1), { size: 260, col: C.red });
+  cred(CRED.dron, 1);
+}, { tr: 'wipe', sec: '2 · ŽRTVE' });
+sc(83.2, 89.8, (t, l) => {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  txt('MEĐU POGINULIMA', W / 2, 330, { size: 32, w: 700, font: MONO, ls: 4, col: C.amber, align: 'center', a: E(l, .2) });
+  txt('Vladimir Garić', W / 2, 520, { size: 96, w: 800, font: DISP, align: 'center', a: E(l, 1.6) });
+  txt('vatrogasac-spasilac', W / 2, 580, { size: 36, w: 500, align: 'center', a: E(l, 1.8), col: C.mute });
+  txt('pripadnica Žandarmerije', W / 2, 760, { size: 72, w: 700, font: DISP, align: 'center', a: E(l, 4.2) });
+});
+sc(89.8, 102.1, (t, l) => {
+  cover(IMG.hitna, 1, { dim: .65, blur: 4, z: 1.1 }); vign(.7);
+  stat('1.700+', 'ljudi zatražilo je lekarsku pomoć', 140, 380, E(l, .4));
+  stat('~240', 'i dalje u bolnicama', 140, 700, E(l, 5.6), { col: C.amber });
+  txt('Među povređenima su i deca.', 1080, 700, { size: 46, w: 700, a: E(l, 10.2) });
+  cred('', 1);
+});
+sc(102.1, 122.2, (t, l) => {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  kicker('POVREĐENI STRANI RADNICI', 140, 220, E(l, .3));
+  const card = (x, a, flag, n, lab, src) => {
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#1C1E21'; ctx.fillRect(x, 320, 760, 520); ctx.fillStyle = C.red; ctx.fillRect(x, 320, 760, 8); ctx.restore();
+    txt(flag, x + 50, 420, { size: 40, w: 800, font: MONO, ls: 4, a });
+    txt(n, x + 50, 600, { size: 170, w: 800, font: DISP, a, col: C.amber });
+    para(lab, x + 50, 680, { size: 36, w: 600, a, maxW: 660 });
+    txt(src, x + 50, 810, { size: 24, w: 500, a, col: C.mute });
+  };
+  card(140, E(l, 3), 'KINA', '20+', 'povređenih radnika iz dve firme sa kineskim kapitalom', 'Izvor: Ambasada Kine');
+  card(1020, E(l, 12.7), 'INDONEZIJA', '7', 'povređenih državljana, za još troje se tragalo', 'Izvor: Ambasada Indonezije');
+});
+sc(122.2, 133.6, (t, l) => {
+  framed(IMG.kuce, 1, { z: lerp(1, 1.06, l / 11), maxH: 900 }); shade(.75, 'up');
+  txt('Spasioci tek sada stižu do kuća najbližih fabrici.', W / 2, 930, { size: 46, w: 700, align: 'center', a: E(l, .3) });
+  txt('Konačan broj žrtava možda još nije poznat.', W / 2, 1000, { size: 40, w: 600, align: 'center', a: E(l, 5.6), col: C.amber });
+  cred('', 1);
+});
+
+// 3. BARIČ DANAS
+sc(133.6, 149.6, (t, l) => {
+  cover(IMG.vazduh, 1, { z: lerp(1.05, 1.18, l / 16), dim: .45 }); shade(.8);
+  stat('~6.000', 'ljudi evakuisano iz Bariča', 140, 380, E(l, .5));
+  tag('VANREDNA SITUACIJA · OBRENOVAC', 140, 640, E(l, 6.3), C.red);
+  txt('Zabranjena upotreba vode za piće i pripremu hrane.', 140, 760, { size: 44, w: 700, a: E(l, 11.3) });
+  cred(CRED.vazduh, 1);
+}, { tr: 'wipe', sec: '3 · BARIČ DANAS' });
+sc(149.6, 157.3, (t, l) => {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  kicker('PRIVREMENI SMEŠTAJ', 140, 380, E(l, .2));
+  txt('Beogradski sajam', 140, 540, { size: 120, w: 800, font: DISP, a: E(l, 1.5), rise: 20 });
+  txt('i drugi smeštaj za porodice iz Bariča', 140, 620, { size: 42, w: 500, a: E(l, 2), col: C.mute });
+});
+sc(157.3, 171.4, (t, l) => {
+  cover(IMG.noc, 1, { z: lerp(1.05, 1.15, l / 14), dim: .45 }); shade(.8);
+  txt('U kuće samo uz pratnju policije', 140, 420, { size: 64, w: 800, font: DISP, a: E(l, .3) });
+  txt('po dokumenta i najpotrebnije stvari', 140, 490, { size: 40, w: 500, a: E(l, 3), col: C.mute });
+  txt('Povratak kućama:', 140, 700, { size: 48, w: 700, a: E(l, 9.6) });
+  txt('nepoznato', 580, 700, { size: 48, w: 800, a: E(l, 10.4), col: C.amber });
+  cred('', 1);
+});
+sc(171.4, 178.6, (t, l) => {
+  dron('c', 171.4, t, 1, { dim: .35 }); shade(.75, 'up');
+  txt('Neke kuće više neće moći da se obnove.', W / 2, 960, { size: 54, w: 700, align: 'center', a: E(l, .4) });
+  cred(CRED.dron, 1);
+});
+
+// 4. POMOĆ
+sc(178.6, 202.4, (t, l) => {
+  cover(IMG.krst, 1, { z: lerp(1.05, 1.15, l / 24), dim: .5 });
+  cover(IMG.magacin, E(l, 13.4, 1), { z: lerp(1.02, 1.1, pr(l, 13.4, 24)), dim: .45 }); shade(.85);
+  kicker('CRVENI KRST SRBIJE', 140, 260, E(l, 3));
+  const n = Math.round(437 * eIO(pr(l, 3.4, 6.4)));
+  txt(n + '.000.000', 130, 450, { size: 170, w: 800, font: DISP, a: E(l, 3.2) });
+  txt('dinara prikupljeno', 140, 520, { size: 44, w: 600, a: E(l, 5) });
+  txt('za obnovu kuća i pomoć porodicama', 140, 580, { size: 38, w: 500, a: E(l, 9), col: C.mute });
+  tag('NE ŠALJITE ROBU', 140, 760, E(l, 14), C.mute);
+  tag('POTREBAN JE NOVAC', 140, 830, E(l, 21.9), C.amber);
+  cred('', 1);
+}, { tr: 'wipe', sec: '4 · POMOĆ' });
+sc(202.4, 216.5, (t, l) => {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  kicker('DRŽAVA', 140, 300, E(l, .2));
+  para('Novac za sve koji su ostali bez krova nad glavom, posle procene štete.', 140, 420, { size: 64, w: 700, font: DISP, maxW: 1500, a: E(l, .8) });
+  txt('ministar finansija Siniša Mali', 140, 640, { size: 34, w: 500, a: E(l, 1.4), col: C.mute });
+  txt('Iznos: još nije objavljen.', 140, 800, { size: 48, w: 700, a: E(l, 11.9), col: C.amber });
+});
+sc(216.5, 228.3, (t, l) => {
+  dron('d', 216.5, t, 1, { dim: .55 }); shade(.8);
+  stat('76', 'firmi na pogođenom području', 140, 430, E(l, .4));
+  para('Najveće kompanije iz Privredne komore obećale su učešće u obnovi kuća.', 140, 700, { size: 44, w: 600, maxW: 1100, a: E(l, 5.4) });
+  cred(CRED.dron, 1);
+});
+sc(228.3, 246.5, (t, l) => {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  kicker('REPUBLIKA SRPSKA', 140, 240, E(l, .2));
+  stat('65', 'stambenih kontejnera + građevinske ekipe za besplatne popravke', 140, 430, E(l, 3), { maxW: 760 });
+  txt('Pomoć ponudili i EU i Rusija.', 140, 760, { size: 44, w: 700, a: E(l, 11.5) });
+  donation(1040, 300, E(l, 11.8));
+});
+
+// 5. ISTRAGA
+sc(246.5, 260.8, (t, l) => {
+  dron('d', 246.5, t, 1, { dim: .5, z: lerp(1, 1.1, l / 14) }); shade(.8);
+  txt('ISTRAGA', 140, 300, { size: 130, w: 800, font: DISP, a: E(l, .2), col: C.red, rise: 20 });
+  txt('Prva detonacija:', 140, 470, { size: 44, w: 600, a: E(l, 2.7) });
+  txt('objekat T3', 140, 560, { size: 90, w: 800, font: DISP, a: E(l, 5) });
+  txt('sušenje eksploziva', 140, 620, { size: 38, w: 500, a: E(l, 5.4), col: C.mute });
+  txt('→  lančana reakcija', 140, 740, { size: 52, w: 700, a: E(l, 10.8), col: C.amber });
+  txt('prema direktoru fabrike Stanoju Biočaninu', 140, 820, { size: 28, w: 500, a: E(l, 3), col: C.mute });
+  cred(CRED.dron, 1);
+}, { tr: 'flash', sec: '5 · ISTRAGA' });
+sc(260.8, 265.8, (t, l) => {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  txt('Zašto baš T3?', W / 2, 520, { size: 110, w: 800, font: DISP, align: 'center', a: E(l, .2) });
+  txt('Još se ne zna.', W / 2, 620, { size: 48, w: 600, align: 'center', a: E(l, 2.5), col: C.amber });
+});
+sc(265.8, 278.6, (t, l) => {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  txt('ISTRAGU VODI', 160, 230, { size: 30, w: 700, font: MONO, ls: 4, col: C.amber, a: E(l, .2) });
+  txt('Tužilaštvo za organizovani kriminal', 160, 300, { size: 56, w: 800, font: DISP, a: E(l, .5) });
+  quote('Ne isključuje se nijedna mogućnost, pa ni diverzija.', 'Bratislav Gašić', 'ministar odbrane', 160, 430, E(l, 4.9), { size: 72 });
+});
+sc(278.6, 297.5, (t, l) => {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  txt('VBA', 160, 220, { size: 30, w: 700, font: MONO, ls: 4, col: C.amber, a: E(l, .2) });
+  quote('Sabotaža, kvar ili ljudski faktor? Za sada ne možemo da kažemo.', 'Direktor Vojnobezbednosne agencije', '', 160, 300, E(l, .6), { size: 66 });
+  tag('NEMA POKAZATELJA VEZE SA POŽAROM U KRAGUJEVCU', 160, 860, E(l, 11.3), C.amber);
+});
+sc(297.5, 304.1, (t, l) => {
+  cover(IMG.vatrogasci, 1, { dim: .7, gray: 1, blur: 3 }); vign(.8);
+  txt('Pojačano obezbeđenje', W / 2, 500, { size: 96, w: 800, font: DISP, align: 'center', a: E(l, .3) });
+  txt('vojnih objekata u celoj Srbiji', W / 2, 590, { size: 48, w: 600, align: 'center', a: E(l, .8), col: C.mute });
+});
+sc(304.1, 322.9, (t, l) => {
+  cover(IMG.iskra, 1, { z: lerp(1.02, 1.12, l / 19), dim: .5, gray: .6 }); shade(.85);
+  kicker('BEZBEDNOST FABRIKE', 140, 260, E(l, .3));
+  txt('Inspekcija MUP-a · oktobar 2025.', 140, 400, { size: 52, w: 700, a: E(l, 4) });
+  txt('Otklonjeno sve, osim', 140, 540, { size: 60, w: 700, font: DISP, a: E(l, 8.2) });
+  txt('JEDNE MERE', 140, 650, { size: 110, w: 800, font: DISP, a: E(l, 9.5), col: C.red });
+  txt('Koje? Nije rečeno.', 140, 760, { size: 52, w: 700, a: E(l, 15.5), col: C.amber });
+  cred(CRED.iskra, 1);
+});
+sc(322.9, 333.4, (t, l) => {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  quote('Fabrika je odavno trebalo da se iseli iz naselja.', 'Momir Stojanović', 'bivši načelnik vojne bezbednosti', 160, 340, E(l, .4), { size: 80 });
+});
+
+// 6. NIJE PRVI PUT (papir, vremenska linija)
+sc(333.4, 378.5, (t, l) => {
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+  txt('NIJE PRVI PUT', 140, 200, { size: 34, w: 700, font: MONO, ls: 4, col: C.red, a: E(l, .3) });
+  txt('Smrtonosne nesreće u srpskoj namenskoj industriji', 140, 270, { size: 48, w: 700, col: C.pInk, a: E(l, .6) });
+  const ev = [[1995, 'Grmeč', 11, 19.4], [1996, 'Prva iskra', 2, 11.1], [2006, 'Prva iskra', 3, 4.5], [2009, 'Užice', 7, 30.4], [2026, 'Prva iskra, Barič', 14, 37.7]];
+  const x0 = 220, x1 = 1700, yL = 640, yr = y => x0 + (y - 1993) / (2028 - 1993) * (x1 - x0);
+  ctx.save(); ctx.strokeStyle = C.pInk; ctx.lineWidth = 4; ctx.globalAlpha = E(l, 1); ctx.beginPath(); ctx.moveTo(x0, yL); ctx.lineTo(x0 + (x1 - x0) * E(l, 1, 2), yL); ctx.stroke(); ctx.restore();
+  ev.forEach(([y, name, n, at], i) => {
+    const a = E(l, at, .7); if (a <= 0) return;
+    const x = yr(y), up = i % 2 === 0, last = y === 2026, col = last ? C.red : C.pInk;
+    const r = 8 + n * 1.9;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = last ? C.red : C.pInk; ctx.beginPath(); ctx.arc(x, yL, r * a, 0, 7); ctx.fill(); ctx.restore();
+    const ty = up ? yL - r - 120 : yL + r + 90;
+    txt(String(y), x, ty, { size: 40, w: 800, font: MONO, col, align: 'center', a });
+    txt(name, x, ty + 46, { size: 30, w: 600, col: C.pInk, align: 'center', a });
+    txt(n + ' poginulih', x, ty + 86, { size: 30, w: 700, col: last ? C.red : C.pMute, align: 'center', a });
+  });
+  txt('Ko je odgovoran? Da li se moglo sprečiti?', W / 2, 1000, { size: 48, w: 700, col: C.pInk, align: 'center', a: E(l, 40.5) });
+}, { tr: 'wipe', sec: '6 · NIJE PRVI PUT', paper: 1 });
+
+// 7. ŠTA ZNAMO, A ŠTA NE
+sc(378.5, 411.1, (t, l) => {
+  ctx.fillStyle = C.night; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = C.line; ctx.fillRect(W / 2 - 1, 180, 2, 760);
+  txt('ZNAMO', 140, 220, { size: 44, w: 800, font: MONO, ls: 5, col: '#5FA36F', a: E(l, .3) });
+  txt('NE ZNAMO', W / 2 + 80, 220, { size: 44, w: 800, font: MONO, ls: 5, col: C.amber, a: E(l, .5) });
+  const K = [['14 poginulih, među njima vatrogasac i pripadnica Žandarmerije', 2.1], ['1.700+ povređenih, 6.000 iseljenih iz domova', 8.6], ['Sve je počelo u objektu za sušenje eksploziva', 17.1]];
+  const N = [['Šta je izazvalo prvu detonaciju', 21.3], ['Koja mera bezbednosti nije sprovedena', 24.6], ['Kada će ljudi iz Bariča moći da se vrate kućama', 28.5]];
+  K.forEach(([s, at], i) => para(s, 140, 360 + i * 200, { size: 44, w: 600, maxW: 700, a: E(l, at), rise: 15 }));
+  N.forEach(([s, at], i) => para(s, W / 2 + 80, 360 + i * 200, { size: 44, w: 600, maxW: 700, a: E(l, at), rise: 15 }));
+}, { tr: 'wipe', sec: '7 · ŠTA ZNAMO' });
+sc(411.1, 421.7, (t, l) => {
+  framed(IMG.memorijal, 1, { maxH: 980, z: lerp(1, 1.05, l / 10), gray: 1 });
+  shade(.8, 'up');
+  txt('Ljudi iz Bariča i njegova porodica zaslužuju odgovor.', W / 2, 1010, { size: 44, w: 700, align: 'center', a: E(l, 5.2) });
+  cred(CRED.memorijal, 1);
+}, { tr: 'black' });
+sc(421.7, 431.3, (t, l) => {
+  dron('c', 421.7, t, 1, { dim: .7, blur: 3 }); vign(.8);
+  txt('Pratimo istragu do kraja.', 140, 300, { size: 64, w: 800, font: DISP, a: E(l, .3) });
+  donation(140, 400, E(l, 2.7));
+  para('Šta mislite: kada ćemo saznati istinu?', 1040, 480, { size: 60, w: 800, font: DISP, maxW: 760, a: E(l, 5.9) });
+  txt('Pišite u komentarima ↓', 1040, 680, { size: 38, w: 600, a: E(l, 7), col: C.amber });
+});
+sc(431.3, DUR, (t, l) => {
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const a = E(l, .6, 1.2) * (1 - pr(t, DUR - 1.2, DUR));
+  txt('Hvala ti, Vladimire.', W / 2, 560, { size: 86, w: 700, font: DISP, align: 'center', a });
+}, { tr: 'black' });
+
+// ---------- montaža ----------
+const SEC_LABEL = [[0, '1 · VLADIMIR']];
+S.forEach(s => s.sec && SEC_LABEL.push([s.a, s.sec]));
+const TD = { cross: .7, black: 1.2, wipe: .9, flash: .5 };
+function draw(f) {
+  const t = f / FPS;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const i = S.findIndex(s => t >= s.a && t < s.b); if (i < 0) return;
+  const cur = S[i], prev = S[i - 1], tr = cur.tr || 'cross', d = TD[tr], p = pr(t, cur.a, cur.a + d);
+  if (tr === 'cross' && prev && p < 1) {
+    prev.f(t, t - prev.a); ctx.save(); ctx.globalAlpha = eIO(p); cur.f(t, t - cur.a); ctx.restore();
+  } else if (tr === 'black' && prev && p < 1) {
+    if (p < .5) { prev.f(t, t - prev.a); ctx.fillStyle = `rgba(0,0,0,${eIO(p * 2)})`; ctx.fillRect(0, 0, W, H); }
+    else { cur.f(t, t - cur.a); ctx.fillStyle = `rgba(0,0,0,${1 - eIO((p - .5) * 2)})`; ctx.fillRect(0, 0, W, H); }
+  } else if (tr === 'wipe' && prev && p < 1) {
+    const x = eIO(p) * (W + 500) - 250;
+    prev.f(t, t - prev.a);
+    ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(x, 0); ctx.lineTo(x - 250, H); ctx.lineTo(0, H); ctx.clip(); cur.f(t, t - cur.a); ctx.restore();
+    ctx.save(); ctx.fillStyle = C.red; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 60, 0); ctx.lineTo(x - 190, H); ctx.lineTo(x - 250, H); ctx.fill(); ctx.restore();
+  } else {
+    cur.f(t, t - cur.a);
+    if (tr === 'flash' && p < 1) { ctx.fillStyle = `rgba(255,250,240,${1 - eOut(p)})`; ctx.fillRect(0, 0, W, H); }
+  }
+  // oznaka poglavlja gore levo (ne na prvih 15 s i na kraju)
+  if (t > 15 && t < 431) {
+    let lab = SEC_LABEL[0]; for (const s of SEC_LABEL) if (t >= s[0]) lab = s;
+    const paper = cur.paper;
+    const a = Math.min(E(t, lab[0] + 1, .8), 1) * .9;
+    txt('ŠPIJUNKA  ·  ' + lab[1], 60, 70, { size: 22, w: 700, font: MONO, ls: 3, col: paper ? C.pMute : 'rgba(236,230,218,.7)', a });
+  }
+}
+
+window.FPS = FPS; window.FRAMES = FRAMES; window.draw = draw; window.CUES = S.map(s => s.a);
+window.READY = (async () => {
+  await Promise.all(['700 40px Inter', '800 40px "Inter Display"', '700 40px "Inter Display"', '700 40px "JetBrains Mono"', '500 40px Inter', '600 40px Inter'].map(f => document.fonts.load(f, 'ČĆŠŽĐčćšžđ„"')));
+  await Promise.all(Object.entries(SRC).map(async ([k, v]) => IMG[k] = await load(v)));
+  for (const L of 'bcd') DRON[L] = await Promise.all([...Array(DN[L])].map((_, i) => load(`dron/${L}_${String(i).padStart(3, '0')}.jpg`)));
+  draw(0); return true;
+})();
+</script>
+</body>
+</html>
