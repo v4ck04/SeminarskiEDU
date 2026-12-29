@@ -16,6 +16,8 @@ Nova godina je za dva dana. Hoćeš li ove godine petarde, ili granule? Napiši 
 - Reči šestaka su prepričane: „Psi ne mogu da se zaštite sami, zato moramo da ih mi zaštitimo".
 - „Zaprati i lajkuj" animacija: 12,7–15,6 s.
 
+- Zvuci prelaza stišani na 30% prvobitne jačine (želja korisnika: prelazi su bili prejaki; važi i za sledeće klipove).
+
 ## Izvori
 - https://naslovi.net/2026-12-28/beta/nis-ucenici-protestovali-protiv-upotrebe-petardi-i-apelovali-za-zastitu-zivotinja/42800973
 - https://www.juznevesti.com/drustvo/protest-protiv-petardi-danas-na-trgu-kralja-aleksandra-u-organizaciji-os-radoje-domanovic/
