@@ -194,7 +194,7 @@ const Pic: React.FC<{dur: number; z: number; cx: number; cy: number}> = ({dur, z
 const P = (a: string) => `Ilustracija: ${a} / Pixabay`;
 type Beat = {s: number; e: number; el: React.ReactNode};
 const B: Beat[] = [
-  {s: 0, e: 2.45, el: <><Pic dur={2.45} z={1.48} cx={0.72} cy={0.5} /><Head a="DECA SU" b="IZAŠLA NA ULICU" size={122} now /></>},
+  {s: 0, e: 2.45, el: <><Pic dur={2.45} z={1.48} cx={0.72} cy={0.5} /><Head a="DECA SU" b="NA ULICI" size={160} now /></>},
   {s: 2.45, e: 4.75, el: <><Low src="media/pskauc.mp4" dur={2.3} credit={P('moshehar')} /><Head k="NE ZBOG OCENA" a="ZBOG PASA" b="I MAČAKA" size={160} /></>},
   {s: 4.75, e: 8.8, el: <><Pic dur={4.1} z={1} cx={0.5} cy={0.5} /><Head k="PROTEST ĐAKA" a="JUČE U PODNE" b="GLAVNI TRG" size={132} /></>},
   {s: 8.8, e: 10.1, el: <><Pic dur={1.3} z={1.48} cx={0.3} cy={0.8} /><Head k="NJIHOVA PORUKA" a="GLASI:" size={170} /></>},
@@ -207,10 +207,10 @@ const B: Beat[] = [
   {s: 24.4, e: 26.0, el: <><Low src="media/psulica.mp4" dur={1.6} credit={P('flutie8211')} /><Head k="NJIMA" a="" b="STRAH" size={240} /></>},
   {s: 26.0, e: 29.1, el: <><Low src="media/macka2.mp4" dur={3.1} credit={P('NickyPe')} /><Head k="A ONDA" a="REČENICA" b="ZA SVE NAS" size={148} /></>},
   {s: 29.1, e: 31.75, el: <><Low src="media/psulica.mp4" dur={2.7} credit={P('flutie8211')} /><Head k="UČENIK ŠESTOG RAZREDA" a="NE MOGU" b="SAMI" size={180} /></>},
-  {s: 31.75, e: 33.8, el: <><Pic dur={2.1} z={1.48} cx={0.3} cy={0.8} /><Head k="ZATO" a="MORAMO" b="MI" size={210} /></>},
+  {s: 31.75, e: 33.8, el: <><Pic dur={2.1} z={1.48} cx={0.3} cy={0.8} /><Head k="ZATO" a="MORAMO" b="MI" size={170} /></>},
   {s: 33.8, e: 36.2, el: <><Low src="media/petarda.mp4" dur={2.4} credit={P('Yoniteck')} /><Head k="U OPASNOSTI" a="NISU SAMO" b="ŽIVOTINJE" size={146} /></>},
   {s: 36.2, e: 41.0, el: <><Low src="media/petarda.mp4" dur={3.9} credit={P('Yoniteck')} dim={0.55} /><Head k="POLICIJA: POVREĐENI" a="DECA SU" b="VIŠE OD" size={160} /><Sequence from={40} layout="none"><div style={{position: 'absolute', top: 720, width: 1080, textAlign: 'center', fontFamily: F.disp, fontWeight: 900, fontSize: 380, letterSpacing: -16, color: C.white, textShadow: '0 10px 60px #000'}}>50%</div></Sequence></>},
-  {s: 41.0, e: 44.75, el: <><Pic dur={3.8} z={1.48} cx={0.3} cy={0.8} /><Head k="NA TRGU I" a="DRVO PORUKA" b="ZA BARIČ" size={142} /></>},
+  {s: 41.0, e: 44.75, el: <><Pic dur={3.8} z={1.48} cx={0.3} cy={0.8} /><Head k="NA TRGU I" a="PORUKE" b="ZA BARIČ" size={160} /></>},
   {s: 44.75, e: 46.75, el: <><Low src="media/vatra.mp4" dur={2} credit={P('RainMeditateHub')} /><Head k="NOVA GODINA" a="ZA DVA" b="DANA" size={200} /></>},
   {s: 46.75, e: DUR, el: <><Low src="media/pskauc.mp4" dur={5.5} credit={P('moshehar')} /><Head k="NAPIŠI U KOMENTARU" a="PETARDE" b="ILI GRANULE?" size={142} /><End /></>},
 ];
