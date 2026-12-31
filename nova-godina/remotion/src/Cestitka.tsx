@@ -96,7 +96,7 @@ const Envelope: React.FC = () => {
   const up = interpolate(f, [62, 92], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
   const seal = interpolate(f, [40, 50], [1, 0], clamp);
   const pulse = 1 + 0.05 * Math.sin(f / 5);
-  const flapY = 330 * (1 - 2 * open);
+  const flapY = 362 * (1 - 2 * open);
   const flap = <path d={`M0 0 L430 ${flapY} L860 0 Z`} fill={open > 0.5 ? '#d9b877' : '#f0dcb4'} stroke="#c49a4e" strokeWidth={3} strokeLinejoin="round" />;
   return (
     <AbsoluteFill style={{background: BG}}>
