@@ -79,7 +79,7 @@ const Subs: React.FC = () => {
 };
 
 const B: {s: number; e: number; el: React.ReactNode}[] = [
-  {s: 0, e: 4.95, el: <><Clip src="hook" sparks /><Head a="Živa" b="u ruševinama" d={-10} size={126} /></>},
+  {s: 0, e: 4.95, el: <><Clip src="hook" from={60} sparks /><Head a="Živa" b="u ruševinama" d={-10} size={126} /></>},
   {s: 4.95, e: 10.1, el: <><Clip src="pozar" /><Head a="„Prva iskra”" b="Barič, 12. decembar" size={84} /></>},
   {s: 10.1, e: 14.05, el: <><Clip src="vatrogasac" sparks /><Head a="Izneo ju je" b="u naručju" d={60} /></>},
   {s: 14.05, e: 19.0, el: <><Clip src="cinija" /><Head a="Studenti veterine" b="danima na terenu" size={88} /></>},
