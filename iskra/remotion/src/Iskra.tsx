@@ -17,11 +17,11 @@ const Sparks: React.FC<{n?: number}> = ({n = 22}) => {
     return <circle key={i} cx={random(`x${i}`) * 1080 + Math.sin(f / 22 + i) * 30} cy={y} r={2 + random(`r${i}`) * 5} fill={SPARK} opacity={0.25 + 0.5 * Math.abs(Math.sin(f / 11 + i))} />;
   })}</svg>;
 };
-const Clip: React.FC<{src: string; dim?: number; sparks?: boolean; from?: number}> = ({src, dim = 0, sparks, from = 0}) => {
+const Clip: React.FC<{src: string; dim?: number; sparks?: boolean; from?: number; rate?: number}> = ({src, dim = 0, sparks, from = 0, rate = 1}) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{background: DARK, overflow: 'hidden'}}>
-      <OffthreadVideo src={staticFile(`media/${src}.mp4`)} startFrom={from} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.02 + f * 0.0004})`}} />
+      <OffthreadVideo src={staticFile(`media/${src}.mp4`)} startFrom={from} playbackRate={rate} muted style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.02 + f * 0.0004})`}} />
       <AbsoluteFill style={{background: `linear-gradient(180deg,rgba(21,16,13,.7),transparent 30%,transparent 52%,rgba(21,16,13,.9))`}} />
       <AbsoluteFill style={{background: DARK, opacity: dim}} />
       {sparks && <Sparks />}
@@ -88,7 +88,7 @@ const B: {s: number; e: number; el: React.ReactNode}[] = [
   {s: 34.55, e: 38.0, el: <><Clip src="stenci" /><Head a="Brigu preuzeo" b="Animal Rescue Srbija" size={84} /></>},
   {s: 38.0, e: 42.3, el: <><Clip src="ceka" /><Head a="Traži" b="privremeni dom" /></>},
   {s: 42.3, e: 47.0, el: <Share />},
-  {s: 47.0, e: DUR, el: <><Clip src="srecan" sparks /><Head a="Jedna" b="dobra kuća" d={80} size={130} /></>},
+  {s: 47.0, e: DUR, el: <><Clip src="srecan" rate={0.8} sparks /><Head a="Jedna" b="dobra kuća" d={80} size={130} /></>},
 ];
 const X = 7;
 const Fade: React.FC<{first: boolean; children: React.ReactNode}> = ({first, children}) => <AbsoluteFill style={{opacity: first ? 1 : interpolate(useCurrentFrame(), [0, X], [0, 1], cl)}}>{children}</AbsoluteFill>;
