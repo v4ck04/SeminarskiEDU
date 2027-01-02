@@ -35,3 +35,28 @@ Barič, eksplozija Barič, Prva iskra, eksplozija u Bariču, Barič istraga, Bar
 
 ## Zakačen komentar
 Pet pitanja, nijedan zvaničan odgovor. Koje je za tebe najvažnije: 1, 2, 3, 4 ili 5? Napiši broj i zašto. 👇
+
+# Shortovi
+
+## Short 1: Poziv (55 s)
+Naslov: Zvao ga je dok je ležao zatrpan u Bariču #shorts
+Opis: Vladimir je bio zatrpan pod betonom kada je zazvonio telefon. Kolega Nikola se vratio u fabriku koja gori i izvukao ga. Ceo video o Bariču je na kanalu ŠPIJUNKA.
+#Barič #PrvaIskra #Srbija #shorts
+TikTok: Zatrpan pod betonom, a telefon zvoni. Kolega se vratio po njega. 🙏 #baric #prvaiskra #srbija #heroj #vesti
+Komentar: Da li bi se ti vratio po kolegu? Ceo video je na kanalu.
+
+## Short 2: „Svi su znali" (51 s)
+Naslov: „Svi su znali": upozorenja pre eksplozije u Bariču #shorts
+Opis: Šta je urađeno posle upozorenja inspekcije u „Prvoj iskri"? Prema pisanju BIRN-a i Blica. Uzrok eksplozija još nije utvrđen. Ceo video je na kanalu ŠPIJUNKA.
+#Barič #PrvaIskra #Srbija #shorts
+TikTok: Direktor je na pitanje ko je znao odgovorio sa tri reči. #baric #prvaiskra #srbija #vesti #istraga
+Komentar: Ko po tebi treba prvi da odgovara na ova pitanja?
+
+## Short 3: Dozvola (44 s)
+Naslov: Dozvola stigla u petak, eksplozije u subotu #shorts
+Opis: Dozvola za izvoz 480 tona eksploziva stigla je dan pre eksplozija u Bariču, piše Kurir. Zašto je eksploziv i dalje bio tu? Ceo video je na kanalu ŠPIJUNKA.
+#Barič #PrvaIskra #Srbija #shorts
+TikTok: Dozvola u petak. Eksplozije u subotu. #baric #prvaiskra #srbija #vesti #obrenovac
+Komentar: Fabrika kaže da nije imala mesta, Ministarstvo da jeste. Kome veruješ?
+
+Tagovi za sva tri: Barič, eksplozija Barič, Prva iskra, Barič istraga, Obrenovac, vesti Srbija, ŠPIJUNKA, shorts
